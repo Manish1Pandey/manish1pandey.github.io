@@ -356,6 +356,8 @@ footer a:hover{color:var(--ink);}
   padding:10px 34px 10px 13px; border-radius:10px; border:1px solid var(--line); background:var(--surf);}
 .sort select:hover{border-color:var(--line2);}
 .sort select:focus-visible{outline:2px solid var(--brand); outline-offset:2px;}
+.sort.cat{order:9;}
+.sort.cat select{width:200px; text-overflow:ellipsis; white-space:nowrap; overflow:hidden; padding-right:30px;}
 .sort svg{position:absolute; right:11px; top:50%; width:14px; height:14px; transform:translateY(-50%); fill:none; stroke:var(--mute); stroke-width:2; pointer-events:none;}
 .res{display:flex; align-items:center; gap:12px; margin:0; font-size:13.5px; color:var(--mute);}
 .res b{color:var(--ink); font-weight:600;}
@@ -371,6 +373,10 @@ footer a:hover{color:var(--ink);}
     -webkit-mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 28px),transparent);
             mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 28px),transparent);}
   .chips::-webkit-scrollbar{display:none;} .chip{flex:none;}
+  .tools::before{content:""; order:3; flex:0 0 100%; height:0; margin-top:-10px;}
+  .sort.cat{order:4; flex:0 0 40%; max-width:40%;} .sort.cat select{width:100%;}
+  .tools .chips{order:5; flex:1 1 0; min-width:0; margin-left:0; padding-left:0;
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent); mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);}
   .sec-h{margin-bottom:18px;}
 }
 
@@ -412,6 +418,15 @@ footer a:hover{color:var(--ink);}
 .cmpd code{font:500 12px var(--f-m); background:var(--bg2); border:1px solid var(--line); border-radius:6px; padding:3px 7px; white-space:nowrap;}
 .cmpd .lk a{margin-right:12px; font-weight:500;}
 </style>
+
+
+
+
+
+
+
+
+
 
 
 
@@ -545,10 +560,11 @@ footer a:hover{color:var(--ink);}
         <button class="chip" data-f="linux" aria-pressed="false">Linux</button>
         <button class="chip" data-f="web" aria-pressed="false">Web</button>
       </div>
+      <!-- cat --><label class="sort cat"><span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Package category</span><select id="cat" aria-label="Package category"><option value="all">All categories</option><option value="user-journey">User Journey (1)</option><option value="ai-ml-games" disabled>ChatGPT, AI, ML &amp; Game Development (0)</option><option value="functionality">Functionality (1)</option><option value="storage">Storage (1)</option><option value="scanning-printing" disabled>Scanning &amp; Printing (0)</option><option value="ui-theme-color">UI, Theme &amp; Color (1)</option><option value="networking">Networking, Sensors, Communication &amp; APIs (3)</option><option value="social-chat">Social Media, Chat &amp; Communication (1)</option><option value="multimedia">Multimedia (1)</option><option value="navigation">Navigation, Search &amp; Sharing (1)</option><option value="components" disabled>Components (0)</option><option value="scrollables">Scrollables (2)</option><option value="user-input">User Input, Form &amp; Settings (1)</option><option value="text-icons-keyboard">Text, Icons &amp; Keyboard (3)</option><option value="date-time" disabled>Date, Time and Calendar (0)</option><option value="canvas-animation">Canvas, Visualization &amp; Animation (2)</option><option value="developer-tools">Developer Tools (3)</option><option value="state-management">State Management (3)</option><option value="architecture">Architecture &amp; Infrastructure (4)</option><option value="payment" disabled>Payment &amp; Rewards (0)</option><option value="file-formats" disabled>File Formats (0)</option><option value="platform">Platform Specific Tools &amp; Utilities (4)</option><option value="helpers">Helpers and Utilities (1)</option><option value="ecosystem" disabled>Ecosystem (0)</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label><!-- /cat -->
       <label class="sort"><span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Sort packages</span><select id="sort" aria-label="Sort packages"><option value="featured">Featured</option><option value="downloads">Most downloaded</option><option value="updated">Recently updated</option><option value="az">A&ndash;Z</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label>
     </div>
     <div class="grid" id="grid">
-        <article class="card" data-n="flutter_rich_notifications" data-b="push notifications with a full hero image and the full body text, on android and ios." data-p="android ios" data-live="0" style="--i:0">
+        <article class="card" data-n="flutter_rich_notifications" data-b="push notifications with a full hero image and the full body text, on android and ios." data-p="android ios" data-live="0" style="--i:0" data-c="social-chat">
           <div class="media code" aria-hidden="true"><span class="mtag">Example</span><pre><span class="k">await</span> <span class="c">FlutterRichNotifications</span>.<span class="f">show</span>(
   title: <span class="s">'Booking confirmed'</span>,
   body: <span class="s">'Your stay at Krishna Apartments from 12 Jun – 18 Jun is confirmed. '</span>
@@ -566,7 +582,7 @@ footer a:hover{color:var(--ink);}
           <div class="dep"><code>flutter_rich_notifications: ^0.1.5</code><button class="cp" data-c="flutter_rich_notifications: ^0.1.5" aria-label="Copy dependency for flutter_rich_notifications">Copy</button></div>
           <div class="c-foot"><a href="https://pub.dev/packages/flutter_rich_notifications">pub.dev</a><a href="https://github.com/Manish1Pandey/flutter_rich_notifications">Source</a><span class="pts">160/160</span></div>
         </article>
-        <article class="card" data-n="interactive_keyboard_dismiss" data-b="the keyboard follows your finger as a list is dragged into it." data-p="android ios" data-live="0" style="--i:1">
+        <article class="card" data-n="interactive_keyboard_dismiss" data-b="the keyboard follows your finger as a list is dragged into it." data-p="android ios" data-live="0" style="--i:1" data-c="text-icons-keyboard">
           <div class="media" aria-hidden="true"><span class="mtag">Demo</span><video muted loop playsinline preload="none" poster="/media/pkg/interactive_keyboard_dismiss.webp" data-src="/media/pkg/interactive_keyboard_dismiss.mp4"></video></div>
           <div class="c-top">
             <h3><a href="/packages/interactive_keyboard_dismiss/">interactive_keyboard_dismiss</a></h3>
@@ -578,7 +594,7 @@ footer a:hover{color:var(--ink);}
           <div class="dep"><code>interactive_keyboard_dismiss: ^0.1.2</code><button class="cp" data-c="interactive_keyboard_dismiss: ^0.1.2" aria-label="Copy dependency for interactive_keyboard_dismiss">Copy</button></div>
           <div class="c-foot"><a href="https://pub.dev/packages/interactive_keyboard_dismiss">pub.dev</a><a href="https://github.com/Manish1Pandey/interactive_keyboard_dismiss">Source</a><span class="pts">160/160</span></div>
         </article>
-        <article class="card" data-n="flutter_control_center" data-b="ios 18 control center, lock screen and action button controls." data-p="ios" data-live="0" style="--i:2">
+        <article class="card" data-n="flutter_control_center" data-b="ios 18 control center, lock screen and action button controls." data-p="ios" data-live="0" style="--i:2" data-c="platform">
           <div class="media" aria-hidden="true"><span class="mtag">Demo</span><video muted loop playsinline preload="none" poster="/media/pkg/flutter_control_center.webp" data-src="/media/pkg/flutter_control_center.mp4"></video></div>
           <div class="c-top">
             <h3><a href="/packages/flutter_control_center/">flutter_control_center</a></h3>
@@ -590,7 +606,7 @@ footer a:hover{color:var(--ink);}
           <div class="dep"><code>flutter_control_center: ^0.1.2</code><button class="cp" data-c="flutter_control_center: ^0.1.2" aria-label="Copy dependency for flutter_control_center">Copy</button></div>
           <div class="c-foot"><a href="https://pub.dev/packages/flutter_control_center">pub.dev</a><a href="https://github.com/Manish1Pandey/flutter_control_center">Source</a><span class="pts">160/160</span></div>
         </article>
-        <article class="card" data-n="wear_os_tiles" data-b="wear os tiles and watch-face complications, described in dart." data-p="android" data-live="0" style="--i:3">
+        <article class="card" data-n="wear_os_tiles" data-b="wear os tiles and watch-face complications, described in dart." data-p="android" data-live="0" style="--i:3" data-c="platform">
           <div class="media code" aria-hidden="true"><span class="mtag">Example</span><pre><span class="k">final</span> layout = <span class="c">TileLayout</span>(
   freshness: <span class="k">const</span> <span class="c">Duration</span>(minutes: <span class="s">30</span>),
   root: <span class="c">TileBox</span>(
@@ -610,7 +626,7 @@ footer a:hover{color:var(--ink);}
           <div class="dep"><code>wear_os_tiles: ^0.1.1</code><button class="cp" data-c="wear_os_tiles: ^0.1.1" aria-label="Copy dependency for wear_os_tiles">Copy</button></div>
           <div class="c-foot"><a href="https://pub.dev/packages/wear_os_tiles">pub.dev</a><a href="https://github.com/Manish1Pandey/wear_os_tiles">Source</a><span class="pts">160/160</span></div>
         </article>
-        <article class="card" data-n="input_language" data-b="detects the active keyboard language and sets text direction." data-p="android ios macos windows linux web" data-live="1" style="--i:4">
+        <article class="card" data-n="input_language" data-b="detects the active keyboard language and sets text direction." data-p="android ios macos windows linux web" data-live="1" style="--i:4" data-c="text-icons-keyboard functionality">
           <div class="media" aria-hidden="true"><span class="mtag">Demo</span><video muted loop playsinline preload="none" poster="/media/pkg/input_language.webp" data-src="/media/pkg/input_language.mp4"></video></div>
           <div class="c-top">
             <h3><a href="/packages/input_language/">input_language</a></h3>
@@ -622,7 +638,7 @@ footer a:hover{color:var(--ink);}
           <div class="dep"><code>input_language: ^0.1.3</code><button class="cp" data-c="input_language: ^0.1.3" aria-label="Copy dependency for input_language">Copy</button></div>
           <div class="c-foot"><a class="demo" href="/demos/input_language/">Run demo &#8594;</a><a href="https://pub.dev/packages/input_language">pub.dev</a><a href="https://github.com/Manish1Pandey/input_language">Source</a><span class="pts">160/160</span></div>
         </article>
-        <article class="card" data-n="mobius_carousel" data-b="a drag-driven carousel with tilted cards and a ripple reveal." data-p="android ios macos windows linux web" data-live="1" style="--i:5">
+        <article class="card" data-n="mobius_carousel" data-b="a drag-driven carousel with tilted cards and a ripple reveal." data-p="android ios macos windows linux web" data-live="1" style="--i:5" data-c="multimedia">
           <div class="media" aria-hidden="true"><span class="mtag">Demo</span><video muted loop playsinline preload="none" poster="/media/pkg/mobius_carousel.webp" data-src="/media/pkg/mobius_carousel.mp4"></video></div>
           <div class="c-top">
             <h3><a href="/packages/mobius_carousel/">mobius_carousel</a></h3>
@@ -634,7 +650,7 @@ footer a:hover{color:var(--ink);}
           <div class="dep"><code>mobius_carousel: ^0.3.3</code><button class="cp" data-c="mobius_carousel: ^0.3.3" aria-label="Copy dependency for mobius_carousel">Copy</button></div>
           <div class="c-foot"><a class="demo" href="/demos/mobius_carousel/">Run demo &#8594;</a><a href="https://pub.dev/packages/mobius_carousel">pub.dev</a><a href="https://github.com/Manish1Pandey/mobius_carousel">Source</a><span class="pts">160/160</span></div>
         </article>
-        <article class="card" data-n="scroll_transition" data-b="swiftui-style scroll transitions and visual effects." data-p="android ios macos windows linux web" data-live="1" style="--i:6">
+        <article class="card" data-n="scroll_transition" data-b="swiftui-style scroll transitions and visual effects." data-p="android ios macos windows linux web" data-live="1" style="--i:6" data-c="scrollables canvas-animation">
           <div class="media" aria-hidden="true"><span class="mtag">Demo</span><video muted loop playsinline preload="none" poster="/media/pkg/scroll_transition.webp" data-src="/media/pkg/scroll_transition.mp4"></video></div>
           <div class="c-top">
             <h3><a href="/packages/scroll_transition/">scroll_transition</a></h3>
@@ -646,7 +662,7 @@ footer a:hover{color:var(--ink);}
           <div class="dep"><code>scroll_transition: ^0.1.2</code><button class="cp" data-c="scroll_transition: ^0.1.2" aria-label="Copy dependency for scroll_transition">Copy</button></div>
           <div class="c-foot"><a class="demo" href="/demos/scroll_transition/">Run demo &#8594;</a><a href="https://pub.dev/packages/scroll_transition">pub.dev</a><a href="https://github.com/Manish1Pandey/scroll_transition">Source</a><span class="pts">160/160</span></div>
         </article>
-        <article class="card" data-n="material_defaults" data-b="public access to the material 3 default styles flutter keeps private." data-p="android ios macos windows linux web" data-live="1" style="--i:7">
+        <article class="card" data-n="material_defaults" data-b="public access to the material 3 default styles flutter keeps private." data-p="android ios macos windows linux web" data-live="1" style="--i:7" data-c="ui-theme-color">
           <div class="media" aria-hidden="true"><span class="mtag">Demo</span><video muted loop playsinline preload="none" poster="/media/pkg/material_defaults.webp" data-src="/media/pkg/material_defaults.mp4"></video></div>
           <div class="c-top">
             <h3><a href="/packages/material_defaults/">material_defaults</a></h3>
@@ -658,7 +674,7 @@ footer a:hover{color:var(--ink);}
           <div class="dep"><code>material_defaults: ^0.1.3</code><button class="cp" data-c="material_defaults: ^0.1.3" aria-label="Copy dependency for material_defaults">Copy</button></div>
           <div class="c-foot"><a class="demo" href="/demos/material_defaults/">Run demo &#8594;</a><a href="https://pub.dev/packages/material_defaults">pub.dev</a><a href="https://github.com/Manish1Pandey/material_defaults">Source</a><span class="pts">160/160</span></div>
         </article>
-        <article class="card" data-n="middle_click_autoscroll" data-b="browser-style middle-click autoscroll for desktop and web." data-p="android ios macos windows linux web" data-live="1" style="--i:8">
+        <article class="card" data-n="middle_click_autoscroll" data-b="browser-style middle-click autoscroll for desktop and web." data-p="android ios macos windows linux web" data-live="1" style="--i:8" data-c="scrollables platform">
           <div class="media" aria-hidden="true"><span class="mtag">Demo</span><video muted loop playsinline preload="none" poster="/media/pkg/middle_click_autoscroll.webp" data-src="/media/pkg/middle_click_autoscroll.mp4"></video></div>
           <div class="c-top">
             <h3><a href="/packages/middle_click_autoscroll/">middle_click_autoscroll</a></h3>
@@ -670,7 +686,7 @@ footer a:hover{color:var(--ink);}
           <div class="dep"><code>middle_click_autoscroll: ^0.1.2</code><button class="cp" data-c="middle_click_autoscroll: ^0.1.2" aria-label="Copy dependency for middle_click_autoscroll">Copy</button></div>
           <div class="c-foot"><a class="demo" href="/demos/middle_click_autoscroll/">Run demo &#8594;</a><a href="https://pub.dev/packages/middle_click_autoscroll">pub.dev</a><a href="https://github.com/Manish1Pandey/middle_click_autoscroll">Source</a><span class="pts">160/160</span></div>
         </article>
-        <article class="card" data-n="universal_spell_check" data-b="spell check for text fields on web, macos, windows and linux." data-p="android ios macos windows linux web" data-live="1" style="--i:9">
+        <article class="card" data-n="universal_spell_check" data-b="spell check for text fields on web, macos, windows and linux." data-p="android ios macos windows linux web" data-live="1" style="--i:9" data-c="user-input text-icons-keyboard">
           <div class="media" aria-hidden="true"><span class="mtag">Demo</span><video muted loop playsinline preload="none" poster="/media/pkg/universal_spell_check.webp" data-src="/media/pkg/universal_spell_check.mp4"></video></div>
           <div class="c-top">
             <h3><a href="/packages/universal_spell_check/">universal_spell_check</a></h3>
@@ -682,7 +698,7 @@ footer a:hover{color:var(--ink);}
           <div class="dep"><code>universal_spell_check: ^0.1.3</code><button class="cp" data-c="universal_spell_check: ^0.1.3" aria-label="Copy dependency for universal_spell_check">Copy</button></div>
           <div class="c-foot"><a class="demo" href="/demos/universal_spell_check/">Run demo &#8594;</a><a href="https://pub.dev/packages/universal_spell_check">pub.dev</a><a href="https://github.com/Manish1Pandey/universal_spell_check">Source</a><span class="pts">160/160</span></div>
         </article>
-        <article class="card" data-n="web_update_guard" data-b="stops flutter web users running a stale cached build after a deploy." data-p="android ios macos windows linux web" data-live="1" style="--i:10">
+        <article class="card" data-n="web_update_guard" data-b="stops flutter web users running a stale cached build after a deploy." data-p="android ios macos windows linux web" data-live="1" style="--i:10" data-c="user-journey platform">
           <div class="media" aria-hidden="true"><span class="mtag">Demo</span><video muted loop playsinline preload="none" poster="/media/pkg/web_update_guard.webp" data-src="/media/pkg/web_update_guard.mp4"></video></div>
           <div class="c-top">
             <h3><a href="/packages/web_update_guard/">web_update_guard</a></h3>
@@ -694,7 +710,7 @@ footer a:hover{color:var(--ink);}
           <div class="dep"><code>web_update_guard: ^0.1.3</code><button class="cp" data-c="web_update_guard: ^0.1.3" aria-label="Copy dependency for web_update_guard">Copy</button></div>
           <div class="c-foot"><a class="demo" href="/demos/web_update_guard/">Run demo &#8594;</a><a href="https://pub.dev/packages/web_update_guard">pub.dev</a><a href="https://github.com/Manish1Pandey/web_update_guard">Source</a><span class="pts">160/160</span></div>
         </article>
-        <article class="card" data-n="native_proxy_resolver" data-b="resolves the os proxy per url, including pac and wpad auto-config." data-p="android ios macos windows linux" data-live="0" style="--i:11">
+        <article class="card" data-n="native_proxy_resolver" data-b="resolves the os proxy per url, including pac and wpad auto-config." data-p="android ios macos windows linux" data-live="0" style="--i:11" data-c="networking">
           <div class="media" aria-hidden="true"><span class="mtag">Demo</span><video muted loop playsinline preload="none" poster="/media/pkg/native_proxy_resolver.webp" data-src="/media/pkg/native_proxy_resolver.mp4"></video></div>
           <div class="c-top">
             <h3><a href="/packages/native_proxy_resolver/">native_proxy_resolver</a></h3>
@@ -706,7 +722,7 @@ footer a:hover{color:var(--ink);}
           <div class="dep"><code>native_proxy_resolver: ^0.1.3</code><button class="cp" data-c="native_proxy_resolver: ^0.1.3" aria-label="Copy dependency for native_proxy_resolver">Copy</button></div>
           <div class="c-foot"><a href="https://pub.dev/packages/native_proxy_resolver">pub.dev</a><a href="https://github.com/Manish1Pandey/native_proxy_resolver">Source</a><span class="pts">160/160</span></div>
         </article>
-        <article class="card" data-n="aether_thread" data-b="runs heavy work off the ui thread on warm worker isolates, in one call." data-p="android ios macos windows linux web" data-live="0" style="--i:12">
+        <article class="card" data-n="aether_thread" data-b="runs heavy work off the ui thread on warm worker isolates, in one call." data-p="android ios macos windows linux web" data-live="0" style="--i:12" data-c="architecture developer-tools">
           <div class="media" aria-hidden="true"><span class="mtag">Demo</span><video muted loop playsinline preload="none" poster="/media/pkg/aether_thread.webp" data-src="/media/pkg/aether_thread.mp4"></video></div>
           <div class="c-top">
             <h3><a href="/packages/aether_thread/">aether_thread</a></h3>
@@ -718,7 +734,7 @@ footer a:hover{color:var(--ink);}
           <div class="dep"><code>aether_thread: ^0.1.2</code><button class="cp" data-c="aether_thread: ^0.1.2" aria-label="Copy dependency for aether_thread">Copy</button></div>
           <div class="c-foot"><a href="https://pub.dev/packages/aether_thread">pub.dev</a><a href="https://github.com/Manish1Pandey/aether_thread">Source</a><span class="pts">160/160</span></div>
         </article>
-        <article class="card" data-n="morphos_ui" data-b="animates thousands of ui items at full frame rate, on one spring-driven surface." data-p="android ios macos windows linux web" data-live="1" style="--i:13">
+        <article class="card" data-n="morphos_ui" data-b="animates thousands of ui items at full frame rate, on one spring-driven surface." data-p="android ios macos windows linux web" data-live="1" style="--i:13" data-c="canvas-animation">
           <div class="media" aria-hidden="true"><span class="mtag">Demo</span><video muted loop playsinline preload="none" poster="/media/pkg/morphos_ui.webp" data-src="/media/pkg/morphos_ui.mp4"></video></div>
           <div class="c-top">
             <h3><a href="/packages/morphos_ui/">morphos_ui</a></h3>
@@ -731,7 +747,7 @@ footer a:hover{color:var(--ink);}
           <div class="c-foot"><a class="demo" href="/demos/morphos_ui/">Run demo &#8594;</a><a href="https://pub.dev/packages/morphos_ui">pub.dev</a><a href="https://github.com/Manish1Pandey/morphos_ui">Source</a><span class="pts">160/160</span></div>
         </article>
         <!-- lucia -->
-        <article class="card" data-n="lucia" data-b="state management in pure dart: plain store classes, async states and derived values, no code generation." data-p="android ios macos windows linux web" data-live="0" style="--i:14">
+        <article class="card" data-n="lucia" data-b="state management in pure dart: plain store classes, async states and derived values, no code generation." data-p="android ios macos windows linux web" data-live="0" style="--i:14" data-c="state-management architecture">
           <div class="media code" aria-hidden="true"><span class="mtag">Lucia</span><pre><span class="k">class</span> <span class="c">Counter</span> <span class="k">extends</span> <span class="c">Store</span>&lt;<span class="c">int</span>&gt; {
   <span class="c">Counter</span>() : <span class="k">super</span>(0);
   <span class="k">void</span> <span class="f">increment</span>() =&gt; <span class="f">set</span>(state + 1);
@@ -746,7 +762,7 @@ footer a:hover{color:var(--ink);}
           <div class="dep"><code>lucia: ^0.8.3</code><button class="cp" data-c="lucia: ^0.8.3" aria-label="Copy dependency for lucia">Copy</button></div>
           <div class="c-foot"><a href="https://pub.dev/packages/lucia">pub.dev</a><a href="https://github.com/Manish1Pandey/Lucia/tree/main/packages/lucia">Source</a><span class="pts">160/160</span></div>
         </article>
-        <article class="card" data-n="flutter_lucia" data-b="flutter widgets for lucia: scope, watch and react rebuild only what changed." data-p="android ios macos windows linux web" data-live="0" style="--i:15">
+        <article class="card" data-n="flutter_lucia" data-b="flutter widgets for lucia: scope, watch and react rebuild only what changed." data-p="android ios macos windows linux web" data-live="0" style="--i:15" data-c="state-management architecture">
           <div class="media code" aria-hidden="true"><span class="mtag">Lucia</span><pre><span class="c">Scope</span>.<span class="f">watch</span>(
   <span class="c">Counter</span>.new,
   (counter) =&gt; <span class="c">Text</span>(<span class="s">&#x27;Count: ${counter.state}&#x27;</span>),
@@ -761,7 +777,7 @@ footer a:hover{color:var(--ink);}
           <div class="dep"><code>flutter_lucia: ^0.8.1</code><button class="cp" data-c="flutter_lucia: ^0.8.1" aria-label="Copy dependency for flutter_lucia">Copy</button></div>
           <div class="c-foot"><a href="https://pub.dev/packages/flutter_lucia">pub.dev</a><a href="https://github.com/Manish1Pandey/Lucia/tree/main/packages/flutter_lucia">Source</a><span class="pts">160/160</span></div>
         </article>
-        <article class="card" data-n="lucia_prime" data-b="all of lucia in one dependency: state, widgets, routing, networking, grpc, folders and test helpers." data-p="android ios macos windows linux" data-live="0" style="--i:16">
+        <article class="card" data-n="lucia_prime" data-b="all of lucia in one dependency: state, widgets, routing, networking, grpc, folders and test helpers." data-p="android ios macos windows linux" data-live="0" style="--i:16" data-c="state-management architecture">
           <div class="media code" aria-hidden="true"><span class="mtag">Lucia</span><pre><span class="k">import</span> <span class="s">&#x27;package:lucia_prime/lucia_prime.dart&#x27;</span>;
 <span class="d">// Store, Scope, Watch, Nav, Net,</span>
 <span class="d">// GrpcChannel ... in one import</span></pre></div>
@@ -775,7 +791,7 @@ footer a:hover{color:var(--ink);}
           <div class="dep"><code>lucia_prime: ^0.8.0</code><button class="cp" data-c="lucia_prime: ^0.8.0" aria-label="Copy dependency for lucia_prime">Copy</button></div>
           <div class="c-foot"><a href="https://pub.dev/packages/lucia_prime">pub.dev</a><a href="https://github.com/Manish1Pandey/Lucia/tree/main/packages/lucia_prime">Source</a><span class="pts">160/160</span></div>
         </article>
-        <article class="card" data-n="lucia_router" data-b="typed screens without code generation, guards that follow your stores, tabs and dialogs." data-p="android ios macos windows linux web" data-live="0" style="--i:17">
+        <article class="card" data-n="lucia_router" data-b="typed screens without code generation, guards that follow your stores, tabs and dialogs." data-p="android ios macos windows linux web" data-live="0" style="--i:17" data-c="navigation">
           <div class="media code" aria-hidden="true"><span class="mtag">Lucia</span><pre><span class="k">final</span> home = <span class="c">Screen</span>(<span class="s">&#x27;/&#x27;</span>, () =&gt; <span class="k">const</span> <span class="c">Text</span>(<span class="s">&#x27;Home&#x27;</span>));
 <span class="k">final</span> about = <span class="c">Screen</span>(<span class="s">&#x27;/about&#x27;</span>, () =&gt; <span class="k">const</span> <span class="c">Text</span>(<span class="s">&#x27;About&#x27;</span>));
 <span class="k">final</span> nav = <span class="c">Nav</span>(screens: [home, about]);
@@ -790,7 +806,7 @@ footer a:hover{color:var(--ink);}
           <div class="dep"><code>lucia_router: ^0.8.0</code><button class="cp" data-c="lucia_router: ^0.8.0" aria-label="Copy dependency for lucia_router">Copy</button></div>
           <div class="c-foot"><a href="https://pub.dev/packages/lucia_router">pub.dev</a><a href="https://github.com/Manish1Pandey/Lucia/tree/main/packages/lucia_router">Source</a><span class="pts">160/160</span></div>
         </article>
-        <article class="card" data-n="lucia_net" data-b="http for lucia: typed json, retry, cancellation tied to store tasks, interceptors and cache." data-p="android ios macos windows linux web" data-live="0" style="--i:18">
+        <article class="card" data-n="lucia_net" data-b="http for lucia: typed json, retry, cancellation tied to store tasks, interceptors and cache." data-p="android ios macos windows linux web" data-live="0" style="--i:18" data-c="networking">
           <div class="media code" aria-hidden="true"><span class="mtag">Lucia</span><pre><span class="k">final</span> net = <span class="c">Net</span>(baseUrl: <span class="s">&#x27;https://api.example.com/v1&#x27;</span>);
 <span class="k">final</span> me = <span class="k">await</span> net.<span class="f">get</span>&lt;<span class="c">Map</span>&lt;<span class="c">String</span>, <span class="k">dynamic</span>&gt;&gt;(<span class="s">&#x27;/me&#x27;</span>);
 <span class="f">print</span>(<span class="s">&#x27;Signed in as ${me[&#x27;name&#x27;]}&#x27;</span>);</pre></div>
@@ -804,7 +820,7 @@ footer a:hover{color:var(--ink);}
           <div class="dep"><code>lucia_net: ^0.8.0</code><button class="cp" data-c="lucia_net: ^0.8.0" aria-label="Copy dependency for lucia_net">Copy</button></div>
           <div class="c-foot"><a href="https://pub.dev/packages/lucia_net">pub.dev</a><a href="https://github.com/Manish1Pandey/Lucia/tree/main/packages/lucia_net">Source</a><span class="pts">160/160</span></div>
         </article>
-        <article class="card" data-n="lucia_grpc" data-b="grpc client with its own http/2 and hpack: unary and streaming calls, deadlines, retries, gzip." data-p="android ios macos windows linux web" data-live="0" style="--i:19">
+        <article class="card" data-n="lucia_grpc" data-b="grpc client with its own http/2 and hpack: unary and streaming calls, deadlines, retries, gzip." data-p="android ios macos windows linux web" data-live="0" style="--i:19" data-c="networking">
           <div class="media code" aria-hidden="true"><span class="mtag">Lucia</span><pre><span class="k">final</span> channel = <span class="c">Http2Channel</span>(<span class="s">&#x27;api.example.com&#x27;</span>);
 <span class="k">final</span> reply = <span class="k">await</span> <span class="c">GreeterClient</span>(channel)
     .<span class="f">sayHello</span>(<span class="c">HelloRequest</span>()..name = <span class="s">&#x27;Ada&#x27;</span>);
@@ -819,7 +835,7 @@ footer a:hover{color:var(--ink);}
           <div class="dep"><code>lucia_grpc: ^0.8.1</code><button class="cp" data-c="lucia_grpc: ^0.8.1" aria-label="Copy dependency for lucia_grpc">Copy</button></div>
           <div class="c-foot"><a href="https://pub.dev/packages/lucia_grpc">pub.dev</a><a href="https://github.com/Manish1Pandey/Lucia/tree/main/packages/lucia_grpc">Source</a><span class="pts">160/160</span></div>
         </article>
-        <article class="card" data-n="lucia_paths" data-b="the app&#x27;s own data and cache folders on every native platform; opens lucia&#x27;s file storage in one call." data-p="android ios macos windows linux" data-live="0" style="--i:20">
+        <article class="card" data-n="lucia_paths" data-b="the app&#x27;s own data and cache folders on every native platform; opens lucia&#x27;s file storage in one call." data-p="android ios macos windows linux" data-live="0" style="--i:20" data-c="storage helpers">
           <div class="media code" aria-hidden="true"><span class="mtag">Lucia</span><pre><span class="c">WidgetsFlutterBinding</span>.<span class="f">ensureInitialized</span>();
 <span class="c">Lucia</span>.storage = <span class="k">await</span> <span class="f">fileStorageInAppData</span>();
 <span class="d">// Persist now saves to the app folder</span></pre></div>
@@ -833,7 +849,7 @@ footer a:hover{color:var(--ink);}
           <div class="dep"><code>lucia_paths: ^0.8.1</code><button class="cp" data-c="lucia_paths: ^0.8.1" aria-label="Copy dependency for lucia_paths">Copy</button></div>
           <div class="c-foot"><a href="https://pub.dev/packages/lucia_paths">pub.dev</a><a href="https://github.com/Manish1Pandey/Lucia/tree/main/packages/lucia_paths">Source</a><span class="pts">160/160</span></div>
         </article>
-        <article class="card" data-n="lucia_test" data-b="test helpers for lucia stores: storetest, whenstates and pumpwithstores for widget tests." data-p="android ios macos windows linux" data-live="0" style="--i:21">
+        <article class="card" data-n="lucia_test" data-b="test helpers for lucia stores: storetest, whenstates and pumpwithstores for widget tests." data-p="android ios macos windows linux" data-live="0" style="--i:21" data-c="developer-tools">
           <div class="media code" aria-hidden="true"><span class="mtag">Lucia</span><pre><span class="f">storeTest</span>&lt;<span class="c">Counter</span>&gt;(<span class="s">&#x27;increments&#x27;</span>,
   build: <span class="c">Counter</span>.new,
   act: (s) =&gt; s.<span class="f">increment</span>(),
@@ -848,7 +864,7 @@ footer a:hover{color:var(--ink);}
           <div class="dep"><code>lucia_test: ^0.8.1</code><button class="cp" data-c="lucia_test: ^0.8.1" aria-label="Copy dependency for lucia_test">Copy</button></div>
           <div class="c-foot"><a href="https://pub.dev/packages/lucia_test">pub.dev</a><a href="https://github.com/Manish1Pandey/Lucia/tree/main/packages/lucia_test">Source</a><span class="pts">160/160</span></div>
         </article>
-        <article class="card" data-n="lucia_lint" data-b="ide diagnostics and quick fixes for lucia, as a dart analyzer plugin." data-p="android ios macos windows linux" data-live="0" style="--i:22">
+        <article class="card" data-n="lucia_lint" data-b="ide diagnostics and quick fixes for lucia, as a dart analyzer plugin." data-p="android ios macos windows linux" data-live="0" style="--i:22" data-c="developer-tools">
           <div class="media code" aria-hidden="true"><span class="mtag">Lucia</span><pre><span class="d"># analysis_options.yaml</span>
 <span class="k">plugins</span>:
   <span class="k">lucia_lint</span>: ^0.11.0
@@ -955,7 +971,7 @@ document.addEventListener('keydown',function(e){
       cards=[].slice.call(document.querySelectorAll('.card')),
       q=document.getElementById('q'), empty=document.getElementById('empty'),
       grid=document.getElementById('grid'), chips=document.getElementById('chips'),
-      sortEl=document.getElementById('sort'), res=document.getElementById('res'), clr=document.getElementById('clr'),
+      sortEl=document.getElementById('sort'), catEl=document.getElementById('cat'), cat='all', res=document.getElementById('res'), clr=document.getElementById('clr'),
       f='all', sort='featured', TOTAL=cards.length;
   cards.forEach(function(c,i){ c.dataset.o=i; });
 
@@ -977,18 +993,19 @@ document.addEventListener('keydown',function(e){
     var s=document.createElement('span'); s.className='n'; s.textContent=n; b.appendChild(s);
   });
 
-  /* state <-> URL (?q=&f=&sort=) so a filtered view can be shared and survives back/forward */
+  /* state <-> URL (?q=&f=&cat=&sort=) so a filtered view can be shared and survives back/forward */
   function readURL(){
     var p=new URLSearchParams(location.search);
     q.value=p.get('q')||''; f=p.get('f')||'all'; sort=p.get('sort')||'featured';
     if(!chips.querySelector('[data-f="'+f+'"]')) f='all';
     if(!sortEl.querySelector('option[value="'+sort+'"]')) sort='featured';
+    cat=p.get('cat')||'all'; var co=catEl.querySelector('option[value="'+cat+'"]'); if(!co||co.disabled) cat='all'; catEl.value=cat;
     sortEl.value=sort;
     [].slice.call(chips.children).forEach(function(c){ c.setAttribute('aria-pressed',String(c.dataset.f===f)); });
   }
   function writeURL(){
     var p=new URLSearchParams(), t=q.value.trim();
-    if(t) p.set('q',t); if(f!=='all') p.set('f',f); if(sort!=='featured') p.set('sort',sort);
+    if(t) p.set('q',t); if(f!=='all') p.set('f',f); if(cat!=='all') p.set('cat',cat); if(sort!=='featured') p.set('sort',sort);
     var s=p.toString(); history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash);
   }
 
@@ -1008,13 +1025,14 @@ document.addEventListener('keydown',function(e){
     [].slice.call(grid.children).forEach(function(c){
       var okF = f==='all' || (f==='live' ? c.dataset.live==='1' : c.dataset.p.split(' ').indexOf(f)!==-1);
       var okT = !t || c.dataset.n.indexOf(t.replace(/\s+/g,'_'))!==-1 || c.dataset.b.indexOf(t)!==-1;
-      var v = okF && okT;
+      var okC = cat==='all' || (c.dataset.c||'').split(' ').indexOf(cat)!==-1;
+      var v = okF && okT && okC;
       c.style.display = v ? '' : 'none';
       if(v){ c.style.setProperty('--i',k++); if(fromUser) c.classList.add('in'); shown++; }
     });
     grid.style.display = shown ? '' : 'none';
     empty.style.display = shown ? 'none' : 'block';
-    var filtered = t || f!=='all';
+    var filtered = t || f!=='all' || cat!=='all';
     res.innerHTML = filtered ? 'Showing <b>'+shown+'</b> of '+TOTAL+' packages' : 'Showing all <b>'+TOTAL+'</b> packages';
     clr.hidden = !filtered;
     if(fromUser) writeURL();
@@ -1028,7 +1046,8 @@ document.addEventListener('keydown',function(e){
     apply(true);
   });
   sortEl.addEventListener('change',function(){ sort=sortEl.value; apply(true); });
-  function clearAll(){ q.value=''; f='all'; [].slice.call(chips.children).forEach(function(c){ c.setAttribute('aria-pressed',String(c.dataset.f==='all')); }); apply(true); q.focus(); }
+  catEl.addEventListener('change',function(){ cat=catEl.value; apply(true); });
+  function clearAll(){ q.value=''; f='all'; cat='all'; catEl.value='all'; [].slice.call(chips.children).forEach(function(c){ c.setAttribute('aria-pressed',String(c.dataset.f==='all')); }); apply(true); q.focus(); }
   clr.addEventListener('click',clearAll);
   document.getElementById('empty-clr').addEventListener('click',clearAll);
   document.addEventListener('pubdata',function(){ if(sort!=='featured'&&sort!=='az') apply(false); });
@@ -1190,6 +1209,15 @@ document.addEventListener('keydown',function(e){
 </script>
 <script src="/exit-confirm.js" data-app="flutterdev.in"></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4321e47ebde948179272a962602c33a0"}'></script><!-- End Cloudflare Web Analytics -->
+
+
+
+
+
+
+
+
+
 
 
 

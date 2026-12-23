@@ -348,6 +348,8 @@ footer a:hover{color:var(--ink);}
   padding:10px 34px 10px 13px; border-radius:10px; border:1px solid var(--line); background:var(--surf);}
 .sort select:hover{border-color:var(--line2);}
 .sort select:focus-visible{outline:2px solid var(--brand); outline-offset:2px;}
+.sort.cat{order:9;}
+.sort.cat select{width:200px; text-overflow:ellipsis; white-space:nowrap; overflow:hidden; padding-right:30px;}
 .sort svg{position:absolute; right:11px; top:50%; width:14px; height:14px; transform:translateY(-50%); fill:none; stroke:var(--mute); stroke-width:2; pointer-events:none;}
 .res{display:flex; align-items:center; gap:12px; margin:0; font-size:13.5px; color:var(--mute);}
 .res b{color:var(--ink); font-weight:600;}
@@ -363,6 +365,10 @@ footer a:hover{color:var(--ink);}
     -webkit-mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 28px),transparent);
             mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 28px),transparent);}
   .chips::-webkit-scrollbar{display:none;} .chip{flex:none;}
+  .tools::before{content:""; order:3; flex:0 0 100%; height:0; margin-top:-10px;}
+  .sort.cat{order:4; flex:0 0 40%; max-width:40%;} .sort.cat select{width:100%;}
+  .tools .chips{order:5; flex:1 1 0; min-width:0; margin-left:0; padding-left:0;
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent); mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);}
   .sec-h{margin-bottom:18px;}
 }
 
@@ -448,8 +454,6 @@ footer a:hover{color:var(--ink);}
 .inst-links a:hover{border-color:color-mix(in srgb,var(--brand) 55%,var(--line)); color:var(--brand);}
 .inst-links a.demo{color:var(--brand); border-color:color-mix(in srgb,var(--brand) 35%,var(--line));}
 .art{padding:40px 0 70px; max-width:820px;} .art h1{font-size:clamp(30px,5vw,44px); letter-spacing:-.03em; margin:6px 0 10px;} .art .meta{color:var(--mute); font-size:14px; margin-bottom:26px;} .crumbs{font-size:13.5px; color:var(--mute);} .crumbs a{color:var(--mute); text-decoration:none;} .alist{list-style:none; padding:0;} .alist li{border:1px solid var(--line); background:var(--surf); border-radius:14px; padding:16px 18px; margin-bottom:12px;} .alist a{font-weight:650; color:var(--ink); text-decoration:none; font-size:18px;} .alist p{margin:6px 0 0; color:var(--mute);}</style>
-
-
 
 
 <!-- pwa --><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="flutterdev.in"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="stylesheet" href="/app.css"><script src="/app.js"></script><!-- /pwa -->
@@ -543,8 +547,6 @@ function f(){var c=r.getAttribute('data-t');if(!c)c='dark';var n=c==='dark'?'lig
 document.getElementById('tt').addEventListener('click',function(){if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.startViewTransition(f);else f();});
 document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){navigator.clipboard&&navigator.clipboard.writeText(b.dataset.c).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},1400);});});});})();</script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4321e47ebde948179272a962602c33a0"}'></script><!-- End Cloudflare Web Analytics -->
-
-
 
 
 <!-- pwa --><script src="/install.js" data-app="flutterdev.in" data-icon="/icons/icon-192.png" defer></script><script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js')});</script><!-- /pwa -->

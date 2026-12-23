@@ -354,6 +354,8 @@ footer a:hover{color:var(--ink);}
   padding:10px 34px 10px 13px; border-radius:10px; border:1px solid var(--line); background:var(--surf);}
 .sort select:hover{border-color:var(--line2);}
 .sort select:focus-visible{outline:2px solid var(--brand); outline-offset:2px;}
+.sort.cat{order:9;}
+.sort.cat select{width:200px; text-overflow:ellipsis; white-space:nowrap; overflow:hidden; padding-right:30px;}
 .sort svg{position:absolute; right:11px; top:50%; width:14px; height:14px; transform:translateY(-50%); fill:none; stroke:var(--mute); stroke-width:2; pointer-events:none;}
 .res{display:flex; align-items:center; gap:12px; margin:0; font-size:13.5px; color:var(--mute);}
 .res b{color:var(--ink); font-weight:600;}
@@ -369,6 +371,10 @@ footer a:hover{color:var(--ink);}
     -webkit-mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 28px),transparent);
             mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 28px),transparent);}
   .chips::-webkit-scrollbar{display:none;} .chip{flex:none;}
+  .tools::before{content:""; order:3; flex:0 0 100%; height:0; margin-top:-10px;}
+  .sort.cat{order:4; flex:0 0 40%; max-width:40%;} .sort.cat select{width:100%;}
+  .tools .chips{order:5; flex:1 1 0; min-width:0; margin-left:0; padding-left:0;
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent); mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);}
   .sec-h{margin-bottom:18px;}
 }
 
@@ -470,8 +476,6 @@ footer a:hover{color:var(--ink);}
 .more-pk a:hover{border-color:var(--brand); color:var(--brand);}
 .pk-meta .tag#dl{font-family:var(--f-m); font-weight:500;}
 </style>
-
-
 
 
 
@@ -855,8 +859,6 @@ fetch('https://pub.dev/api/packages/lucia/score').then(function(r){return r.ok?r
   d.title=n==null?'Downloads appear after the first daily count on pub.dev':'Downloads in the last 30 days, from pub.dev'; d.hidden=false;
 }).catch(function(){});</script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4321e47ebde948179272a962602c33a0"}'></script><!-- End Cloudflare Web Analytics -->
-
-
 
 
 
