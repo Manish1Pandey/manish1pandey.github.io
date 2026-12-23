@@ -31,6 +31,7 @@ for fn in sorted(os.listdir(src)):
 
 items += [
     {'k': 'Page', 't': 'All packages', 'd': 'Search, filter and sort every package', 'u': '/#packages'},
+    {'k': 'Page', 't': 'Lucia', 'd': 'State management for Flutter: store, widgets, router, HTTP, gRPC, tests and lint', 'u': '/lucia/'},
     {'k': 'Page', 't': 'Live demos', 'd': 'Real Flutter web builds, running in your browser', 'u': '/demos/'},
     {'k': 'Page', 't': 'Articles', 'd': 'Notes on Flutter, proven with tests', 'u': '/articles/'},
     {'k': 'Page', 't': 'About Manish', 'd': 'Flutter developer, Bangalore', 'u': '/about/'},

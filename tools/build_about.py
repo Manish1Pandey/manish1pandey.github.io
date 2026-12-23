@@ -16,10 +16,11 @@ footer = re.search(r'<footer class="wrap">.*?</footer>', home, re.S).group(0)
 theme_js = re.search(r"<script>\(function\(\)\{var r=document\.documentElement.*?</script>",
                      open(os.path.join(ROOT, 'packages/mobius_carousel/index.html'), encoding='utf8').read(), re.S).group(0)
 e = lambda s: html.escape(s, quote=True)
+N_PKG = len(re.findall(r'<article class="card"', home))   # package count, from the home cards
 
 URL = 'https://flutterdev.in/about/'
 DESC = ('Manish Kumar Panday, Flutter developer in Bangalore. Software Engineer at Innopay, building payment apps '
-        'with 6M+ downloads, author of 14 open-source Flutter packages and DartIsCool.')
+        'with 6M+ downloads, author of %d open-source Flutter packages and DartIsCool.' % N_PKG)
 LINKEDIN = 'https://www.linkedin.com/in/manish-flutter'
 GITHUB = 'https://github.com/Manish1Pandey'
 # Contact details are stored reversed and assembled on click, so simple scrapers miss them.
@@ -200,7 +201,7 @@ page = f"""<!DOCTYPE html>
     <div>
       <h1>Manish Kumar Panday</h1>
       <p class="role"><b>Flutter developer</b> · Software Engineer at Innopay · Bangalore, India</p>
-      <p class="lede">I'm a Flutter engineer drawn to the hard parts. At Innopay, I build payment apps downloaded more than 6 million times. On my own, I've published 14 open-source packages, written a rendering engine that keeps 100,000 moving items smooth, and created DartIsCool, a free course that teaches algorithms from scratch.</p>
+      <p class="lede">I'm a Flutter engineer drawn to the hard parts. At Innopay, I build payment apps downloaded more than 6 million times. On my own, I've published {N_PKG} open-source packages, written a rendering engine that keeps 100,000 moving items smooth, and created DartIsCool, a free course that teaches algorithms from scratch.</p>
       <div class="contact-row">{contact_buttons(True)}</div>
     </div>
   </header>

@@ -84,15 +84,27 @@ PAGE_CSS = """
 .pk-meta .tag#dl{font-family:var(--f-m); font-weight:500;}
 """
 
+# Packages that live in one repo (folder per package) instead of a repo of their own.
+LUCIA = {'lucia', 'flutter_lucia', 'lucia_prime', 'lucia_router', 'lucia_net', 'lucia_grpc', 'lucia_paths', 'lucia_test', 'lucia_lint'}
+
+def where(name):
+    """(repo, folder in it) of a package's source."""
+    return ('Lucia', 'packages/%s/' % name) if name in LUCIA else (name, '')
+
+def source_url(name):
+    repo, folder = where(name)
+    return 'https://github.com/%s/%s' % (OWNER, repo) + ('/tree/main/' + folder.rstrip('/') if folder else '')
+
 def gh(args, inp=None):
     return subprocess.run(['gh'] + args, input=inp, capture_output=True, text=True, check=True).stdout
 
 def render(name, md):
     md = re.sub(r'\A\s*#\s[^\n]*\n', '', md)   # the page's own <h1> carries the name
     md = re.sub(r'^## Links\n[\s\S]*?(?=^## |\Z)', '', md, flags=re.M)   # README's links point back to this very site
-    out = gh(['api', 'markdown', '--input', '-'], json.dumps({'text': md, 'mode': 'markdown', 'context': OWNER + '/' + name}))
-    raw = 'https://raw.githubusercontent.com/%s/%s/HEAD/' % (OWNER, name)
-    blob = 'https://github.com/%s/%s/blob/HEAD/' % (OWNER, name)
+    repo, folder = where(name)
+    out = gh(['api', 'markdown', '--input', '-'], json.dumps({'text': md, 'mode': 'markdown', 'context': OWNER + '/' + repo}))
+    raw = 'https://raw.githubusercontent.com/%s/%s/HEAD/%s' % (OWNER, repo, folder)
+    blob = 'https://github.com/%s/%s/blob/HEAD/%s' % (OWNER, repo, folder)
     out = re.sub(r'(<img[^>]*\ssrc=")(?!https?:|data:)\.?/?([^"]+)"', lambda m: m.group(1) + raw + m.group(2) + '"', out)
     out = re.sub(r'(<a[^>]*\shref=")(?!https?:|#|mailto:)\.?/?([^"]+)"', lambda m: m.group(1) + blob + m.group(2) + '"', out)
     out = re.sub(r'<img ', '<img loading="lazy" ', out)
@@ -107,7 +119,9 @@ for name, plats, live in cards:
     pub = json.load(urllib.request.urlopen('https://pub.dev/api/packages/' + name))['latest']
     ver, desc = pub['version'], pub['pubspec']['description'].strip()
     blurb = re.search(r'data-n="%s"[\s\S]*?<p class="blurb">([^<]*)</p>' % name, home).group(1)
-    md = gh(['api', 'repos/%s/%s/readme' % (OWNER, name), '-H', 'Accept: application/vnd.github.raw'])
+    repo, folder = where(name)
+    md = gh(['api', 'repos/%s/%s/%s' % (OWNER, repo, 'contents/%sREADME.md' % folder if folder else 'readme'), '-H', 'Accept: application/vnd.github.raw'])
+    src = source_url(name)
     body = render(name, md)
     url = SITE + 'packages/' + name + '/'
     title = '%s · Flutter package: %s | flutterdev.in' % (name, blurb.rstrip('.'))
@@ -115,7 +129,7 @@ for name, plats, live in cards:
     platforms = [PLAT[p] for p in plats.split() if p in PLAT]
     ld = [
         {'@context': 'https://schema.org', '@type': 'SoftwareSourceCode', 'name': name, 'description': desc, 'url': url,
-         'codeRepository': 'https://github.com/%s/%s' % (OWNER, name), 'programmingLanguage': 'Dart', 'runtimePlatform': 'Flutter',
+         'codeRepository': src, 'programmingLanguage': 'Dart', 'runtimePlatform': 'Flutter',
          'version': ver, 'license': 'https://opensource.org/licenses/MIT', 'author': AUTHOR,
          'targetProduct': {'@type': 'SoftwareApplication', 'name': name, 'operatingSystem': ', '.join(platforms), 'applicationCategory': 'DeveloperApplication'}},
         {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
@@ -159,7 +173,7 @@ for name, plats, live in cards:
     <h1>{e(name)}</h1>
     <p class="lede">{e(desc)}</p>
     <div class="pk-meta"><span class="tag">v{e(ver)}</span><span class="tag ok" id="pts">160/160 pub points</span><span class="tag" id="dl" hidden></span><span class="tag">MIT</span>{''.join('<span class="tag">%s</span>' % p for p in platforms)}</div>
-    <div class="pk-actions"><a class="btn pri" href="https://pub.dev/packages/{name}">View on pub.dev &#8594;</a>{demo}<a class="btn sec" href="https://github.com/{OWNER}/{name}">Source on GitHub</a></div>
+    <div class="pk-actions"><a class="btn pri" href="https://pub.dev/packages/{name}">View on pub.dev &#8594;</a>{demo}<a class="btn sec" href="{src}">Source on GitHub</a></div>
   </header>
   <div class="pk-body">
   <article class="md">
@@ -172,7 +186,7 @@ for name, plats, live in cards:
       <div class="inst-tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="yaml">pubspec.yaml</button><button role="tab" aria-selected="false" data-tab="cli">Terminal</button></div>
       <div class="dep" data-pane="yaml"><code>{name}: ^{e(ver)}</code><button class="cp" data-c="{name}: ^{e(ver)}" aria-label="Copy dependency for {name}">Copy</button></div>
       <div class="dep" data-pane="cli" hidden><code>flutter pub add {name}</code><button class="cp" data-c="flutter pub add {name}" aria-label="Copy install command for {name}">Copy</button></div>
-      <div class="inst-links">{side_demo}<a href="https://pub.dev/packages/{name}">pub.dev <span>&#8599;</span></a><a href="https://github.com/{OWNER}/{name}">Source on GitHub <span>&#8599;</span></a><a href="https://pub.dev/documentation/{name}/latest/">API reference <span>&#8599;</span></a></div>
+      <div class="inst-links">{side_demo}<a href="https://pub.dev/packages/{name}">pub.dev <span>&#8599;</span></a><a href="{src}">Source on GitHub <span>&#8599;</span></a><a href="https://pub.dev/documentation/{name}/latest/">API reference <span>&#8599;</span></a></div>
     </section>
   </aside>
   </div>
