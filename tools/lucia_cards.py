@@ -98,5 +98,7 @@ home = re.sub(r'(<b>)\d+(</b> packages on pub\.dev)', r'\g<1>%d\2' % total, home
 home = re.sub(r'(<div><b>)\d+(</b><span>published packages)', r'\g<1>%d\2' % total, home)
 home = re.sub(r'(Showing all <b>)\d+(</b> packages)', r'\g<1>%d\2' % total, home)
 home = re.sub(r'(flutterdev\.in — Flutter packages, built for production\. )\d+( packages)', r'\g<1>%d\2' % total, home)
+# meta description + og:description open with the count (digits or a spelled-out word): keep them in step too
+home = re.sub(r'(<meta (?:name="description"|property="og:description") content=")(?:\d+|[A-Z][a-z]+(?:-[a-z]+)?)( production-ready)', r'\g<1>%d\2' % total, home)
 open(PATH, 'w', encoding='utf8').write(home)
 print('home: %d Lucia cards, %d packages in all' % (len(CARDS), total))

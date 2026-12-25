@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Build one page per package at /packages/<name>/ from the package's README on GitHub and its pub.dev metadata.
+"""Build one page per package at /packages/<name>/ from the README of the package's latest pub.dev release and its pub.dev metadata.
 Reuses the home page's styles, nav and footer so every page looks like the site. Re-run after a README or version change.
-Needs: the GitHub CLI (`gh`, signed in) for README fetch + GitHub-flavoured Markdown rendering.
+Needs: the GitHub CLI (`gh`, signed in) for GitHub-flavoured Markdown rendering.
   python3 tools/build_package_pages.py
 """
-import html, json, os, re, subprocess, urllib.request
+import html, io, json, os, re, subprocess, tarfile, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://flutterdev.in/'
@@ -95,16 +95,33 @@ def source_url(name):
     repo, folder = where(name)
     return 'https://github.com/%s/%s' % (OWNER, repo) + ('/tree/main/' + folder.rstrip('/') if folder else '')
 
+def released_readme(pub):
+    """README.md of the version pub.dev serves as latest, read from its archive.
+    GitHub HEAD may already document changes that are not released yet, next to an install line for the old version."""
+    with tarfile.open(fileobj=io.BytesIO(urllib.request.urlopen(pub['archive_url']).read()), mode='r:gz') as tar:
+        member = next(m for m in tar.getmembers() if m.isfile() and m.name.lstrip('./') == 'README.md')
+        return tar.extractfile(member).read().decode('utf8')
+
 def gh(args, inp=None):
     return subprocess.run(['gh'] + args, input=inp, capture_output=True, text=True, check=True).stdout
 
-def render(name, md):
+def release_ref(name, ver):
+    """Git ref of the released version, so README links and images match the README text (which comes from the release).
+    Tries the release tag (`<pkg>-v<ver>` in the Lucia monorepo, `v<ver>` or `<ver>` in a repo of its own); HEAD only when no such tag exists."""
+    repo, _ = where(name)
+    for tag in (['%s-v%s' % (name, ver)] if name in LUCIA else ['v' + ver, ver]):
+        r = subprocess.run(['gh', 'api', 'repos/%s/%s/git/ref/tags/%s' % (OWNER, repo, tag)], capture_output=True, text=True)
+        if r.returncode == 0:
+            return tag
+    return 'HEAD'
+
+def render(name, md, ref='HEAD'):
     md = re.sub(r'\A\s*#\s[^\n]*\n', '', md)   # the page's own <h1> carries the name
     md = re.sub(r'^## Links\n[\s\S]*?(?=^## |\Z)', '', md, flags=re.M)   # README's links point back to this very site
     repo, folder = where(name)
     out = gh(['api', 'markdown', '--input', '-'], json.dumps({'text': md, 'mode': 'markdown', 'context': OWNER + '/' + repo}))
-    raw = 'https://raw.githubusercontent.com/%s/%s/HEAD/%s' % (OWNER, repo, folder)
-    blob = 'https://github.com/%s/%s/blob/HEAD/%s' % (OWNER, repo, folder)
+    raw = 'https://raw.githubusercontent.com/%s/%s/%s/%s' % (OWNER, repo, ref, folder)
+    blob = 'https://github.com/%s/%s/blob/%s/%s' % (OWNER, repo, ref, folder)
     out = re.sub(r'(<img[^>]*\ssrc=")(?!https?:|data:)\.?/?([^"]+)"', lambda m: m.group(1) + raw + m.group(2) + '"', out)
     out = re.sub(r'(<a[^>]*\shref=")(?!https?:|#|mailto:)\.?/?([^"]+)"', lambda m: m.group(1) + blob + m.group(2) + '"', out)
     out = re.sub(r'<img ', '<img loading="lazy" ', out)
@@ -121,11 +138,10 @@ sitemap_urls = []
 for name, plats, live in cards:
     pub = json.load(urllib.request.urlopen('https://pub.dev/api/packages/' + name))['latest']
     ver, desc = pub['version'], pub['pubspec']['description'].strip()
-    blurb = re.search(r'data-n="%s"[\s\S]*?<p class="blurb">([^<]*)</p>' % name, home).group(1)
-    repo, folder = where(name)
-    md = gh(['api', 'repos/%s/%s/%s' % (OWNER, repo, 'contents/%sREADME.md' % folder if folder else 'readme'), '-H', 'Accept: application/vnd.github.raw'])
+    blurb = html.unescape(re.search(r'data-n="%s"[\s\S]*?<p class="blurb">([^<]*)</p>' % name, home).group(1))
+    md = released_readme(pub)
     src = source_url(name)
-    body = render(name, md)
+    body = render(name, md, release_ref(name, ver))
     url = SITE + 'packages/' + name + '/'
     title = '%s · Flutter package: %s | flutterdev.in' % (name, blurb.rstrip('.'))
     meta_desc = desc if len(desc) <= 160 else desc[:157].rsplit(' ', 1)[0] + '…'

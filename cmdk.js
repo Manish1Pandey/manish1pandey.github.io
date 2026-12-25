@@ -87,6 +87,8 @@
       else if (e.key === 'Tab') { e.preventDefault(); move(e.shiftKey ? -1 : 1); }
     });
     list.addEventListener('mousemove', function (e) { var li = e.target.closest('.qk-it'); if (li) setSel(+li.dataset.i, false); });
+    // a plain mouse click navigates by default; close first so a same-page result (/#packages) or a bfcache return does not leave the palette open and scroll locked
+    list.addEventListener('click', function (e) { var a = e.target.closest('.qk-it a'); if (a && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) close(); });
   }
 
   // a real click (not location.href) so app.js's link rule runs in the installed app: course links open /learn/, other sites the browser

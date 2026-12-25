@@ -5,10 +5,10 @@
 <!-- kit --><link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin><script>(function(){var r=document.documentElement;r.classList.add('js');try{var s=localStorage.getItem('t');if(s)r.setAttribute('data-t',s);}catch(e){}})();</script><!-- /kit -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>flutterdev.in &mdash; open-source Flutter &amp; Dart packages</title>
-<meta name="description" content="Fourteen production-ready, open-source Flutter and Dart packages. Eight run live in your browser. Every package scores 160/160 on pub.dev.">
+<meta name="description" content="23 production-ready, open-source Flutter and Dart packages. Eight run live in your browser. Every package scores 160/160 on pub.dev.">
 <meta name="theme-color" content="#07090d">
 <meta property="og:title" content="flutterdev.in &mdash; open-source Flutter &amp; Dart packages">
-<meta property="og:description" content="Fourteen production-ready Flutter packages. Eight run live in your browser.">
+<meta property="og:description" content="23 production-ready Flutter packages. Eight run live in your browser.">
 <meta property="og:url" content="https://flutterdev.in/">
 <link rel="canonical" href="https://flutterdev.in/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"flutterdev.in","alternateName":["flutterdev","FlutterDev India","flutterdev in"],"url":"https://flutterdev.in/","inLanguage":"en","author":{"@type":"Person","name":"Manish Kumar Panday"}}</script>
@@ -1185,7 +1185,8 @@ document.addEventListener('keydown',function(e){
     var P=picked.map(function(c){
       var ver=(c.querySelector('.ver')||{}).textContent||'', up=c.dataset.up, dl=c.dataset.dl;
       return {n:c.dataset.n, b:(c.querySelector('.blurb')||{}).textContent||'', v:ver.trim(), up:up, dl:dl==null?null:+dl,
-              pts:((c.querySelector('.pts')||{}).textContent||'').trim(), p:c.dataset.p.split(' '), live:c.dataset.live==='1'};
+              pts:((c.querySelector('.pts')||{}).textContent||'').trim(), p:c.dataset.p.split(' '), live:c.dataset.live==='1',
+              src:(c.querySelector('.c-foot a[href*="github.com"]')||{}).href||''};
     });
     var maxDl=Math.max.apply(null,P.map(function(x){return x.dl||0;})), newest=P.map(function(x){return x.up||'';}).sort().pop();
     var h='<thead><tr><th></th>'+P.map(function(x){return '<th scope="col"><a href="/packages/'+x.n+'/">'+esc(x.n)+'</a></th>';}).join('')+'</tr></thead><tbody>';
@@ -1198,7 +1199,7 @@ document.addEventListener('keydown',function(e){
     PLAT.forEach(function(pl){ h+=row(pl[1],P.map(function(x){ return x.p.indexOf(pl[0])>=0?'<span class="yes">&#10003; Yes</span>':'<span class="no">&mdash;</span>'; })); });
     h+=row('Live demo',P.map(function(x){ return x.live?'<a href="/demos/'+x.n+'/">&#9658; Run it</a>':'<span class="no">&mdash;</span>'; }));
     h+=row('Install',P.map(function(x){ return '<code>'+esc(x.n)+': ^'+esc(x.v)+'</code>'; }));
-    h+=row('Links',P.map(function(x){ return '<span class="lk"><a href="https://pub.dev/packages/'+x.n+'">pub.dev</a><a href="https://github.com/Manish1Pandey/'+x.n+'">Source</a></span>'; }));
+    h+=row('Links',P.map(function(x){ return '<span class="lk"><a href="https://pub.dev/packages/'+x.n+'">pub.dev</a>'+(x.src?'<a href="'+esc(x.src)+'">Source</a>':'')+'</span>'; }));
     dlg.querySelector('table').innerHTML=h+'</tbody>';
     dlg.classList.add('open'); document.documentElement.style.overflow='hidden'; dlg.querySelector('.cmpd-hd button').focus();
   }

@@ -39,7 +39,7 @@ cards = re.findall(r'<article class="card" data-n="([a-z_0-9]+)"[^>]*data-live="
 FEATURED = 'morphos_ui'
 pk_cards = ''.join(
     f'<a class="pk-card" href="/packages/{n}/" data-n="{n}"><span class="pk-name">{e(n)}</span>'
-    f'<span class="pk-blurb">{e(b)}</span><span class="pk-foot"><span class="pk-ver">v{e(v)}</span>'
+    f'<span class="pk-blurb">{e(html.unescape(b))}</span><span class="pk-foot"><span class="pk-ver">v{e(v)}</span>'
     f'{"<span class=pk-live>&#9658; demo</span>" if live == "1" else ""}<span class="pk-dl"></span></span></a>'
     for n, live, v, b in cards if n != FEATURED)
 n_packages = len(cards)
