@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://flutterdev.in/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"lucia_prime","description":"All of Lucia in one dependency: state management, widgets, routing, networking, gRPC, app folders and test helpers. The same code as the separate Lucia packages, re-exported.","url":"https://flutterdev.in/packages/lucia_prime/","codeRepository":"https://github.com/Manish1Pandey/Lucia/tree/main/packages/lucia_prime","programmingLanguage":"Dart","runtimePlatform":"Flutter","version":"0.8.0","license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"Manish Kumar Panday","url":"https://flutterdev.in/"},"targetProduct":{"@type":"SoftwareApplication","name":"lucia_prime","operatingSystem":"Android, iOS, macOS, Windows, Linux","applicationCategory":"DeveloperApplication"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"flutterdev.in","item":"https://flutterdev.in/"},{"@type":"ListItem","position":2,"name":"Packages","item":"https://flutterdev.in/#packages"},{"@type":"ListItem","position":3,"name":"lucia_prime","item":"https://flutterdev.in/packages/lucia_prime/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"lucia_prime","description":"All of Lucia in one dependency: state management, widgets, routing, networking, gRPC, app folders and test helpers. The same code as the separate Lucia packages, re-exported.","url":"https://flutterdev.in/packages/lucia_prime/","codeRepository":"https://github.com/Manish1Pandey/Lucia/tree/main/packages/lucia_prime","programmingLanguage":"Dart","runtimePlatform":"Flutter","version":"0.8.1","license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"Manish Kumar Panday","url":"https://flutterdev.in/"},"targetProduct":{"@type":"SoftwareApplication","name":"lucia_prime","operatingSystem":"","applicationCategory":"DeveloperApplication"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"flutterdev.in","item":"https://flutterdev.in/"},{"@type":"ListItem","position":2,"name":"Packages","item":"https://flutterdev.in/#packages"},{"@type":"ListItem","position":3,"name":"lucia_prime","item":"https://flutterdev.in/packages/lucia_prime/"}]}</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='58 16 226 266'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%232fe3c8'/><stop offset='1' stop-color='%237c66ff'/></linearGradient></defs><path d='M196 24 66 154l40 40L276 24z' fill='url(%23g)'/><path d='M196 140 130 206l40 40 66-66z' fill='url(%23g)' opacity='.82'/><path d='M106 194 66 234l40 40h84l-44-44z' fill='url(%23g)' opacity='.6'/></svg>">
 <style>
 /* self-hosted fonts (SIL Open Font License): Manrope display, Inter text, JetBrains Mono code */
@@ -521,7 +521,7 @@ footer a:hover{color:var(--ink);}
   <header class="pk-head">
     <h1>lucia_prime</h1>
     <p class="lede">All of Lucia in one dependency: state management, widgets, routing, networking, gRPC, app folders and test helpers. The same code as the separate Lucia packages, re-exported.</p>
-    <div class="pk-meta"><span class="tag">v0.8.0</span><span class="tag ok" id="pts">160/160 pub points</span><span class="tag" id="dl" hidden></span><span class="tag">MIT</span><span class="tag">Android</span><span class="tag">iOS</span><span class="tag">macOS</span><span class="tag">Windows</span><span class="tag">Linux</span></div>
+    <div class="pk-meta"><span class="tag">v0.8.1</span><span class="tag ok" id="pts">160/160 pub points</span><span class="tag" id="dl" hidden></span><span class="tag">MIT</span></div>
     <div class="pk-actions"><a class="btn pri" href="https://pub.dev/packages/lucia_prime">View on pub.dev &#8594;</a><a class="btn sec" href="https://github.com/Manish1Pandey/Lucia/tree/main/packages/lucia_prime">Source on GitHub</a></div>
   </header>
   <div class="pk-body">
@@ -577,9 +577,13 @@ footer a:hover{color:var(--ink);}
 </tr>
 </tbody>
 </table>
-<p>Two more imports, when you need them:</p>
-<div class="highlight highlight-source-dart"><pre><span class="pl-k">import</span> <span class="pl-s">'package:lucia_prime/io.dart'</span>;      <span class="pl-c">// dart:io transports for lucia_net and lucia_grpc</span>
-<span class="pl-k">import</span> <span class="pl-s">'package:lucia_prime/testing.dart'</span>; <span class="pl-c">// test helpers (lucia_test), in test files</span></pre></div>
+<p>Three more imports, when you need them:</p>
+<div class="highlight highlight-source-dart"><pre><span class="pl-k">import</span> <span class="pl-s">'package:lucia_prime/io.dart'</span>;          <span class="pl-c">// dart:io transports for lucia_net and lucia_grpc</span>
+<span class="pl-k">import</span> <span class="pl-s">'package:lucia_prime/testing.dart'</span>;     <span class="pl-c">// test helpers (lucia_test) and lucia_net's FakeTransport, in test files</span>
+<span class="pl-k">import</span> <span class="pl-s">'package:lucia_prime/annotations.dart'</span> <span class="pl-k">as</span> lucia; <span class="pl-c">// Lucia's `protected`, used as `@lucia.protected`</span></pre></div>
+<p><code>annotations.dart</code> is kept out of the main import so that import never
+clashes with Flutter's <code>protected</code>. Import it with a prefix (as above) in
+any file that also imports Flutter.</p>
 <div class="markdown-heading"><h2 class="heading-element" id="one-package-or-several">One package or several</h2><a class="anchor" aria-label="Permalink: One package or several" href="#one-package-or-several"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><code>lucia_prime</code> holds no code of its own: it re-exports the packages above,
 which stay on pub.dev as separate packages. Pick either:</p>
@@ -603,7 +607,7 @@ nothing to app size for the parts you do not touch.</p>
     <section class="inst" aria-label="Install lucia_prime">
       <h2>Install</h2>
       <div class="inst-tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="yaml">pubspec.yaml</button><button role="tab" aria-selected="false" data-tab="cli">Terminal</button></div>
-      <div class="dep" data-pane="yaml"><code>lucia_prime: ^0.8.0</code><button class="cp" data-c="lucia_prime: ^0.8.0" aria-label="Copy dependency for lucia_prime">Copy</button></div>
+      <div class="dep" data-pane="yaml"><code>lucia_prime: ^0.8.1</code><button class="cp" data-c="lucia_prime: ^0.8.1" aria-label="Copy dependency for lucia_prime">Copy</button></div>
       <div class="dep" data-pane="cli" hidden><code>flutter pub add lucia_prime</code><button class="cp" data-c="flutter pub add lucia_prime" aria-label="Copy install command for lucia_prime">Copy</button></div>
       <div class="inst-links"><a href="https://pub.dev/packages/lucia_prime">pub.dev <span>&#8599;</span></a><a href="https://github.com/Manish1Pandey/Lucia/tree/main/packages/lucia_prime">Source on GitHub <span>&#8599;</span></a><a href="https://pub.dev/documentation/lucia_prime/latest/">API reference <span>&#8599;</span></a></div>
     </section>
