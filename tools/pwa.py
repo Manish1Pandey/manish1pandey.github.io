@@ -13,7 +13,8 @@ n = 0
 for p in glob.glob(os.path.join(ROOT, '**', '*.html'), recursive=True):
     if '/demos/' in p and not p.endswith('/demos/index.html'): continue   # Flutter demo host pages run their own app
     s = open(p, encoding='utf8').read()
-    t = re.sub(r'<!-- pwa -->.*?<!-- /pwa -->', '', s)
+    if s.count(HEAD) == 1 and s.count(BODY) == 1 and s.count('<!-- pwa -->') == 2: continue   # already current: leave it where it is (site_kit adds its block after ours)
+    t = re.sub(r'<!-- pwa -->.*?<!-- /pwa -->\n?', '', s)
     t = t.replace('</head>', HEAD + '\n</head>', 1).replace('</body>', BODY + '\n</body>', 1)
     if t != s: open(p, 'w', encoding='utf8').write(t); n += 1
 print('pages made installable:', n)

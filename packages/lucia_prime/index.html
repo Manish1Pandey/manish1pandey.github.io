@@ -431,7 +431,7 @@ footer a:hover{color:var(--ink);}
 .md h1{display:none;}
 .md h2{font-size:26px; letter-spacing:-.02em; margin:42px 0 12px; padding-top:8px; border-top:1px solid var(--line);}
 .md h3{font-size:19px; margin:28px 0 8px;}
-.md a{color:var(--brand);} .md a.anchor{display:none;}
+.md a{color:var(--brand);} .md a.anchor{display:none;} .md .heading-element{scroll-margin-top:80px;}
 .md p,.md li{color:var(--ink);} .md ul,.md ol{padding-left:22px;}
 .md code{font-family:var(--f-m); font-size:.88em; background:var(--surf2); padding:2px 6px; border-radius:6px;}
 .md pre{background:var(--surf2); border:1px solid var(--line); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55;}
@@ -476,10 +476,6 @@ footer a:hover{color:var(--ink);}
 .more-pk a:hover{border-color:var(--brand); color:var(--brand);}
 .pk-meta .tag#dl{font-family:var(--f-m); font-weight:500;}
 </style>
-
-
-
-
 <!-- pwa --><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="flutterdev.in"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="stylesheet" href="/app.css"><script src="/app.js"></script><!-- /pwa -->
 </head>
 <body>
@@ -536,12 +532,12 @@ footer a:hover{color:var(--ink);}
     <a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/Manish1Pandey/Lucia/main/doc/assets/lucia-mask-tricolor-light.png"><img loading="lazy" src="https://raw.githubusercontent.com/Manish1Pandey/Lucia/main/doc/assets/lucia-mask-tricolor-light.png" alt="Lucia" width="220" style="max-width: 100%;"></a>
   </picture></themed-picture>
 </p>
-<div class="markdown-heading"><h1 align="center" class="heading-element">lucia_prime</h1><a id="user-content-lucia_prime" class="anchor" aria-label="Permalink: lucia_prime" href="#lucia_prime"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h1 align="center" class="heading-element" id="lucia_prime">lucia_prime</h1><a class="anchor" aria-label="Permalink: lucia_prime" href="#lucia_prime"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p align="center">
   <b>All of Lucia in one dependency.</b><br>
   State, widgets, routing, networking, gRPC, app folders and test helpers.
 </p>
-<div class="markdown-heading"><h2 class="heading-element">Install</h2><a id="user-content-install" class="anchor" aria-label="Permalink: Install" href="#install"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="install">Install</h2><a class="anchor" aria-label="Permalink: Install" href="#install"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-yaml"><pre><span class="pl-ent">dependencies</span>:
   <span class="pl-ent">lucia_prime</span>: <span class="pl-s">^0.8.0</span></pre></div>
 <div class="highlight highlight-source-dart"><pre><span class="pl-k">import</span> <span class="pl-s">'package:lucia_prime/lucia_prime.dart'</span>;</pre></div>
@@ -584,7 +580,7 @@ footer a:hover{color:var(--ink);}
 <p>Two more imports, when you need them:</p>
 <div class="highlight highlight-source-dart"><pre><span class="pl-k">import</span> <span class="pl-s">'package:lucia_prime/io.dart'</span>;      <span class="pl-c">// dart:io transports for lucia_net and lucia_grpc</span>
 <span class="pl-k">import</span> <span class="pl-s">'package:lucia_prime/testing.dart'</span>; <span class="pl-c">// test helpers (lucia_test), in test files</span></pre></div>
-<div class="markdown-heading"><h2 class="heading-element">One package or several</h2><a id="user-content-one-package-or-several" class="anchor" aria-label="Permalink: One package or several" href="#one-package-or-several"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="one-package-or-several">One package or several</h2><a class="anchor" aria-label="Permalink: One package or several" href="#one-package-or-several"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><code>lucia_prime</code> holds no code of its own: it re-exports the packages above,
 which stay on pub.dev as separate packages. Pick either:</p>
 <ul>
@@ -598,7 +594,7 @@ which stay on pub.dev as separate packages. Pick either:</p>
 nothing to app size for the parts you do not touch.</p>
 <p>The lint rules are a separate dev dependency:
 <a href="https://pub.dev/packages/lucia_lint" rel="nofollow">lucia_lint</a>.</p>
-<div class="markdown-heading"><h2 class="heading-element">License</h2><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="license">License</h2><a class="anchor" aria-label="Permalink: License" href="#license"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>MIT</p>
 
   </article>
@@ -650,10 +646,6 @@ fetch('https://pub.dev/api/packages/lucia_prime/score').then(function(r){return 
   d.title=n==null?'Downloads appear after the first daily count on pub.dev':'Downloads in the last 30 days, from pub.dev'; d.hidden=false;
 }).catch(function(){});</script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4321e47ebde948179272a962602c33a0"}'></script><!-- End Cloudflare Web Analytics -->
-
-
-
-
 <!-- pwa --><script src="/install.js" data-app="flutterdev.in" data-icon="/icons/icon-192.png" defer></script><script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js')});</script><!-- /pwa -->
 <!-- kit --><script src="/cmdk.js" defer></script><!-- /kit -->
 </body>

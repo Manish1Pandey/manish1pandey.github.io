@@ -431,7 +431,7 @@ footer a:hover{color:var(--ink);}
 .md h1{display:none;}
 .md h2{font-size:26px; letter-spacing:-.02em; margin:42px 0 12px; padding-top:8px; border-top:1px solid var(--line);}
 .md h3{font-size:19px; margin:28px 0 8px;}
-.md a{color:var(--brand);} .md a.anchor{display:none;}
+.md a{color:var(--brand);} .md a.anchor{display:none;} .md .heading-element{scroll-margin-top:80px;}
 .md p,.md li{color:var(--ink);} .md ul,.md ol{padding-left:22px;}
 .md code{font-family:var(--f-m); font-size:.88em; background:var(--surf2); padding:2px 6px; border-radius:6px;}
 .md pre{background:var(--surf2); border:1px solid var(--line); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55;}
@@ -476,10 +476,6 @@ footer a:hover{color:var(--ink);}
 .more-pk a:hover{border-color:var(--brand); color:var(--brand);}
 .pk-meta .tag#dl{font-family:var(--f-m); font-weight:500;}
 </style>
-
-
-
-
 <!-- pwa --><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="flutterdev.in"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="stylesheet" href="/app.css"><script src="/app.js"></script><!-- /pwa -->
 </head>
 <body>
@@ -574,7 +570,7 @@ package at
 draw a control. You create the extension target once in Xcode (about 5 minutes, steps below).
 After that, your app drives the controls from Dart.</p>
 </blockquote>
-<div class="markdown-heading"><h2 class="heading-element">Platform support</h2><a id="user-content-platform-support" class="anchor" aria-label="Permalink: Platform support" href="#platform-support"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="platform-support">Platform support</h2><a class="anchor" aria-label="Permalink: Platform support" href="#platform-support"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <table>
 <thead>
 <tr>
@@ -598,9 +594,9 @@ After that, your app drives the controls from Dart.</p>
 </tr>
 </tbody>
 </table>
-<div class="markdown-heading"><h2 class="heading-element">Install</h2><a id="user-content-install" class="anchor" aria-label="Permalink: Install" href="#install"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="install">Install</h2><a class="anchor" aria-label="Permalink: Install" href="#install"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-shell"><pre>flutter pub add flutter_control_center</pre></div>
-<div class="markdown-heading"><h2 class="heading-element">Setup (once per app)</h2><a id="user-content-setup-once-per-app" class="anchor" aria-label="Permalink: Setup (once per app)" href="#setup-once-per-app"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="setup-once-per-app">Setup (once per app)</h2><a class="anchor" aria-label="Permalink: Setup (once per app)" href="#setup-once-per-app"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Choose three values:</p>
 <ul>
 <li>
@@ -613,7 +609,7 @@ After that, your app drives the controls from Dart.</p>
 <strong>control kinds</strong>, e.g. <code>focus_mode</code> and <code>start_timer</code>
 </li>
 </ul>
-<div class="markdown-heading"><h3 class="heading-element">1. Create the Widget Extension in Xcode</h3><a id="user-content-1-create-the-widget-extension-in-xcode" class="anchor" aria-label="Permalink: 1. Create the Widget Extension in Xcode" href="#1-create-the-widget-extension-in-xcode"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="1-create-the-widget-extension-in-xcode">1. Create the Widget Extension in Xcode</h3><a class="anchor" aria-label="Permalink: 1. Create the Widget Extension in Xcode" href="#1-create-the-widget-extension-in-xcode"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ol>
 <li><code>open ios/Runner.xcworkspace</code></li>
 <li>
@@ -641,7 +637,7 @@ Both targets need the same Team.</li>
 </ol>
 <p>Xcode 16+ creates a <em>synchronized</em> folder, so files you add to <code>ios/ControlCenterExtension</code> are
 compiled into the extension automatically.</p>
-<div class="markdown-heading"><h3 class="heading-element">2. Generate the Swift files</h3><a id="user-content-2-generate-the-swift-files" class="anchor" aria-label="Permalink: 2. Generate the Swift files" href="#2-generate-the-swift-files"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="2-generate-the-swift-files">2. Generate the Swift files</h3><a class="anchor" aria-label="Permalink: 2. Generate the Swift files" href="#2-generate-the-swift-files"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-shell"><pre>dart run flutter_control_center:setup --force \
   --app-group group.com.example.myapp \
   --url-scheme myapp \
@@ -678,7 +674,7 @@ compiled into the extension automatically.</p>
 <p>The CLI also warns about leftover Xcode template files that declare <code>@main</code> or a widget.
 After you upgrade the plugin, run <code>dart run flutter_control_center:setup --update-kit</code>.</p>
 <p>Other options: <code>--extension-name</code>, <code>--ios-dir</code>, <code>--help</code>.</p>
-<div class="markdown-heading"><h3 class="heading-element">3. Customize the controls (Swift, optional)</h3><a id="user-content-3-customize-the-controls-swift-optional" class="anchor" aria-label="Permalink: 3. Customize the controls (Swift, optional)" href="#3-customize-the-controls-swift-optional"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="3-customize-the-controls-swift-optional">3. Customize the controls (Swift, optional)</h3><a class="anchor" aria-label="Permalink: 3. Customize the controls (Swift, optional)" href="#3-customize-the-controls-swift-optional"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-swift"><pre><span class="pl-k">struct</span> <span class="pl-smi">FocusModeControl</span><span class="pl-kos">:</span> <span class="pl-smi">FlutterControlToggle</span> <span class="pl-kos">{</span>
   <span class="pl-k">static</span> <span class="pl-k">let</span> <span class="pl-s1">kind</span> <span class="pl-c1">=</span> <span class="pl-s">"</span><span class="pl-s">focus_mode</span><span class="pl-s">"</span>
   <span class="pl-k">let</span> <span class="pl-s1">title</span> <span class="pl-c1">=</span> <span class="pl-s">"</span><span class="pl-s">Focus mode</span><span class="pl-s">"</span>
@@ -694,7 +690,7 @@ After you upgrade the plugin, run <code>dart run flutter_control_center:setup --
   <span class="pl-k">var</span> <span class="pl-s1">payload</span><span class="pl-kos">:</span> <span class="pl-kos">[</span><span class="pl-smi">String</span><span class="pl-kos">:</span> <span class="pl-smi">String</span><span class="pl-kos">]</span> <span class="pl-kos">{</span> <span class="pl-kos">[</span><span class="pl-s">"</span><span class="pl-s">minutes</span><span class="pl-s">"</span><span class="pl-kos">:</span> <span class="pl-s">"</span><span class="pl-s">25</span><span class="pl-s">"</span><span class="pl-kos">]</span> <span class="pl-kos">}</span>   // delivered to Dart
   // optional: action (defaults to kind), galleryDescription
 <span class="pl-kos">}</span></pre></div>
-<div class="markdown-heading"><h2 class="heading-element">Usage (Dart)</h2><a id="user-content-usage-dart" class="anchor" aria-label="Permalink: Usage (Dart)" href="#usage-dart"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="usage-dart">Usage (Dart)</h2><a class="anchor" aria-label="Permalink: Usage (Dart)" href="#usage-dart"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-dart"><pre><span class="pl-k">import</span> <span class="pl-s">'package:flutter_control_center/flutter_control_center.dart'</span>;
 
 <span class="pl-c1">Future</span>&lt;<span class="pl-k">void</span>&gt; <span class="pl-en">setUpControls</span>() <span class="pl-k">async</span> {
@@ -772,7 +768,7 @@ After you upgrade the plugin, run <code>dart run flutter_control_center:setup --
 </tr>
 </tbody>
 </table>
-<div class="markdown-heading"><h3 class="heading-element">How actions reach Dart</h3><a id="user-content-how-actions-reach-dart" class="anchor" aria-label="Permalink: How actions reach Dart" href="#how-actions-reach-dart"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="how-actions-reach-dart">How actions reach Dart</h3><a class="anchor" aria-label="Permalink: How actions reach Dart" href="#how-actions-reach-dart"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ol>
 <li>
 <strong>Button:</strong> <code>FlutterOpenAppIntent</code> queues the action in the App Group, posts a Darwin
@@ -786,7 +782,7 @@ immediately. A suspended or terminated app gets it the next time it becomes acti
 delivered once. Actions that arrive before you listen are buffered.</li>
 </ol>
 <p>Other deep links pass through to your app's own handling untouched.</p>
-<div class="markdown-heading"><h2 class="heading-element">Limitations</h2><a id="user-content-limitations" class="anchor" aria-label="Permalink: Limitations" href="#limitations"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="limitations">Limitations</h2><a class="anchor" aria-label="Permalink: Limitations" href="#limitations"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>
 <strong>Xcode steps are manual.</strong> Target creation, App Group entitlements, the URL scheme and
@@ -805,7 +801,7 @@ extension happening at the same moment use last-writer-wins.</li>
 App Group entitlements.</li>
 <li>Button payloads are string-to-string maps. Encode anything richer yourself, for example as JSON.</li>
 </ul>
-<div class="markdown-heading"><h2 class="heading-element">Example</h2><a id="user-content-example" class="anchor" aria-label="Permalink: Example" href="#example"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="example">Example</h2><a class="anchor" aria-label="Permalink: Example" href="#example"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><code>example/</code> is a Flutter app with a real Widget Extension target (<code>ControlCenterExtension</code>). It
 has a <strong>Focus mode</strong> toggle and a <strong>Start timer</strong> button. The button opens the app, which then
 starts a countdown from the payload. The example also shows every Dart API.</p>
@@ -859,10 +855,6 @@ fetch('https://pub.dev/api/packages/flutter_control_center/score').then(function
   d.title=n==null?'Downloads appear after the first daily count on pub.dev':'Downloads in the last 30 days, from pub.dev'; d.hidden=false;
 }).catch(function(){});</script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4321e47ebde948179272a962602c33a0"}'></script><!-- End Cloudflare Web Analytics -->
-
-
-
-
 <!-- pwa --><script src="/install.js" data-app="flutterdev.in" data-icon="/icons/icon-192.png" defer></script><script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js')});</script><!-- /pwa -->
 <!-- kit --><script src="/cmdk.js" defer></script><!-- /kit -->
 </body>

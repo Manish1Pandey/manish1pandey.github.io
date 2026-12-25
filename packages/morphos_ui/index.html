@@ -431,7 +431,7 @@ footer a:hover{color:var(--ink);}
 .md h1{display:none;}
 .md h2{font-size:26px; letter-spacing:-.02em; margin:42px 0 12px; padding-top:8px; border-top:1px solid var(--line);}
 .md h3{font-size:19px; margin:28px 0 8px;}
-.md a{color:var(--brand);} .md a.anchor{display:none;}
+.md a{color:var(--brand);} .md a.anchor{display:none;} .md .heading-element{scroll-margin-top:80px;}
 .md p,.md li{color:var(--ink);} .md ul,.md ol{padding-left:22px;}
 .md code{font-family:var(--f-m); font-size:.88em; background:var(--surf2); padding:2px 6px; border-radius:6px;}
 .md pre{background:var(--surf2); border:1px solid var(--line); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55;}
@@ -476,10 +476,6 @@ footer a:hover{color:var(--ink);}
 .more-pk a:hover{border-color:var(--brand); color:var(--brand);}
 .pk-meta .tag#dl{font-family:var(--f-m); font-weight:500;}
 </style>
-
-
-
-
 <!-- pwa --><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="flutterdev.in"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="stylesheet" href="/app.css"><script src="/app.js"></script><!-- /pwa -->
 </head>
 <body>
@@ -539,7 +535,7 @@ animates them, and they are painted with <code>Canvas.drawVertices</code>.</p>
   onNodeTap<span class="pl-k">:</span> (id, index) <span class="pl-k">=&gt;</span> <span class="pl-en">print</span>(<span class="pl-s">'tapped $<span class="pl-v">id</span>'</span>),
 )</pre></div>
 <p><em>The example app on Flutter web: one render object draws every card. Swapping the spec morphs the grid into a list and back, a tapped card grows, and a flicked round card keeps its momentum before it springs home.</em></p>
-<div class="markdown-heading"><h2 class="heading-element">What it does, and what it doesn't</h2><a id="user-content-what-it-does-and-what-it-doesnt" class="anchor" aria-label="Permalink: What it does, and what it doesn't" href="#what-it-does-and-what-it-doesnt"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="what-it-does-and-what-it-doesnt">What it does, and what it doesn't</h2><a class="anchor" aria-label="Permalink: What it does, and what it doesn't" href="#what-it-does-and-what-it-doesnt"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <table>
 <thead>
 <tr>
@@ -575,10 +571,10 @@ animates them, and they are painted with <code>Canvas.drawVertices</code>.</p>
 </tr>
 </tbody>
 </table>
-<div class="markdown-heading"><h2 class="heading-element">Install</h2><a id="user-content-install" class="anchor" aria-label="Permalink: Install" href="#install"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="install">Install</h2><a class="anchor" aria-label="Permalink: Install" href="#install"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-yaml"><pre><span class="pl-ent">dependencies</span>:
   <span class="pl-ent">morphos_ui</span>: <span class="pl-s">^0.1.0</span></pre></div>
-<div class="markdown-heading"><h2 class="heading-element">Describe nodes</h2><a id="user-content-describe-nodes" class="anchor" aria-label="Permalink: Describe nodes" href="#describe-nodes"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="describe-nodes">Describe nodes</h2><a class="anchor" aria-label="Permalink: Describe nodes" href="#describe-nodes"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-dart"><pre><span class="pl-k">final</span> spec <span class="pl-k">=</span> <span class="pl-c1">MorphFieldSpec</span>.<span class="pl-en">grid</span>(
   width<span class="pl-k">:</span> <span class="pl-c1">400</span>,              <span class="pl-c">// design units; the field scales to its box</span>
   columns<span class="pl-k">:</span> <span class="pl-c1">3</span>,
@@ -604,7 +600,7 @@ corner.</li>
 <li>
 <code>position</code> is an extra offset in design units.</li>
 </ul>
-<div class="markdown-heading"><h2 class="heading-element">Motion</h2><a id="user-content-motion" class="anchor" aria-label="Permalink: Motion" href="#motion"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="motion">Motion</h2><a class="anchor" aria-label="Permalink: Motion" href="#motion"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Each node has its own spring:</p>
 <ul>
 <li>
@@ -625,7 +621,7 @@ stagger<span class="pl-k">:</span> <span class="pl-c1">MorphStagger</span>.<span
 nothing jumps. When the platform asks for reduced motion
 (<code>MediaQuery.disableAnimations</code>), changes snap instead. A resting field
 schedules no frames and does no repaints.</p>
-<div class="markdown-heading"><h2 class="heading-element">Interaction</h2><a id="user-content-interaction" class="anchor" aria-label="Permalink: Interaction" href="#interaction"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="interaction">Interaction</h2><a class="anchor" aria-label="Permalink: Interaction" href="#interaction"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>
 <code>onNodeTap(id, index)</code>: also fires on Enter or Space while a node has
@@ -652,7 +648,7 @@ also scroll the field a page at a time.</li>
 mirror, and switching direction springs nodes across. Text and images are
 not flipped. Turn it off with <code>mirrorInRtl: false</code>.</li>
 </ul>
-<div class="markdown-heading"><h2 class="heading-element">Controller</h2><a id="user-content-controller" class="anchor" aria-label="Permalink: Controller" href="#controller"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="controller">Controller</h2><a class="anchor" aria-label="Permalink: Controller" href="#controller"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-dart"><pre><span class="pl-k">final</span> controller <span class="pl-k">=</span> <span class="pl-c1">MorphController</span>();
 
 <span class="pl-c1">MorphOSField</span>(
@@ -671,7 +667,7 @@ controller.<span class="pl-en">jumpTo</span>(<span class="pl-c1">0</span>);
 hear about scroll changes and settling. Its only dependency is Flutter itself.
 A user drag interrupts a running <code>animateTo</code> / <code>scrollToNode</code>, which then
 completes.</p>
-<div class="markdown-heading"><h2 class="heading-element">Images</h2><a id="user-content-images" class="anchor" aria-label="Permalink: Images" href="#images"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="images">Images</h2><a class="anchor" aria-label="Permalink: Images" href="#images"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-dart"><pre><span class="pl-c1">MorphOSField</span>(
   spec<span class="pl-k">:</span> spec,                                    <span class="pl-c">// nodes use imageKey: 'hero'</span>
   images<span class="pl-k">:</span> {<span class="pl-s">'hero'</span><span class="pl-k">:</span> <span class="pl-c1">AssetImage</span>(<span class="pl-s">'assets/hero.png'</span>)},
@@ -683,7 +679,7 @@ frame loop. A node with <code>imageKey</code> samples its part of the texture, t
 card isn't stretched. <code>MorphImageFit.fill</code> stretches instead. Flat nodes sample a reserved white block, so both kinds share one
 draw call. If an image fails to load it is reported to <code>onAtlasError</code>, and
 that node falls back to its colour.</p>
-<div class="markdown-heading"><h2 class="heading-element">Extras</h2><a id="user-content-extras" class="anchor" aria-label="Permalink: Extras" href="#extras"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="extras">Extras</h2><a class="anchor" aria-label="Permalink: Extras" href="#extras"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <table>
 <thead>
 <tr>
@@ -710,7 +706,7 @@ that node falls back to its colour.</p>
 </tr>
 </tbody>
 </table>
-<div class="markdown-heading"><h2 class="heading-element">How it works</h2><a id="user-content-how-it-works" class="anchor" aria-label="Permalink: How it works" href="#how-it-works"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="how-it-works">How it works</h2><a class="anchor" aria-label="Permalink: How it works" href="#how-it-works"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <table>
 <thead>
 <tr>
@@ -762,7 +758,7 @@ In <code>vertices</code> mode text is drawn after the meshes. The exception is a
 node that another, later node covers <strong>at rest</strong>: the batch is split there so
 the later node covers the text. These splits are worked out once per spec
 change, not every frame.</p>
-<div class="markdown-heading"><h2 class="heading-element">Performance</h2><a id="user-content-performance" class="anchor" aria-label="Permalink: Performance" href="#performance"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="performance">Performance</h2><a class="anchor" aria-label="Permalink: Performance" href="#performance"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><code>benchmark/</code> compares five ways of animating N cards between a grid and a
 list (rounded corners, text up to 1,000 cards):</p>
 <ul>
@@ -858,7 +854,7 @@ need the batched, allocation-free path.</li>
 favours the widget tree and Flame, whose animations are shorter (700 ms).</li>
 <li>Only measured on macOS so far, not on phones.</li>
 </ul>
-<div class="markdown-heading"><h3 class="heading-element">At scale: 20,000–100,000 cards</h3><a id="user-content-at-scale-20000100000-cards" class="anchor" aria-label="Permalink: At scale: 20,000–100,000 cards" href="#at-scale-20000100000-cards"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="at-scale-20000100000-cards">At scale: 20,000–100,000 cards</h3><a class="anchor" aria-label="Permalink: At scale: 20,000–100,000 cards" href="#at-scale-20000100000-cards"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>MorphOS-UI only draws what's on screen and only animates what's moving.
 That's where it pulls ahead. Two scenarios, same setup as above, cards in a
 scrolling 400-px-wide column:</p>
@@ -937,7 +933,7 @@ for the timeline-trace and spec-cost runs:</p>
 flutter drive --profile -d <span class="pl-k">&lt;</span>device<span class="pl-k">&gt;</span> \
   --driver=test_driver/perf_driver.dart \
   --target=integration_test/compare_test.dart</pre></div>
-<div class="markdown-heading"><h2 class="heading-element">Limits</h2><a id="user-content-limits" class="anchor" aria-label="Permalink: Limits" href="#limits"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="limits">Limits</h2><a class="anchor" aria-label="Permalink: Limits" href="#limits"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>Leaf render object: no child widgets inside the field.</li>
 <li>One scroll axis at a time.</li>
@@ -947,7 +943,7 @@ while a text node is partly transparent.</li>
 <code>MorphEffect.sheen</code> depends on fragment-shader support for <code>drawVertices</code>
 on the active renderer.</li>
 </ul>
-<div class="markdown-heading"><h2 class="heading-element">License</h2><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="license">License</h2><a class="anchor" aria-label="Permalink: License" href="#license"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>MIT</p>
 
   </article>
@@ -999,10 +995,6 @@ fetch('https://pub.dev/api/packages/morphos_ui/score').then(function(r){return r
   d.title=n==null?'Downloads appear after the first daily count on pub.dev':'Downloads in the last 30 days, from pub.dev'; d.hidden=false;
 }).catch(function(){});</script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4321e47ebde948179272a962602c33a0"}'></script><!-- End Cloudflare Web Analytics -->
-
-
-
-
 <!-- pwa --><script src="/install.js" data-app="flutterdev.in" data-icon="/icons/icon-192.png" defer></script><script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js')});</script><!-- /pwa -->
 <!-- kit --><script src="/cmdk.js" defer></script><!-- /kit -->
 </body>

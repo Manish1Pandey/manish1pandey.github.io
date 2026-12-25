@@ -431,7 +431,7 @@ footer a:hover{color:var(--ink);}
 .md h1{display:none;}
 .md h2{font-size:26px; letter-spacing:-.02em; margin:42px 0 12px; padding-top:8px; border-top:1px solid var(--line);}
 .md h3{font-size:19px; margin:28px 0 8px;}
-.md a{color:var(--brand);} .md a.anchor{display:none;}
+.md a{color:var(--brand);} .md a.anchor{display:none;} .md .heading-element{scroll-margin-top:80px;}
 .md p,.md li{color:var(--ink);} .md ul,.md ol{padding-left:22px;}
 .md code{font-family:var(--f-m); font-size:.88em; background:var(--surf2); padding:2px 6px; border-radius:6px;}
 .md pre{background:var(--surf2); border:1px solid var(--line); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55;}
@@ -476,10 +476,6 @@ footer a:hover{color:var(--ink);}
 .more-pk a:hover{border-color:var(--brand); color:var(--brand);}
 .pk-meta .tag#dl{font-family:var(--f-m); font-weight:500;}
 </style>
-
-
-
-
 <!-- pwa --><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="flutterdev.in"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="stylesheet" href="/app.css"><script src="/app.js"></script><!-- /pwa -->
 </head>
 <body>
@@ -536,7 +532,7 @@ footer a:hover{color:var(--ink);}
     <a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/Manish1Pandey/Lucia/main/doc/assets/masks/lucia_grpc-light.png"><img loading="lazy" src="https://raw.githubusercontent.com/Manish1Pandey/Lucia/main/doc/assets/masks/lucia_grpc-light.png" alt="Lucia" width="220" style="max-width: 100%;"></a>
   </picture></themed-picture>
 </p>
-<div class="markdown-heading"><h1 align="center" class="heading-element">lucia_grpc</h1><a id="user-content-lucia_grpc" class="anchor" aria-label="Permalink: lucia_grpc" href="#lucia_grpc"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h1 align="center" class="heading-element" id="lucia_grpc">lucia_grpc</h1><a class="anchor" aria-label="Permalink: lucia_grpc" href="#lucia_grpc"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p align="center">
   <b>The gRPC client for Lucia.</b><br>
   Its own HTTP/2 and HPACK, and gRPC-Web in the browser.
@@ -563,7 +559,7 @@ footer a:hover{color:var(--ink);}
 <li><a href="#what-it-does-not-do">What it does not do</a></li>
 <li><a href="#part-of-lucia">Part of Lucia</a></li>
 </ul>
-<div class="markdown-heading"><h2 class="heading-element">About</h2><a id="user-content-about" class="anchor" aria-label="Permalink: About" href="#about"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="about">About</h2><a class="anchor" aria-label="Permalink: About" href="#about"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>
 <strong>ITS OWN HTTP/2.</strong> HTTP/2 and HPACK written for Lucia on <code>dart:io</code> sockets.</li>
@@ -580,11 +576,11 @@ carries your protoc-generated messages without depending on
 <code>package:protobuf</code>. Unary, server-streaming, client-streaming and bidi
 calls, deadlines, cancellation tied to your stores, retries, interceptors,
 gzip, keepalive and reconnect. No third-party dependencies.</p>
-<div class="markdown-heading"><h2 class="heading-element">Install</h2><a id="user-content-install" class="anchor" aria-label="Permalink: Install" href="#install"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="install">Install</h2><a class="anchor" aria-label="Permalink: Install" href="#install"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-shell"><pre>dart pub add lucia lucia_grpc</pre></div>
 <p>Generate your messages as usual, without the gRPC plugin output:</p>
 <div class="highlight highlight-source-shell"><pre>protoc --dart_out=lib/src/generated -Iprotos protos/helloworld.proto</pre></div>
-<div class="markdown-heading"><h2 class="heading-element">Declare a client</h2><a id="user-content-declare-a-client" class="anchor" aria-label="Permalink: Declare a client" href="#declare-a-client"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="declare-a-client">Declare a client</h2><a class="anchor" aria-label="Permalink: Declare a client" href="#declare-a-client"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>A client is a plain class: one <code>Method</code> per RPC (its path, how requests
 become bytes and how bytes become responses) and one line per call.
 <code>Method.proto</code> takes the generated <code>fromBuffer</code> and encodes requests with
@@ -616,7 +612,7 @@ their own <code>writeToBuffer()</code>.</p>
 }</pre></div>
 <p>Any other format works too: <code>Method(path, encode, decode)</code> with your own
 functions (JSON, raw bytes, another serializer).</p>
-<div class="markdown-heading"><h2 class="heading-element">Calls</h2><a id="user-content-calls" class="anchor" aria-label="Permalink: Calls" href="#calls"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="calls">Calls</h2><a class="anchor" aria-label="Permalink: Calls" href="#calls"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <table>
 <thead>
 <tr>
@@ -682,7 +678,7 @@ fast as flow control lets them out.</p>
   }
   <span class="pl-en">print</span>(<span class="pl-s">'status: ${(<span class="pl-v">await</span> <span class="pl-v">call</span>.<span class="pl-v">trailers</span>)[<span class="pl-s">'grpc-status'</span>]}'</span>);
 }</pre></div>
-<div class="markdown-heading"><h2 class="heading-element">Options</h2><a id="user-content-options" class="anchor" aria-label="Permalink: Options" href="#options"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="options">Options</h2><a class="anchor" aria-label="Permalink: Options" href="#options"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><code>CallOptions</code> per call, or as channel-wide defaults
 (<code>Http2Channel(..., options: CallOptions(...))</code>; a call's own options win,
 metadata maps are joined):</p>
@@ -704,7 +700,7 @@ channel is in transient failure.</li>
 <li>
 <code>maxReceiveMessageBytes</code> (4 MiB by default) and <code>maxSendMessageBytes</code>.</li>
 </ul>
-<div class="markdown-heading"><h2 class="heading-element">Errors</h2><a id="user-content-errors" class="anchor" aria-label="Permalink: Errors" href="#errors"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="errors">Errors</h2><a class="anchor" aria-label="Permalink: Errors" href="#errors"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Every failure is a <code>GrpcError</code>: <code>code</code> (<code>StatusCode.notFound</code>, ...),
 <code>codeName</code>, <code>message</code>, <code>trailers</code>, and <code>statusDetails</code>, the
 <code>google.rpc.Status</code> details as type URL plus bytes, so you decode them
@@ -725,13 +721,13 @@ with your generated classes:</p>
 <p>A response that is not gRPC at all (a proxy's <code>502</code>, a captive portal's
 HTML) maps as gRPC's HTTP mapping says (<code>503</code> is <code>unavailable</code>, a wrong
 content type is <code>unknown</code>) without reading its body as messages.</p>
-<div class="markdown-heading"><h2 class="heading-element">Cancellation tied to stores</h2><a id="user-content-cancellation-tied-to-stores" class="anchor" aria-label="Permalink: Cancellation tied to stores" href="#cancellation-tied-to-stores"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="cancellation-tied-to-stores">Cancellation tied to stores</h2><a class="anchor" aria-label="Permalink: Cancellation tied to stores" href="#cancellation-tied-to-stores"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>A call started inside a store's restartable or debounced task is cancelled
 when the task restarts or the store is disposed, as lucia_net requests are:
 the stream is reset (<code>RST_STREAM CANCEL</code>), the server sees it, and the call
 fails with <code>cancelled</code>.</p>
-<div class="markdown-heading"><h2 class="heading-element">Calls in stores: <code>GrpcCell</code> and <code>GrpcStreamCell</code>
-</h2><a id="user-content-calls-in-stores-grpccell-and-grpcstreamcell" class="anchor" aria-label="Permalink: Calls in stores: GrpcCell and GrpcStreamCell" href="#calls-in-stores-grpccell-and-grpcstreamcell"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="calls-in-stores-grpccell-and-grpcstreamcell">Calls in stores: <code>GrpcCell</code> and <code>GrpcStreamCell</code>
+</h2><a class="anchor" aria-label="Permalink: Calls in stores: GrpcCell and GrpcStreamCell" href="#calls-in-stores-grpccell-and-grpcstreamcell"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><code>GrpcCell(request, call)</code> is a unary call as an async store;
 <code>GrpcStreamCell(request, call)</code> is a server stream as one, holding the
 newest message. <code>request</code> builds the request from other stores and is
@@ -794,7 +790,7 @@ it) cancels it too. Pass your client's methods as the call.</p>
 this one is 40, client class included (lucia_grpc has no generator to
 write it for you; counted in <code>lucia-grpc-comparison/ergo</code>). Logging,
 redaction and crash reports come from the channel (tag <code>grpc</code>).</p>
-<div class="markdown-heading"><h2 class="heading-element">In the browser (gRPC-Web)</h2><a id="user-content-in-the-browser-grpc-web" class="anchor" aria-label="Permalink: In the browser (gRPC-Web)" href="#in-the-browser-grpc-web"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="in-the-browser-grpc-web">In the browser (gRPC-Web)</h2><a class="anchor" aria-label="Permalink: In the browser (gRPC-Web)" href="#in-the-browser-grpc-web"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><code>GrpcWebChannel(url)</code> is a <code>GrpcChannel</code> that speaks gRPC-Web over the
 browser's <code>fetch</code> (through <code>dart:js_interop</code>, no packages): binary
 <code>application/grpc-web+proto</code> by default, <code>mode: GrpcWebMode.text</code> for
@@ -819,7 +815,7 @@ full. Client-streaming calls send all their requests in one body when the
 request stream ends; bidi calls do the same, so requests and responses
 cannot interleave. Response headers and trailers must be exposed by the
 server's CORS policy (<code>access-control-expose-headers: grpc-status, grpc-message, ...</code>).</p>
-<div class="markdown-heading"><h2 class="heading-element">Retries and interceptors</h2><a id="user-content-retries-and-interceptors" class="anchor" aria-label="Permalink: Retries and interceptors" href="#retries-and-interceptors"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="retries-and-interceptors">Retries and interceptors</h2><a class="anchor" aria-label="Permalink: Retries and interceptors" href="#retries-and-interceptors"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><code>retry: RetryPolicy(...)</code> is Lucia's own policy type. Without <code>when</code>,
 idempotent calls (<code>Method(..., idempotent: true)</code> or
 <code>CallOptions(idempotent: true)</code>) are retried after <code>unavailable</code>, with
@@ -858,7 +854,7 @@ a stream only before its first response.</p>
 attempts, milliseconds). Expected failures are warnings; <code>unknown</code>,
 <code>internal</code>, <code>unimplemented</code> and <code>dataLoss</code> go to <code>Lucia.crashes</code>. Metadata
 values and messages are never logged.</p>
-<div class="markdown-heading"><h2 class="heading-element">Connection</h2><a id="user-content-connection" class="anchor" aria-label="Permalink: Connection" href="#connection"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="connection">Connection</h2><a class="anchor" aria-label="Permalink: Connection" href="#connection"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><code>Http2Channel(host, port: 443)</code> uses TLS with ALPN <code>h2</code>
 (<code>ChannelSecurity.tls(context: ..., onBadCertificate: ...)</code>);
 <code>ChannelSecurity.insecure()</code> is HTTP/2 without TLS (h2c, prior knowledge)
@@ -885,7 +881,7 @@ a new one; running calls finish.</li>
 <li>
 <code>shutdown()</code> lets running calls finish; <code>terminate()</code> cancels them.</li>
 </ul>
-<div class="markdown-heading"><h2 class="heading-element">HTTP/2 and speed</h2><a id="user-content-http2-and-speed" class="anchor" aria-label="Permalink: HTTP/2 and speed" href="#http2-and-speed"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="http2-and-speed">HTTP/2 and speed</h2><a class="anchor" aria-label="Permalink: HTTP/2 and speed" href="#http2-and-speed"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Lucia's own HTTP/2 (RFC 9113) and HPACK (RFC 7541, tested on the RFC's
 Appendix C vectors): stream and connection flow control both ways,
 <code>MAX_CONCURRENT_STREAMS</code> queueing, CONTINUATION, PING, GOAWAY, strict
@@ -893,14 +889,14 @@ limits on frame and header sizes, and caps on floods (CONTINUATION, PING).
 Frames of one event-loop turn go out in one socket write, payloads from
 8 KiB up go to the socket without a copy, and a message inside one read is
 handed to your decoder as a view of the read buffer.</p>
-<div class="markdown-heading"><h2 class="heading-element">Coming from package:grpc</h2><a id="user-content-coming-from-packagegrpc" class="anchor" aria-label="Permalink: Coming from package:grpc" href="#coming-from-packagegrpc"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="coming-from-packagegrpc">Coming from package:grpc</h2><a class="anchor" aria-label="Permalink: Coming from package:grpc" href="#coming-from-packagegrpc"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Same servers, same protoc messages, same status codes and <code>CallOptions</code>
 shape. Change the import, generate messages without <code>grpc:</code>, swap
 <code>ClientChannel</code> for <code>Http2Channel</code> (or <code>GrpcWebClientChannel</code> for
 <code>GrpcWebChannel</code>) and write the client class (one <code>Method</code> and one line
 per RPC). Call sites stay the same. Step by step:
 <a href="https://github.com/Manish1Pandey/Lucia/blob/main/doc/migrate_from_grpc.md">doc/migrate_from_grpc.md</a>.</p>
-<div class="markdown-heading"><h2 class="heading-element">What it does not do</h2><a id="user-content-what-it-does-not-do" class="anchor" aria-label="Permalink: What it does not do" href="#what-it-does-not-do"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="what-it-does-not-do">What it does not do</h2><a class="anchor" aria-label="Permalink: What it does not do" href="#what-it-does-not-do"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>Serve: this is a client. Use a server in any language.</li>
 <li>Generate stubs: protoc's <code>grpc:</code> output targets <code>package:grpc</code>; here a
@@ -912,7 +908,7 @@ policies, name resolution beyond a fixed list of addresses.</li>
 </ul>
 <p>The full functional spec is
 <a href="https://github.com/Manish1Pandey/Lucia/blob/main/doc/grpc_spec.md">doc/grpc_spec.md</a>.</p>
-<div class="markdown-heading"><h2 class="heading-element">Part of Lucia</h2><a id="user-content-part-of-lucia" class="anchor" aria-label="Permalink: Part of Lucia" href="#part-of-lucia"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="part-of-lucia">Part of Lucia</h2><a class="anchor" aria-label="Permalink: Part of Lucia" href="#part-of-lucia"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><code>lucia_grpc</code> is one package of <a href="https://github.com/Manish1Pandey/Lucia">Lucia</a>,
 state management for Flutter with its own routing, networking and gRPC,
 and no third-party dependencies.</p>
@@ -1004,10 +1000,6 @@ fetch('https://pub.dev/api/packages/lucia_grpc/score').then(function(r){return r
   d.title=n==null?'Downloads appear after the first daily count on pub.dev':'Downloads in the last 30 days, from pub.dev'; d.hidden=false;
 }).catch(function(){});</script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4321e47ebde948179272a962602c33a0"}'></script><!-- End Cloudflare Web Analytics -->
-
-
-
-
 <!-- pwa --><script src="/install.js" data-app="flutterdev.in" data-icon="/icons/icon-192.png" defer></script><script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js')});</script><!-- /pwa -->
 <!-- kit --><script src="/cmdk.js" defer></script><!-- /kit -->
 </body>

@@ -431,7 +431,7 @@ footer a:hover{color:var(--ink);}
 .md h1{display:none;}
 .md h2{font-size:26px; letter-spacing:-.02em; margin:42px 0 12px; padding-top:8px; border-top:1px solid var(--line);}
 .md h3{font-size:19px; margin:28px 0 8px;}
-.md a{color:var(--brand);} .md a.anchor{display:none;}
+.md a{color:var(--brand);} .md a.anchor{display:none;} .md .heading-element{scroll-margin-top:80px;}
 .md p,.md li{color:var(--ink);} .md ul,.md ol{padding-left:22px;}
 .md code{font-family:var(--f-m); font-size:.88em; background:var(--surf2); padding:2px 6px; border-radius:6px;}
 .md pre{background:var(--surf2); border:1px solid var(--line); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55;}
@@ -476,10 +476,6 @@ footer a:hover{color:var(--ink);}
 .more-pk a:hover{border-color:var(--brand); color:var(--brand);}
 .pk-meta .tag#dl{font-family:var(--f-m); font-weight:500;}
 </style>
-
-
-
-
 <!-- pwa --><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="flutterdev.in"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="stylesheet" href="/app.css"><script src="/app.js"></script><!-- /pwa -->
 </head>
 <body>
@@ -536,7 +532,7 @@ footer a:hover{color:var(--ink);}
     <a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/Manish1Pandey/Lucia/main/doc/assets/masks/lucia_test-light.png"><img loading="lazy" src="https://raw.githubusercontent.com/Manish1Pandey/Lucia/main/doc/assets/masks/lucia_test-light.png" alt="Lucia" width="220" style="max-width: 100%;"></a>
   </picture></themed-picture>
 </p>
-<div class="markdown-heading"><h1 align="center" class="heading-element">lucia_test</h1><a id="user-content-lucia_test" class="anchor" aria-label="Permalink: lucia_test" href="#lucia_test"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h1 align="center" class="heading-element" id="lucia_test">lucia_test</h1><a class="anchor" aria-label="Permalink: lucia_test" href="#lucia_test"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p align="center">
   <b>Test helpers for Lucia stores.</b><br>
   One `storeTest` call checks every state a store goes through.
@@ -554,7 +550,7 @@ footer a:hover{color:var(--ink);}
 <li><a href="#stores-with-persist">Stores with Persist</a></li>
 <li><a href="#part-of-lucia">Part of Lucia</a></li>
 </ul>
-<div class="markdown-heading"><h2 class="heading-element">About</h2><a id="user-content-about" class="anchor" aria-label="Permalink: About" href="#about"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="about">About</h2><a class="anchor" aria-label="Permalink: About" href="#about"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>
 <strong>ONE CALL.</strong> <code>storeTest(build:, seed:, act:, expect:)</code> checks a store's states in order.</li>
@@ -571,7 +567,7 @@ with stores in a given state.</p>
 <p>The same helpers now come with <code>flutter_lucia</code>: a test file can import
 <code>package:flutter_lucia/testing.dart</code> and the app needs no test package.
 This package exports that library, so existing tests keep working.</p>
-<div class="markdown-heading"><h2 class="heading-element">Install</h2><a id="user-content-install" class="anchor" aria-label="Permalink: Install" href="#install"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="install">Install</h2><a class="anchor" aria-label="Permalink: Install" href="#install"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Add it as a dev dependency (run the tests with <code>flutter test</code>):</p>
 <div class="highlight highlight-source-yaml"><pre><span class="pl-ent">dev_dependencies</span>:
   <span class="pl-ent">flutter_test</span>:
@@ -579,7 +575,7 @@ This package exports that library, so existing tests keep working.</p>
   <span class="pl-ent">lucia_test</span>: <span class="pl-s">^0.8.0</span></pre></div>
 <p>It depends only on <code>lucia</code>, <code>flutter_lucia</code> and <code>flutter_test</code> from the
 Flutter SDK.</p>
-<div class="markdown-heading"><h2 class="heading-element">Quick start</h2><a id="user-content-quick-start" class="anchor" aria-label="Permalink: Quick start" href="#quick-start"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="quick-start">Quick start</h2><a class="anchor" aria-label="Permalink: Quick start" href="#quick-start"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Put this in <code>test/counter_test.dart</code>:</p>
 <div class="highlight highlight-source-dart"><pre><span class="pl-k">import</span> <span class="pl-s">'package:lucia/lucia.dart'</span>;
 <span class="pl-k">import</span> <span class="pl-s">'package:lucia_test/lucia_test.dart'</span>;
@@ -595,7 +591,7 @@ Flutter SDK.</p>
 }</pre></div>
 <p>Run it with <code>flutter test</code>. The runnable example is in
 <a href="https://github.com/Manish1Pandey/Lucia/blob/HEAD/packages/lucia_test/example/main.dart">example/main.dart</a>: <code>flutter test example/main.dart</code>.</p>
-<div class="markdown-heading"><h2 class="heading-element">What it gives you</h2><a id="user-content-what-it-gives-you" class="anchor" aria-label="Permalink: What it gives you" href="#what-it-gives-you"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="what-it-gives-you">What it gives you</h2><a class="anchor" aria-label="Permalink: What it gives you" href="#what-it-gives-you"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li><code>storeTest(build:, seed:, act:, wait:, skip:, expect:, errors:, verify:)</code></li>
 <li>
@@ -622,8 +618,8 @@ crash-reporting call, for checks in tests.</li>
 </ul>
 <p><code>storeTest</code> registers a normal <code>flutter_test</code> test, so it sits beside
 <code>test()</code> and <code>testWidgets()</code> in the same file and group.</p>
-<div class="markdown-heading"><h2 class="heading-element">Stores with <code>Persist</code>
-</h2><a id="user-content-stores-with-persist" class="anchor" aria-label="Permalink: Stores with Persist" href="#stores-with-persist"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="stores-with-persist">Stores with <code>Persist</code>
+</h2><a class="anchor" aria-label="Permalink: Stores with Persist" href="#stores-with-persist"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>No setup is needed, in <code>storeTest</code>, <code>test()</code> or <code>testWidgets()</code>: while
 <code>Lucia.storage</code> is not set, each test gets its own empty in-memory
 storage, so one test's saves never reach the next and no file is
@@ -649,7 +645,7 @@ saved value back at once, with nothing to wait for:</p>
     <span class="pl-en">expect</span>(<span class="pl-c1">ThemeStore</span>().state, isTrue); <span class="pl-c">// a new store restores it</span>
   });
 }</pre></div>
-<div class="markdown-heading"><h2 class="heading-element">Part of Lucia</h2><a id="user-content-part-of-lucia" class="anchor" aria-label="Permalink: Part of Lucia" href="#part-of-lucia"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="part-of-lucia">Part of Lucia</h2><a class="anchor" aria-label="Permalink: Part of Lucia" href="#part-of-lucia"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><code>lucia_test</code> is one package of <a href="https://github.com/Manish1Pandey/Lucia">Lucia</a>,
 state management for Flutter with its own routing, networking and gRPC,
 and no third-party dependencies.</p>
@@ -741,10 +737,6 @@ fetch('https://pub.dev/api/packages/lucia_test/score').then(function(r){return r
   d.title=n==null?'Downloads appear after the first daily count on pub.dev':'Downloads in the last 30 days, from pub.dev'; d.hidden=false;
 }).catch(function(){});</script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4321e47ebde948179272a962602c33a0"}'></script><!-- End Cloudflare Web Analytics -->
-
-
-
-
 <!-- pwa --><script src="/install.js" data-app="flutterdev.in" data-icon="/icons/icon-192.png" defer></script><script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js')});</script><!-- /pwa -->
 <!-- kit --><script src="/cmdk.js" defer></script><!-- /kit -->
 </body>

@@ -415,7 +415,7 @@ footer a:hover{color:var(--ink);}
 .md h1{display:none;}
 .md h2{font-size:26px; letter-spacing:-.02em; margin:42px 0 12px; padding-top:8px; border-top:1px solid var(--line);}
 .md h3{font-size:19px; margin:28px 0 8px;}
-.md a{color:var(--brand);} .md a.anchor{display:none;}
+.md a{color:var(--brand);} .md a.anchor{display:none;} .md .heading-element{scroll-margin-top:80px;}
 .md p,.md li{color:var(--ink);} .md ul,.md ol{padding-left:22px;}
 .md code{font-family:var(--f-m); font-size:.88em; background:var(--surf2); padding:2px 6px; border-radius:6px;}
 .md pre{background:var(--surf2); border:1px solid var(--line); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55;}
@@ -454,8 +454,6 @@ footer a:hover{color:var(--ink);}
 .inst-links a:hover{border-color:color-mix(in srgb,var(--brand) 55%,var(--line)); color:var(--brand);}
 .inst-links a.demo{color:var(--brand); border-color:color-mix(in srgb,var(--brand) 35%,var(--line));}
 .art{padding:40px 0 70px; max-width:820px;} .art h1{font-size:clamp(30px,5vw,44px); letter-spacing:-.03em; margin:6px 0 10px;} .art .meta{color:var(--mute); font-size:14px; margin-bottom:26px;} .crumbs{font-size:13.5px; color:var(--mute);} .crumbs a{color:var(--mute); text-decoration:none;} .alist{list-style:none; padding:0;} .alist li{border:1px solid var(--line); background:var(--surf); border-radius:14px; padding:16px 18px; margin-bottom:12px;} .alist a{font-weight:650; color:var(--ink); text-decoration:none; font-size:18px;} .alist p{margin:6px 0 0; color:var(--mute);}</style>
-
-
 <!-- pwa --><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="flutterdev.in"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="stylesheet" href="/app.css"><script src="/app.js"></script><!-- /pwa -->
 </head>
 <body>
@@ -501,7 +499,7 @@ footer a:hover{color:var(--ink);}
 <h1>4 Flutter facts I got wrong until I wrote the tests</h1>
 <div class="meta">2026-10-11 · Manish Kumar Panday</div>
 <article class="md"><p>I've been building DartIsCool, a free animated course that explains how Flutter works inside. My rule for the Flutter section was simple: no claim goes on a page unless a <code>flutter test</code> proves it. 317 tests later, four of my "facts" turned out to be wrong or incomplete.</p>
-<div class="markdown-heading"><h3 class="heading-element">1. Without <code>itemExtent</code>, one jump can build thousands of list items</h3><a id="user-content-1-without-itemextent-one-jump-can-build-thousands-of-list-items" class="anchor" aria-label="Permalink: 1. Without itemExtent, one jump can build thousands of list items" href="#1-without-itemextent-one-jump-can-build-thousands-of-list-items"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="1-without-itemextent-one-jump-can-build-thousands-of-list-items">1. Without <code>itemExtent</code>, one jump can build thousands of list items</h3><a class="anchor" aria-label="Permalink: 1. Without itemExtent, one jump can build thousands of list items" href="#1-without-itemextent-one-jump-can-build-thousands-of-list-items"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-dart"><pre><span class="pl-c1">ListView</span>.<span class="pl-en">builder</span>(
   controller<span class="pl-k">:</span> controller,
   itemCount<span class="pl-k">:</span> <span class="pl-c1">10000</span>,
@@ -511,15 +509,15 @@ footer a:hover{color:var(--ink);}
 
 controller.<span class="pl-en">jumpTo</span>(<span class="pl-c1">400000</span>); <span class="pl-c">// item 5000 at the top</span></pre></div>
 <p>I expected a lazy list to build only what's on screen. With every item 80 px tall and the list jumping to item 5,000, the test counted the <code>itemBuilder</code> calls: <strong>5,000 without <code>itemExtent</code>, 18 with it</strong> (<code>prototypeItem</code> also gave 18). Without a fixed extent, Flutter has to lay out every item between the old and new position to know where item 5,000 starts.</p>
-<div class="markdown-heading"><h3 class="heading-element">2. <code>popUntil</code> with a typo doesn't throw — it empties the stack</h3><a id="user-content-2-popuntil-with-a-typo-doesnt-throw--it-empties-the-stack" class="anchor" aria-label="Permalink: 2. popUntil with a typo doesn't throw — it empties the stack" href="#2-popuntil-with-a-typo-doesnt-throw--it-empties-the-stack"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="2-popuntil-with-a-typo-doesnt-throw--it-empties-the-stack">2. <code>popUntil</code> with a typo doesn't throw — it empties the stack</h3><a class="anchor" aria-label="Permalink: 2. popUntil with a typo doesn't throw — it empties the stack" href="#2-popuntil-with-a-typo-doesnt-throw--it-empties-the-stack"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-dart"><pre><span class="pl-c1">Navigator</span>.<span class="pl-en">of</span>(context).<span class="pl-en">popUntil</span>(<span class="pl-c1">ModalRoute</span>.<span class="pl-en">withName</span>(<span class="pl-s">'/hmoe'</span>)); <span class="pl-c">// meant '/home'</span></pre></div>
 <p>No route matches, so <code>popUntil</code> keeps popping — past <code>/home</code>, past the first route — and leaves an empty navigator, without any exception. Worth a guard in code review.</p>
-<div class="markdown-heading"><h3 class="heading-element">3. Two identical <code>const</code> widgets aren't always the same object</h3><a id="user-content-3-two-identical-const-widgets-arent-always-the-same-object" class="anchor" aria-label="Permalink: 3. Two identical const widgets aren't always the same object" href="#3-two-identical-const-widgets-arent-always-the-same-object"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="3-two-identical-const-widgets-arent-always-the-same-object">3. Two identical <code>const</code> widgets aren't always the same object</h3><a class="anchor" aria-label="Permalink: 3. Two identical const widgets aren't always the same object" href="#3-two-identical-const-widgets-arent-always-the-same-object"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-dart"><pre><span class="pl-k">final</span> a <span class="pl-k">=</span> <span class="pl-k">const</span> <span class="pl-c1">Text</span>(<span class="pl-s">'Hi'</span>);
 <span class="pl-k">final</span> b <span class="pl-k">=</span> <span class="pl-k">const</span> <span class="pl-c1">Text</span>(<span class="pl-s">'Hi'</span>);
 <span class="pl-en">print</span>(<span class="pl-en">identical</span>(a, b)); <span class="pl-c">// false in debug and flutter test, true in release</span></pre></div>
 <p>In debug builds Flutter's widget-creation tracking quietly records <em>where</em> each widget was written, so two <code>const</code> widgets on different lines differ. In release they're canonicalised into one object. If you reason about rebuilds using <code>identical</code>, test in the mode you care about.</p>
-<div class="markdown-heading"><h3 class="heading-element">4. <code>--dart-define</code> is not a place for secrets</h3><a id="user-content-4---dart-define-is-not-a-place-for-secrets" class="anchor" aria-label="Permalink: 4. --dart-define is not a place for secrets" href="#4---dart-define-is-not-a-place-for-secrets"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="4---dart-define-is-not-a-place-for-secrets">4. <code>--dart-define</code> is not a place for secrets</h3><a class="anchor" aria-label="Permalink: 4. --dart-define is not a place for secrets" href="#4---dart-define-is-not-a-place-for-secrets"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-dart"><pre><span class="pl-k">const</span> apiKey <span class="pl-k">=</span> <span class="pl-c1">String</span>.<span class="pl-en">fromEnvironment</span>(<span class="pl-s">'API_KEY'</span>);</pre></div>
 <p>Once your code actually uses <code>apiKey</code>, the value is compiled into the release binary and can be read straight out of it. (If you only use, say, its length, the compiler folds it away — which is why "I checked and it wasn't there" can mislead you.) Anything you ship can be extracted; keep real secrets on a server.</p>
 <hr>
@@ -547,8 +545,6 @@ function f(){var c=r.getAttribute('data-t');if(!c)c='dark';var n=c==='dark'?'lig
 document.getElementById('tt').addEventListener('click',function(){if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.startViewTransition(f);else f();});
 document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){navigator.clipboard&&navigator.clipboard.writeText(b.dataset.c).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},1400);});});});})();</script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4321e47ebde948179272a962602c33a0"}'></script><!-- End Cloudflare Web Analytics -->
-
-
 <!-- pwa --><script src="/install.js" data-app="flutterdev.in" data-icon="/icons/icon-192.png" defer></script><script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js')});</script><!-- /pwa -->
 <!-- kit --><script src="/cmdk.js" defer></script><!-- /kit -->
 </body>

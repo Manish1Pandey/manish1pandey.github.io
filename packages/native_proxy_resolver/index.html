@@ -431,7 +431,7 @@ footer a:hover{color:var(--ink);}
 .md h1{display:none;}
 .md h2{font-size:26px; letter-spacing:-.02em; margin:42px 0 12px; padding-top:8px; border-top:1px solid var(--line);}
 .md h3{font-size:19px; margin:28px 0 8px;}
-.md a{color:var(--brand);} .md a.anchor{display:none;}
+.md a{color:var(--brand);} .md a.anchor{display:none;} .md .heading-element{scroll-margin-top:80px;}
 .md p,.md li{color:var(--ink);} .md ul,.md ol{padding-left:22px;}
 .md code{font-family:var(--f-m); font-size:.88em; background:var(--surf2); padding:2px 6px; border-radius:6px;}
 .md pre{background:var(--surf2); border:1px solid var(--line); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55;}
@@ -476,10 +476,6 @@ footer a:hover{color:var(--ink);}
 .more-pk a:hover{border-color:var(--brand); color:var(--brand);}
 .pk-meta .tag#dl{font-family:var(--f-m); font-weight:500;}
 </style>
-
-
-
-
 <!-- pwa --><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="flutterdev.in"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="stylesheet" href="/app.css"><script src="/app.js"></script><!-- /pwa -->
 </head>
 <body>
@@ -534,7 +530,7 @@ footer a:hover{color:var(--ink);}
 scripts and WPAD auto-discovery</strong> used on corporate networks — and plug the
 answer into <code>dart:io</code> <code>HttpClient</code>, <code>package:http</code> and Dio.</p>
 <p><em>The example app on macOS: the URL is resolved by the operating system's proxy resolver (this Mac has no proxy, so the route is DIRECT), then fetched through ProxyAwareHttpClient, package:http and Dio, each using that route.</em></p>
-<div class="markdown-heading"><h2 class="heading-element">Why</h2><a id="user-content-why" class="anchor" aria-label="Permalink: Why" href="#why"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="why">Why</h2><a class="anchor" aria-label="Permalink: Why" href="#why"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Dart's <code>HttpClient</code> ignores the OS proxy settings
 (<a href="https://github.com/flutter/flutter/issues/26359">flutter/flutter#26359</a>).
 Existing packages only read one static <code>host:port</code> (<code>system_proxy</code> is
@@ -542,11 +538,11 @@ unmaintained since 2021, <code>native_flutter_proxy</code> is static only). In a
 network the proxy is usually chosen per URL by a PAC script, so a static value
 is wrong for half the hosts. This plugin asks the OS resolver itself, so your
 app routes exactly like the platform's native networking stack.</p>
-<div class="markdown-heading"><h2 class="heading-element">Install</h2><a id="user-content-install" class="anchor" aria-label="Permalink: Install" href="#install"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="install">Install</h2><a class="anchor" aria-label="Permalink: Install" href="#install"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-yaml"><pre><span class="pl-ent">dependencies</span>:
   <span class="pl-ent">native_proxy_resolver</span>: <span class="pl-s">^0.1.0</span></pre></div>
-<div class="markdown-heading"><h2 class="heading-element">Usage</h2><a id="user-content-usage" class="anchor" aria-label="Permalink: Usage" href="#usage"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<div class="markdown-heading"><h3 class="heading-element">Resolve a URL</h3><a id="user-content-resolve-a-url" class="anchor" aria-label="Permalink: Resolve a URL" href="#resolve-a-url"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="usage">Usage</h2><a class="anchor" aria-label="Permalink: Usage" href="#usage"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="resolve-a-url">Resolve a URL</h3><a class="anchor" aria-label="Permalink: Resolve a URL" href="#resolve-a-url"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-dart"><pre><span class="pl-k">import</span> <span class="pl-s">'package:native_proxy_resolver/native_proxy_resolver.dart'</span>;
 
 <span class="pl-k">final</span> proxies <span class="pl-k">=</span> <span class="pl-k">await</span> <span class="pl-c1">SystemProxy</span>.<span class="pl-en">resolve</span>(<span class="pl-c1">Uri</span>.<span class="pl-en">parse</span>(<span class="pl-s">'https://flutterdev.in'</span>));
@@ -566,7 +562,7 @@ Tune it with your own resolver:</p>
   timeout<span class="pl-k">:</span> <span class="pl-k">const</span> <span class="pl-c1">Duration</span>(seconds<span class="pl-k">:</span> <span class="pl-c1">5</span>),
 );
 <span class="pl-c1">SystemProxy</span>.onChange.<span class="pl-en">listen</span>((_) <span class="pl-k">=&gt;</span> <span class="pl-en">print</span>(<span class="pl-s">'network or proxy changed'</span>));</pre></div>
-<div class="markdown-heading"><h3 class="heading-element">dart:io HttpClient</h3><a id="user-content-dartio-httpclient" class="anchor" aria-label="Permalink: dart:io HttpClient" href="#dartio-httpclient"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="dartio-httpclient">dart:io HttpClient</h3><a class="anchor" aria-label="Permalink: dart:io HttpClient" href="#dartio-httpclient"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><code>HttpClient.findProxy</code> is a <strong>synchronous</strong> callback, but asking the OS (and
 running a PAC script) is asynchronous. <code>ProxyAwareHttpClient</code> solves this with
 <strong>pre-resolution</strong>: every <code>getUrl</code>/<code>openUrl</code>/<code>post</code>/… first awaits the proxy
@@ -612,13 +608,13 @@ whose <code>findProxy</code> reads the now-warm cache.</p>
 <p>Redirects are followed inside <code>dart:io</code> and only hit the synchronous callback;
 a redirect to a never-seen origin uses <code>fallback</code> for that hop. Set
 <code>request.followRedirects = false</code> if every hop must use its PAC decision.</p>
-<div class="markdown-heading"><h3 class="heading-element">package:http</h3><a id="user-content-packagehttp" class="anchor" aria-label="Permalink: package:http" href="#packagehttp"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="packagehttp">package:http</h3><a class="anchor" aria-label="Permalink: package:http" href="#packagehttp"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-dart"><pre><span class="pl-k">import</span> <span class="pl-s">'package:native_proxy_resolver/http.dart'</span>;
 
 <span class="pl-k">final</span> client <span class="pl-k">=</span> <span class="pl-en">createSystemProxyHttpClient</span>();
 <span class="pl-k">final</span> response <span class="pl-k">=</span> <span class="pl-k">await</span> client.<span class="pl-en">get</span>(<span class="pl-c1">Uri</span>.<span class="pl-en">parse</span>(<span class="pl-s">'https://flutterdev.in'</span>));
 client.<span class="pl-en">close</span>();</pre></div>
-<div class="markdown-heading"><h3 class="heading-element">Dio</h3><a id="user-content-dio" class="anchor" aria-label="Permalink: Dio" href="#dio"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="dio">Dio</h3><a class="anchor" aria-label="Permalink: Dio" href="#dio"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>The package does <strong>not</strong> depend on Dio. Copy
 <a href="https://github.com/Manish1Pandey/native_proxy_resolver/blob/HEAD/example/lib/dio_integration.dart"><code>example/lib/dio_integration.dart</code></a>:</p>
 <div class="highlight highlight-source-dart"><pre><span class="pl-k">import</span> <span class="pl-s">'package:dio/dio.dart'</span>;
@@ -632,7 +628,7 @@ client.<span class="pl-en">close</span>();</pre></div>
   );
   <span class="pl-k">return</span> dio;
 }</pre></div>
-<div class="markdown-heading"><h3 class="heading-element">Helpers</h3><a id="user-content-helpers" class="anchor" aria-label="Permalink: Helpers" href="#helpers"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="helpers">Helpers</h3><a class="anchor" aria-label="Permalink: Helpers" href="#helpers"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>
 <code>ProxyEntry.toFindProxyString(entries)</code> — <code>PROXY host:port; DIRECT</code> syntax.</li>
@@ -645,7 +641,7 @@ Android / GNOME exclusion lists (<code>&lt;local&gt;</code>, globs, CIDR).</li>
 <li>
 <code>ProxyListParser.parsePacResult</code> / <code>parseServerList</code> / <code>parseProxyUrl</code>.</li>
 </ul>
-<div class="markdown-heading"><h2 class="heading-element">Platform support</h2><a id="user-content-platform-support" class="anchor" aria-label="Permalink: Platform support" href="#platform-support"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="platform-support">Platform support</h2><a class="anchor" aria-label="Permalink: Platform support" href="#platform-support"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <table>
 <thead>
 <tr>
@@ -711,7 +707,7 @@ Android / GNOME exclusion lists (<code>&lt;local&gt;</code>, globs, CIDR).</li>
 <p>macOS apps need the <code>com.apple.security.network.client</code> entitlement to
 download PAC scripts from inside the sandbox. Android adds
 <code>ACCESS_NETWORK_STATE</code> to your manifest.</p>
-<div class="markdown-heading"><h2 class="heading-element">Limitations</h2><a id="user-content-limitations" class="anchor" aria-label="Permalink: Limitations" href="#limitations"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="limitations">Limitations</h2><a class="anchor" aria-label="Permalink: Limitations" href="#limitations"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>
 <strong>Linux has no PAC engine</strong>: a GNOME <code>auto</code> configuration resolves to
@@ -730,7 +726,7 @@ read; use <code>HttpClient.addProxyCredentials</code> / <code>authenticateProxy<
 <li>Uses platform channels: call from the root isolate, or run
 <code>BackgroundIsolateBinaryMessenger.ensureInitialized</code> first.</li>
 </ul>
-<div class="markdown-heading"><h2 class="heading-element">Example</h2><a id="user-content-example" class="anchor" aria-label="Permalink: Example" href="#example"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="example">Example</h2><a class="anchor" aria-label="Permalink: Example" href="#example"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><a href="https://github.com/Manish1Pandey/native_proxy_resolver/blob/HEAD/example/"><code>example/</code></a> resolves any URL, shows source/PAC/errors, fetches it
 through <code>ProxyAwareHttpClient</code>, <code>package:http</code>, Dio and a plain <code>HttpClient()</code>
 with the global overrides toggled, and lists change events.</p>
@@ -784,10 +780,6 @@ fetch('https://pub.dev/api/packages/native_proxy_resolver/score').then(function(
   d.title=n==null?'Downloads appear after the first daily count on pub.dev':'Downloads in the last 30 days, from pub.dev'; d.hidden=false;
 }).catch(function(){});</script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4321e47ebde948179272a962602c33a0"}'></script><!-- End Cloudflare Web Analytics -->
-
-
-
-
 <!-- pwa --><script src="/install.js" data-app="flutterdev.in" data-icon="/icons/icon-192.png" defer></script><script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js')});</script><!-- /pwa -->
 <!-- kit --><script src="/cmdk.js" defer></script><!-- /kit -->
 </body>

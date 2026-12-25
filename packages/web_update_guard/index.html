@@ -431,7 +431,7 @@ footer a:hover{color:var(--ink);}
 .md h1{display:none;}
 .md h2{font-size:26px; letter-spacing:-.02em; margin:42px 0 12px; padding-top:8px; border-top:1px solid var(--line);}
 .md h3{font-size:19px; margin:28px 0 8px;}
-.md a{color:var(--brand);} .md a.anchor{display:none;}
+.md a{color:var(--brand);} .md a.anchor{display:none;} .md .heading-element{scroll-margin-top:80px;}
 .md p,.md li{color:var(--ink);} .md ul,.md ol{padding-left:22px;}
 .md code{font-family:var(--f-m); font-size:.88em; background:var(--surf2); padding:2px 6px; border-radius:6px;}
 .md pre{background:var(--surf2); border:1px solid var(--line); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55;}
@@ -476,10 +476,6 @@ footer a:hover{color:var(--ink);}
 .more-pk a:hover{border-color:var(--brand); color:var(--brand);}
 .pk-meta .tag#dl{font-family:var(--f-m); font-weight:500;}
 </style>
-
-
-
-
 <!-- pwa --><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="flutterdev.in"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="stylesheet" href="/app.css"><script src="/app.js"></script><!-- /pwa -->
 </head>
 <body>
@@ -551,10 +547,10 @@ apply the update it unregisters service workers, clears CacheStorage,
 re-fetches <code>index.html</code> and reloads the page.</li>
 </ol>
 <p><em>The stamped example app on Flutter web. The first <strong>Check now</strong> finds the same build. After a new <code>version.json</code> with a different build ID is served, as a redeploy would, the next check reports <code>updateAvailable</code> and the app shows its banner and Reload snackbar.</em></p>
-<div class="markdown-heading"><h2 class="heading-element">Install</h2><a id="user-content-install" class="anchor" aria-label="Permalink: Install" href="#install"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="install">Install</h2><a class="anchor" aria-label="Permalink: Install" href="#install"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-yaml"><pre><span class="pl-ent">dependencies</span>:
   <span class="pl-ent">web_update_guard</span>: <span class="pl-s">^0.1.0</span></pre></div>
-<div class="markdown-heading"><h2 class="heading-element">1. Stamp every web build</h2><a id="user-content-1-stamp-every-web-build" class="anchor" aria-label="Permalink: 1. Stamp every web build" href="#1-stamp-every-web-build"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="1-stamp-every-web-build">1. Stamp every web build</h2><a class="anchor" aria-label="Permalink: 1. Stamp every web build" href="#1-stamp-every-web-build"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-shell"><pre>flutter build web
 dart run web_update_guard stamp build/web
 <span class="pl-c"><span class="pl-c">#</span> then deploy build/web</span></pre></div>
@@ -602,7 +598,7 @@ output, followed by the UTC build time. The hash skips the tool's own edits, so
 the same content always gives the same hash.</p>
 <p>You can also stamp from Dart code: <code>import 'package:web_update_guard/stamper.dart';</code>
 and call <code>stampBuildDirectory('build/web')</code>.</p>
-<div class="markdown-heading"><h2 class="heading-element">2. Guard the running app</h2><a id="user-content-2-guard-the-running-app" class="anchor" aria-label="Permalink: 2. Guard the running app" href="#2-guard-the-running-app"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="2-guard-the-running-app">2. Guard the running app</h2><a class="anchor" aria-label="Permalink: 2. Guard the running app" href="#2-guard-the-running-app"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-dart"><pre><span class="pl-k">import</span> <span class="pl-s">'package:web_update_guard/web_update_guard.dart'</span>;
 
 <span class="pl-k">final</span> guard <span class="pl-k">=</span> <span class="pl-c1">WebUpdateGuard</span>(
@@ -620,7 +616,7 @@ guard.statusStream.<span class="pl-en">listen</span>((status) {
 
 <span class="pl-k">await</span> guard.<span class="pl-en">checkNow</span>();    <span class="pl-c">// check right away</span>
 <span class="pl-k">await</span> guard.<span class="pl-en">applyUpdate</span>(); <span class="pl-c">// purge service workers + caches, then reload</span></pre></div>
-<div class="markdown-heading"><h3 class="heading-element">Ready-made UI</h3><a id="user-content-ready-made-ui" class="anchor" aria-label="Permalink: Ready-made UI" href="#ready-made-ui"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="ready-made-ui">Ready-made UI</h3><a class="anchor" aria-label="Permalink: Ready-made UI" href="#ready-made-ui"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>The inline banner sits above your page content:</p>
 <div class="highlight highlight-source-dart"><pre><span class="pl-c1">Scaffold</span>(
   body<span class="pl-k">:</span> <span class="pl-c1">UpdateBanner</span>(
@@ -640,7 +636,7 @@ guard.statusStream.<span class="pl-en">listen</span>((status) {
   ),
 );</pre></div>
 <p>Both widgets accept any <code>UpdateChecker</code>, so tests can drive them with a fake.</p>
-<div class="markdown-heading"><h3 class="heading-element">Options</h3><a id="user-content-options" class="anchor" aria-label="Permalink: Options" href="#options"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="options">Options</h3><a class="anchor" aria-label="Permalink: Options" href="#options"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <table>
 <thead>
 <tr>
@@ -712,17 +708,17 @@ the old <code>index.html</code>. Reloading can't fix that. The guard remembers (
 running the old build, it stops reloading automatically, keeps reporting
 <code>updateAvailable</code> and leaves the choice to the user. Check
 <code>guard.autoReloadSuppressed</code> to see whether this has happened.</p>
-<div class="markdown-heading"><h3 class="heading-element">Status states</h3><a id="user-content-status-states" class="anchor" aria-label="Permalink: Status states" href="#status-states"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="status-states">Status states</h3><a class="anchor" aria-label="Permalink: Status states" href="#status-states"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><code>unsupported</code> (not on the web), <code>notStamped</code> (no meta tag, e.g. <code>flutter run</code>),
 <code>idle</code>, <code>upToDate</code>, <code>updateAvailable</code>, <code>applying</code>, <code>error</code>. <code>status.checking</code>
 is <code>true</code> while a request is running. If a check fails after an update was
 already found, the state stays <code>updateAvailable</code> and <code>status.error</code> holds the
 failure.</p>
-<div class="markdown-heading"><h2 class="heading-element">Server configuration (recommended)</h2><a id="user-content-server-configuration-recommended" class="anchor" aria-label="Permalink: Server configuration (recommended)" href="#server-configuration-recommended"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="server-configuration-recommended">Server configuration (recommended)</h2><a class="anchor" aria-label="Permalink: Server configuration (recommended)" href="#server-configuration-recommended"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Serve <code>index.html</code> and <code>version.json</code> with <code>Cache-Control: no-cache</code>. Every
 other file can be cached for a long time: the entry points get a new URL on
 each deploy.</p>
-<div class="markdown-heading"><h2 class="heading-element">Platform support</h2><a id="user-content-platform-support" class="anchor" aria-label="Permalink: Platform support" href="#platform-support"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="platform-support">Platform support</h2><a class="anchor" aria-label="Permalink: Platform support" href="#platform-support"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <table>
 <thead>
 <tr>
@@ -754,7 +750,7 @@ each deploy.</p>
 </tr>
 </tbody>
 </table>
-<div class="markdown-heading"><h2 class="heading-element">Limitations</h2><a id="user-content-limitations" class="anchor" aria-label="Permalink: Limitations" href="#limitations"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="limitations">Limitations</h2><a class="anchor" aria-label="Permalink: Limitations" href="#limitations"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>The tool only cache-busts the entry points: <code>main.dart.js</code>,
 <code>flutter_bootstrap.js</code>, <code>flutter.js</code>, <code>main.dart.wasm</code> and <code>main.dart.mjs</code>.
@@ -773,7 +769,7 @@ can't be compared. It reports <code>notStamped</code>.</li>
 (https or localhost). On plain http they are skipped, and the reload still
 happens.</li>
 </ul>
-<div class="markdown-heading"><h2 class="heading-element">Example</h2><a id="user-content-example" class="anchor" aria-label="Permalink: Example" href="#example"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="example">Example</h2><a class="anchor" aria-label="Permalink: Example" href="#example"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><code>example/</code> has a demo that shows the live status, <strong>Check now</strong>, <strong>Purge
 caches &amp; reload</strong>, both widgets, and switches for every policy. You can also
 pick a policy in the URL with <code>?autoReload=whenIdle</code>.</p>
@@ -782,7 +778,7 @@ flutter build web <span class="pl-k">&amp;&amp;</span> dart run web_update_guard
 python3 -m http.server -d build/web 8080
 <span class="pl-c"><span class="pl-c">#</span> open http://localhost:8080, then rebuild + restamp (or `stamp --force`)</span>
 <span class="pl-c"><span class="pl-c">#</span> and focus the tab: the banner appears.</span></pre></div>
-<div class="markdown-heading"><h2 class="heading-element">License</h2><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="license">License</h2><a class="anchor" aria-label="Permalink: License" href="#license"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>MIT © 2026 Manish Kumar Panday</p>
 
   </article>
@@ -834,10 +830,6 @@ fetch('https://pub.dev/api/packages/web_update_guard/score').then(function(r){re
   d.title=n==null?'Downloads appear after the first daily count on pub.dev':'Downloads in the last 30 days, from pub.dev'; d.hidden=false;
 }).catch(function(){});</script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4321e47ebde948179272a962602c33a0"}'></script><!-- End Cloudflare Web Analytics -->
-
-
-
-
 <!-- pwa --><script src="/install.js" data-app="flutterdev.in" data-icon="/icons/icon-192.png" defer></script><script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js')});</script><!-- /pwa -->
 <!-- kit --><script src="/cmdk.js" defer></script><!-- /kit -->
 </body>

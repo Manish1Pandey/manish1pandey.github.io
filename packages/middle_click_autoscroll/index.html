@@ -431,7 +431,7 @@ footer a:hover{color:var(--ink);}
 .md h1{display:none;}
 .md h2{font-size:26px; letter-spacing:-.02em; margin:42px 0 12px; padding-top:8px; border-top:1px solid var(--line);}
 .md h3{font-size:19px; margin:28px 0 8px;}
-.md a{color:var(--brand);} .md a.anchor{display:none;}
+.md a{color:var(--brand);} .md a.anchor{display:none;} .md .heading-element{scroll-margin-top:80px;}
 .md p,.md li{color:var(--ink);} .md ul,.md ol{padding-left:22px;}
 .md code{font-family:var(--f-m); font-size:.88em; background:var(--surf2); padding:2px 6px; border-radius:6px;}
 .md pre{background:var(--surf2); border:1px solid var(--line); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55;}
@@ -476,10 +476,6 @@ footer a:hover{color:var(--ink);}
 .more-pk a:hover{border-color:var(--brand); color:var(--brand);}
 .pk-meta .tag#dl{font-family:var(--f-m); font-weight:500;}
 </style>
-
-
-
-
 <!-- pwa --><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="flutterdev.in"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="stylesheet" href="/app.css"><script src="/app.js"></script><!-- /pwa -->
 </head>
 <body>
@@ -539,7 +535,7 @@ after dragging) to stop.</p>
 reported in <a href="https://github.com/flutter/flutter/issues/66537">flutter/flutter#66537</a>.
 It is pure Dart: no platform channels, no native code.</p>
 <p><em>The web example: middle-click drops the anchor, moving the pointer away scrolls (faster the further you go), moving to the other side scrolls back, and a click stops it.</em></p>
-<div class="markdown-heading"><h2 class="heading-element">Features</h2><a id="user-content-features" class="anchor" aria-label="Permalink: Features" href="#features"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="features">Features</h2><a class="anchor" aria-label="Permalink: Features" href="#features"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>Wraps any subtree: <code>ListView</code>, <code>GridView</code>, <code>CustomScrollView</code>,
 <code>SingleChildScrollView</code>, <code>PageView</code>, <code>TwoDimensionalScrollView</code>, or drives a
@@ -562,10 +558,10 @@ primary-selection paste inside the Flutter view (best effort).</li>
 <li>Only mouse input with exactly the middle button starts it; touch, stylus and
 trackpad are ignored.</li>
 </ul>
-<div class="markdown-heading"><h2 class="heading-element">Install</h2><a id="user-content-install" class="anchor" aria-label="Permalink: Install" href="#install"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="install">Install</h2><a class="anchor" aria-label="Permalink: Install" href="#install"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-yaml"><pre><span class="pl-ent">dependencies</span>:
   <span class="pl-ent">middle_click_autoscroll</span>: <span class="pl-s">^0.1.1</span></pre></div>
-<div class="markdown-heading"><h2 class="heading-element">Usage</h2><a id="user-content-usage" class="anchor" aria-label="Permalink: Usage" href="#usage"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="usage">Usage</h2><a class="anchor" aria-label="Permalink: Usage" href="#usage"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-dart"><pre><span class="pl-k">import</span> <span class="pl-s">'package:middle_click_autoscroll/middle_click_autoscroll.dart'</span>;
 
 <span class="pl-c1">MiddleClickAutoscroll</span>(
@@ -576,7 +572,7 @@ trackpad are ignored.</li>
 );</pre></div>
 <p>Wrap high in the tree (for example around a whole page) and every scrollable
 below gets autoscroll; the one under the pointer is chosen at press time.</p>
-<div class="markdown-heading"><h3 class="heading-element">Options</h3><a id="user-content-options" class="anchor" aria-label="Permalink: Options" href="#options"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="options">Options</h3><a class="anchor" aria-label="Permalink: Options" href="#options"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-dart"><pre><span class="pl-c1">MiddleClickAutoscroll</span>(
   mode<span class="pl-k">:</span> <span class="pl-c1">AutoscrollMode</span>.toggle,          <span class="pl-c">// auto | toggle | hold</span>
   deadZoneRadius<span class="pl-k">:</span> <span class="pl-c1">20</span>,                   <span class="pl-c">// px</span>
@@ -624,7 +620,7 @@ your own subclass. The pure helpers <code>computeAutoscrollVelocity</code> and
 <p><code>AutoscrollDetails</code> (given to builders and callbacks) contains the anchor,
 pointer, current velocity, snapped <code>AutoscrollDirection</code>, which axes can
 scroll and whether the autoscroll is latched.</p>
-<div class="markdown-heading"><h2 class="heading-element">Platform support</h2><a id="user-content-platform-support" class="anchor" aria-label="Permalink: Platform support" href="#platform-support"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="platform-support">Platform support</h2><a class="anchor" aria-label="Permalink: Platform support" href="#platform-support"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <table>
 <thead>
 <tr>
@@ -673,7 +669,7 @@ scroll and whether the autoscroll is latched.</p>
 </tr>
 </tbody>
 </table>
-<div class="markdown-heading"><h2 class="heading-element">Limitations</h2><a id="user-content-limitations" class="anchor" aria-label="Permalink: Limitations" href="#limitations"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="limitations">Limitations</h2><a class="anchor" aria-label="Permalink: Limitations" href="#limitations"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>The widget only sees scrollables <strong>below</strong> it in the tree.</li>
 <li>
@@ -694,7 +690,7 @@ and a stopping click outside the widget is not swallowed.</li>
 <code>onAutoscrollEnd</code> is not called when the widget is disposed mid-scroll.</li>
 <li>Indicator widgets must have a finite size.</li>
 </ul>
-<div class="markdown-heading"><h2 class="heading-element">Example</h2><a id="user-content-example" class="anchor" aria-label="Permalink: Example" href="#example"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="example">Example</h2><a class="anchor" aria-label="Permalink: Example" href="#example"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><code>example/</code> contains a desktop/web app with vertical, horizontal, 2D grid,
 nested and controller-driven tabs, and live controls for every option.</p>
 
@@ -747,10 +743,6 @@ fetch('https://pub.dev/api/packages/middle_click_autoscroll/score').then(functio
   d.title=n==null?'Downloads appear after the first daily count on pub.dev':'Downloads in the last 30 days, from pub.dev'; d.hidden=false;
 }).catch(function(){});</script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4321e47ebde948179272a962602c33a0"}'></script><!-- End Cloudflare Web Analytics -->
-
-
-
-
 <!-- pwa --><script src="/install.js" data-app="flutterdev.in" data-icon="/icons/icon-192.png" defer></script><script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js')});</script><!-- /pwa -->
 <!-- kit --><script src="/cmdk.js" defer></script><!-- /kit -->
 </body>

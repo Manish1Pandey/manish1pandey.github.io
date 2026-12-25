@@ -431,7 +431,7 @@ footer a:hover{color:var(--ink);}
 .md h1{display:none;}
 .md h2{font-size:26px; letter-spacing:-.02em; margin:42px 0 12px; padding-top:8px; border-top:1px solid var(--line);}
 .md h3{font-size:19px; margin:28px 0 8px;}
-.md a{color:var(--brand);} .md a.anchor{display:none;}
+.md a{color:var(--brand);} .md a.anchor{display:none;} .md .heading-element{scroll-margin-top:80px;}
 .md p,.md li{color:var(--ink);} .md ul,.md ol{padding-left:22px;}
 .md code{font-family:var(--f-m); font-size:.88em; background:var(--surf2); padding:2px 6px; border-radius:6px;}
 .md pre{background:var(--surf2); border:1px solid var(--line); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55;}
@@ -476,10 +476,6 @@ footer a:hover{color:var(--ink);}
 .more-pk a:hover{border-color:var(--brand); color:var(--brand);}
 .pk-meta .tag#dl{font-family:var(--f-m); font-weight:500;}
 </style>
-
-
-
-
 <!-- pwa --><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="flutterdev.in"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="stylesheet" href="/app.css"><script src="/app.js"></script><!-- /pwa -->
 </head>
 <body>
@@ -533,7 +529,7 @@ footer a:hover{color:var(--ink);}
 <p>A custom infinite carousel slider for Flutter with tilted neighbor cards, rubber-band pull-to-claim, a confetti burst, a non-dismissable claim dialog, and a configurable drop ripple.</p>
 <p>Built from scratch — <strong>zero third-party dependencies</strong>, no state-management library required.</p>
 <p><em>The app in <code>example/</code>: six bird photographs on the cards. Each one's accent colour is read from the photograph at runtime, so swiping between the macaw, the peafowl and the lovebird recolours the header name — and the semi-circle ripple that blooms when the centre card is pulled down.</em></p>
-<div class="markdown-heading"><h2 class="heading-element">Features</h2><a id="user-content-features" class="anchor" aria-label="Permalink: Features" href="#features"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="features">Features</h2><a class="anchor" aria-label="Permalink: Features" href="#features"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>🎠 <strong>Infinite-wrap horizontal swipe</strong> through any list of items</li>
 <li><g-emoji class="g-emoji" alias="arrow_forward">▶️</g-emoji> <strong>Auto-play</strong> with smooth easing; pauses on user interaction</li>
@@ -548,10 +544,10 @@ footer a:hover{color:var(--ink);}
 <li>🎫 <strong>Scallop-edged ticket card</strong> with dashed code chip — fully styled internally</li>
 <li>🪧 <strong>Header / footer slots</strong> for any widget above and below the carousel</li>
 </ul>
-<div class="markdown-heading"><h2 class="heading-element">Install</h2><a id="user-content-install" class="anchor" aria-label="Permalink: Install" href="#install"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="install">Install</h2><a class="anchor" aria-label="Permalink: Install" href="#install"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-yaml"><pre><span class="pl-ent">dependencies</span>:
   <span class="pl-ent">mobius_carousel</span>: <span class="pl-s">^0.3.1</span></pre></div>
-<div class="markdown-heading"><h2 class="heading-element">Usage</h2><a id="user-content-usage" class="anchor" aria-label="Permalink: Usage" href="#usage"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="usage">Usage</h2><a class="anchor" aria-label="Permalink: Usage" href="#usage"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-dart"><pre><span class="pl-k">import</span> <span class="pl-s">'package:flutter/material.dart'</span>;
 <span class="pl-k">import</span> <span class="pl-s">'package:mobius_carousel/mobius_carousel.dart'</span>;
 
@@ -587,7 +583,7 @@ footer a:hover{color:var(--ink);}
     );
   }
 }</pre></div>
-<div class="markdown-heading"><h2 class="heading-element">Customization</h2><a id="user-content-customization" class="anchor" aria-label="Permalink: Customization" href="#customization"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="customization">Customization</h2><a class="anchor" aria-label="Permalink: Customization" href="#customization"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Every visual is configurable. Defaults reproduce the look in the demo.</p>
 <table>
 <thead>
@@ -716,7 +712,7 @@ footer a:hover{color:var(--ink);}
 </tr>
 </tbody>
 </table>
-<div class="markdown-heading"><h2 class="heading-element"><code>MobiusItem</code></h2><a id="user-content-mobiusitem" class="anchor" aria-label="Permalink: MobiusItem" href="#mobiusitem"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="mobiusitem"><code>MobiusItem</code></h2><a class="anchor" aria-label="Permalink: MobiusItem" href="#mobiusitem"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>All fields on the data class are <strong>optional</strong> so consumers can supply only what they have:</p>
 <div class="highlight highlight-source-dart"><pre><span class="pl-k">class</span> <span class="pl-c1">MobiusItem</span> {
   <span class="pl-k">final</span> <span class="pl-c1">String</span><span class="pl-k">?</span> code;
@@ -729,8 +725,8 @@ footer a:hover{color:var(--ink);}
   <span class="pl-k">final</span> <span class="pl-c1">Widget</span><span class="pl-k">?</span> child;    <span class="pl-c">// per-item custom widget; overrides cardBuilder</span>
 }</pre></div>
 <p>Missing display fields render as empty / use sensible defaults.</p>
-<div class="markdown-heading"><h3 class="heading-element">Attaching arbitrary data with <code>data</code>
-</h3><a id="user-content-attaching-arbitrary-data-with-data" class="anchor" aria-label="Permalink: Attaching arbitrary data with data" href="#attaching-arbitrary-data-with-data"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="attaching-arbitrary-data-with-data">Attaching arbitrary data with <code>data</code>
+</h3><a class="anchor" aria-label="Permalink: Attaching arbitrary data with data" href="#attaching-arbitrary-data-with-data"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>When you need fields beyond the predefined six, store any object on <code>data</code> and cast it back inside <code>cardBuilder</code>:</p>
 <div class="highlight highlight-source-dart"><pre><span class="pl-c1">MobiusItem</span>(
   provider<span class="pl-k">:</span> <span class="pl-s">'Aquaflow'</span>,
@@ -742,8 +738,8 @@ cardBuilder<span class="pl-k">:</span> (context, item, isFocused) {
   <span class="pl-k">final</span> offer <span class="pl-k">=</span> item.data<span class="pl-k">!</span> <span class="pl-k">as</span> <span class="pl-c1">MyOffer</span>;
   <span class="pl-k">return</span> <span class="pl-c1">MyCard</span>(reward<span class="pl-k">:</span> offer.rewardId, tier<span class="pl-k">:</span> offer.tier);
 }</pre></div>
-<div class="markdown-heading"><h3 class="heading-element">Per-item custom widget with <code>child</code>
-</h3><a id="user-content-per-item-custom-widget-with-child" class="anchor" aria-label="Permalink: Per-item custom widget with child" href="#per-item-custom-widget-with-child"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="per-item-custom-widget-with-child">Per-item custom widget with <code>child</code>
+</h3><a class="anchor" aria-label="Permalink: Per-item custom widget with child" href="#per-item-custom-widget-with-child"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>If a specific item needs a completely different visual (e.g. one promo card, the rest are regular), set <code>child</code> on just that item:</p>
 <div class="highlight highlight-source-dart"><pre>items<span class="pl-k">:</span> [
   <span class="pl-c1">MobiusItem</span>(provider<span class="pl-k">:</span> <span class="pl-s">'X'</span>, billAmount<span class="pl-k">:</span> <span class="pl-s">'<span class="pl-cce">\$</span>1'</span>),      <span class="pl-c">// built-in card</span>
@@ -760,7 +756,7 @@ cardBuilder<span class="pl-k">:</span> (context, item, isFocused) {
 <li>carousel-level <code>cardBuilder</code> — wide override</li>
 <li>Built-in scallop ticket card — default</li>
 </ol>
-<div class="markdown-heading"><h2 class="heading-element">Ripple styles</h2><a id="user-content-ripple-styles" class="anchor" aria-label="Permalink: Ripple styles" href="#ripple-styles"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="ripple-styles">Ripple styles</h2><a class="anchor" aria-label="Permalink: Ripple styles" href="#ripple-styles"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-dart"><pre><span class="pl-c1">MobiusCarousel</span>(
   items<span class="pl-k">:</span> items,
   rippleStyle<span class="pl-k">:</span> <span class="pl-c1">MobiusRippleStyle</span>.wavy,        <span class="pl-c">// stacked sine bands  (default)</span>
@@ -769,7 +765,7 @@ cardBuilder<span class="pl-k">:</span> (context, item, isFocused) {
   <span class="pl-c">// rippleStyle: MobiusRippleStyle.none,        // off</span>
 )</pre></div>
 <p>The ripple's intensity, count, and color tracks the user's vertical drag — pulling deeper reveals more rings, with opacity tied to the focused card's color.</p>
-<div class="markdown-heading"><h2 class="heading-element">Custom card</h2><a id="user-content-custom-card" class="anchor" aria-label="Permalink: Custom card" href="#custom-card"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="custom-card">Custom card</h2><a class="anchor" aria-label="Permalink: Custom card" href="#custom-card"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>The built-in scallop-edged ticket card reads from the <code>MobiusItem</code> fields. If you want full visual control — your own card shape, branding, layout — pass a <code>cardBuilder</code>. It receives the item and a <code>isFocused</code> flag and returns any widget. The carousel still handles sizing, the tap callback, drag, claim, confetti, and dialog around your card.</p>
 <div class="highlight highlight-source-dart"><pre><span class="pl-c1">MobiusCarousel</span>(
   items<span class="pl-k">:</span> items,
@@ -792,7 +788,7 @@ cardBuilder<span class="pl-k">:</span> (context, item, isFocused) {
   ),
 )</pre></div>
 <p>Your widget will be sized to <code>cardWidth × cardHeight</code>. The provided tap handler centers the card or fires <code>onCenterCardTap</code> exactly as the default card does. You can keep using the data fields on <code>MobiusItem</code>, ignore them entirely, or pass extra info via your own state — whatever fits your use case.</p>
-<div class="markdown-heading"><h2 class="heading-element">Custom claim flow</h2><a id="user-content-custom-claim-flow" class="anchor" aria-label="Permalink: Custom claim flow" href="#custom-claim-flow"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="custom-claim-flow">Custom claim flow</h2><a class="anchor" aria-label="Permalink: Custom claim flow" href="#custom-claim-flow"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>When the user pulls the center card past <code>claimThreshold</code>:</p>
 <ol>
 <li>
@@ -810,9 +806,9 @@ cardBuilder<span class="pl-k">:</span> (context, item, isFocused) {
     <span class="pl-c">// your own visual / route</span>
   },
 )</pre></div>
-<div class="markdown-heading"><h2 class="heading-element">Example</h2><a id="user-content-example" class="anchor" aria-label="Permalink: Example" href="#example"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="example">Example</h2><a class="anchor" aria-label="Permalink: Example" href="#example"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>See <code>example/lib/main.dart</code> for a complete demo with a header, footer, and routing on claim.</p>
-<div class="markdown-heading"><h2 class="heading-element">License</h2><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="license">License</h2><a class="anchor" aria-label="Permalink: License" href="#license"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>MIT</p>
 
   </article>
@@ -864,10 +860,6 @@ fetch('https://pub.dev/api/packages/mobius_carousel/score').then(function(r){ret
   d.title=n==null?'Downloads appear after the first daily count on pub.dev':'Downloads in the last 30 days, from pub.dev'; d.hidden=false;
 }).catch(function(){});</script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4321e47ebde948179272a962602c33a0"}'></script><!-- End Cloudflare Web Analytics -->
-
-
-
-
 <!-- pwa --><script src="/install.js" data-app="flutterdev.in" data-icon="/icons/icon-192.png" defer></script><script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js')});</script><!-- /pwa -->
 <!-- kit --><script src="/cmdk.js" defer></script><!-- /kit -->
 </body>

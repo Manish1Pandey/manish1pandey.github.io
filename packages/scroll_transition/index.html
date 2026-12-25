@@ -431,7 +431,7 @@ footer a:hover{color:var(--ink);}
 .md h1{display:none;}
 .md h2{font-size:26px; letter-spacing:-.02em; margin:42px 0 12px; padding-top:8px; border-top:1px solid var(--line);}
 .md h3{font-size:19px; margin:28px 0 8px;}
-.md a{color:var(--brand);} .md a.anchor{display:none;}
+.md a{color:var(--brand);} .md a.anchor{display:none;} .md .heading-element{scroll-margin-top:80px;}
 .md p,.md li{color:var(--ink);} .md ul,.md ol{padding-left:22px;}
 .md code{font-family:var(--f-m); font-size:.88em; background:var(--surf2); padding:2px 6px; border-radius:6px;}
 .md pre{background:var(--surf2); border:1px solid var(--line); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55;}
@@ -476,10 +476,6 @@ footer a:hover{color:var(--ink);}
 .more-pk a:hover{border-color:var(--brand); color:var(--brand);}
 .pk-meta .tag#dl{font-family:var(--f-m); font-weight:500;}
 </style>
-
-
-
-
 <!-- pwa --><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="flutterdev.in"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="stylesheet" href="/app.css"><script src="/app.js"></script><!-- /pwa -->
 </head>
 <body>
@@ -561,11 +557,11 @@ and has not been updated since 2023.</p>
 </tr>
 </tbody>
 </table>
-<div class="markdown-heading"><h2 class="heading-element">Install</h2><a id="user-content-install" class="anchor" aria-label="Permalink: Install" href="#install"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="install">Install</h2><a class="anchor" aria-label="Permalink: Install" href="#install"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-yaml"><pre><span class="pl-ent">dependencies</span>:
   <span class="pl-ent">scroll_transition</span>: <span class="pl-s">^0.1.1</span></pre></div>
 <div class="highlight highlight-source-dart"><pre><span class="pl-k">import</span> <span class="pl-s">'package:scroll_transition/scroll_transition.dart'</span>;</pre></div>
-<div class="markdown-heading"><h2 class="heading-element">The phase</h2><a id="user-content-the-phase" class="anchor" aria-label="Permalink: The phase" href="#the-phase"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="the-phase">The phase</h2><a class="anchor" aria-label="Permalink: The phase" href="#the-phase"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Each <code>ScrollTransition</code> measures its own rect against the nearest scroll
 viewport every frame and turns it into a <code>ScrollTransitionPhase</code>:</p>
 <table>
@@ -608,8 +604,8 @@ viewport every frame and turns it into a <code>ScrollTransitionPhase</code>:</p>
 top, and "leading" is left in LTR and right in RTL. <code>reverse: true</code> does
 not flip them. <code>topInset</code> and <code>bottomInset</code> shrink the identity region,
 for example to fade items as they slide under a pinned header.</p>
-<div class="markdown-heading"><h2 class="heading-element">Usage</h2><a id="user-content-usage" class="anchor" aria-label="Permalink: Usage" href="#usage"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<div class="markdown-heading"><h3 class="heading-element">Ready-made effects (zero rebuilds)</h3><a id="user-content-ready-made-effects-zero-rebuilds" class="anchor" aria-label="Permalink: Ready-made effects (zero rebuilds)" href="#ready-made-effects-zero-rebuilds"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="usage">Usage</h2><a class="anchor" aria-label="Permalink: Usage" href="#usage"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="ready-made-effects-zero-rebuilds">Ready-made effects (zero rebuilds)</h3><a class="anchor" aria-label="Permalink: Ready-made effects (zero rebuilds)" href="#ready-made-effects-zero-rebuilds"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-dart"><pre><span class="pl-c1">ScrollTransition</span>(
   effect<span class="pl-k">:</span> <span class="pl-c1">ScrollEffects</span>.<span class="pl-en">fade</span>(),              <span class="pl-c">// opacity 1 -&gt; 0</span>
   child<span class="pl-k">:</span> tile,
@@ -628,7 +624,7 @@ for example to fade items as they slide under a pinned header.</p>
 <p>Chain them. Each chained method has the same name as its factory:</p>
 <div class="highlight highlight-source-dart"><pre><span class="pl-c1">ScrollEffects</span>.<span class="pl-en">fade</span>(<span class="pl-c1">0.2</span>).<span class="pl-en">scale</span>(<span class="pl-c1">0.9</span>).<span class="pl-en">blur</span>(<span class="pl-c1">4</span>).<span class="pl-en">slide</span>(<span class="pl-c1">24</span>)
 <span class="pl-c1">ScrollEffects</span>.<span class="pl-en">fade</span>().<span class="pl-en">then</span>(myOtherEffect)</pre></div>
-<div class="markdown-heading"><h3 class="heading-element">Interactive vs animated</h3><a id="user-content-interactive-vs-animated" class="anchor" aria-label="Permalink: Interactive vs animated" href="#interactive-vs-animated"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="interactive-vs-animated">Interactive vs animated</h3><a class="anchor" aria-label="Permalink: Interactive vs animated" href="#interactive-vs-animated"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-dart"><pre><span class="pl-c">// Default: follows the scroll continuously, optionally reshaped by a curve.</span>
 configuration<span class="pl-k">:</span> <span class="pl-k">const</span> <span class="pl-c1">ScrollTransitionConfiguration</span>.<span class="pl-en">interactive</span>(curve<span class="pl-k">:</span> <span class="pl-c1">Curves</span>.easeIn),
 
@@ -642,7 +638,7 @@ configuration<span class="pl-k">:</span> <span class="pl-k">const</span> <span c
 <p>With <code>.animated</code>, an item that first appears below the threshold starts at
 its edge phase without animating, then animates in once it crosses the
 threshold.</p>
-<div class="markdown-heading"><h3 class="heading-element">Builder: arbitrary widgets from the phase</h3><a id="user-content-builder-arbitrary-widgets-from-the-phase" class="anchor" aria-label="Permalink: Builder: arbitrary widgets from the phase" href="#builder-arbitrary-widgets-from-the-phase"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="builder-arbitrary-widgets-from-the-phase">Builder: arbitrary widgets from the phase</h3><a class="anchor" aria-label="Permalink: Builder: arbitrary widgets from the phase" href="#builder-arbitrary-widgets-from-the-phase"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-dart"><pre><span class="pl-c1">ScrollTransition</span>(
   builder<span class="pl-k">:</span> (context, child, phase) <span class="pl-k">=&gt;</span> <span class="pl-c1">Stack</span>(children<span class="pl-k">:</span> [
     child<span class="pl-k">!</span>,
@@ -653,7 +649,7 @@ threshold.</p>
 <p>The builder reruns <strong>only when the phase changes</strong>. Items fully inside the
 viewport are not rebuilt while scrolling. You can pass <code>effect</code> and
 <code>builder</code> together.</p>
-<div class="markdown-heading"><h3 class="heading-element">VisualEffect: effects from raw geometry</h3><a id="user-content-visualeffect-effects-from-raw-geometry" class="anchor" aria-label="Permalink: VisualEffect: effects from raw geometry" href="#visualeffect-effects-from-raw-geometry"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="visualeffect-effects-from-raw-geometry">VisualEffect: effects from raw geometry</h3><a class="anchor" aria-label="Permalink: VisualEffect: effects from raw geometry" href="#visualeffect-effects-from-raw-geometry"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-dart"><pre><span class="pl-c1">VisualEffect</span>(
   effect<span class="pl-k">:</span> (g) {
     <span class="pl-k">final</span> d <span class="pl-k">=</span> g.centerOffset.<span class="pl-en">clamp</span>(<span class="pl-k">-</span><span class="pl-c1">1.0</span>, <span class="pl-c1">1.0</span>);   <span class="pl-c">// -1..1 from viewport centre</span>
@@ -666,13 +662,13 @@ viewport are not rebuilt while scrolling. You can pass <code>effect</code> and
 <code>leadingOffset</code>, <code>visibleFraction</code>, <code>centerOffset</code> and <code>phase(...)</code>.
 <code>VisualEffect(builder: (context, child, geometry) =&gt; ...)</code> is the rebuild
 variant. Geometry changes on every scroll frame, so prefer <code>effect:</code>.</p>
-<div class="markdown-heading"><h2 class="heading-element">Supported scroll views</h2><a id="user-content-supported-scroll-views" class="anchor" aria-label="Permalink: Supported scroll views" href="#supported-scroll-views"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="supported-scroll-views">Supported scroll views</h2><a class="anchor" aria-label="Permalink: Supported scroll views" href="#supported-scroll-views"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><code>ListView</code>, <code>GridView</code>, <code>CustomScrollView</code> slivers (including pinned
 <code>SliverPersistentHeader</code>s), <code>PageView</code> and <code>SingleChildScrollView</code>. They
 work vertical or horizontal, <code>reverse: true</code>, LTR or RTL, with keep-alive
 children and nested scrollables (the phase is always relative to the
 <em>nearest</em> scrollable). Outside any scrollable the phase is identity.</p>
-<div class="markdown-heading"><h2 class="heading-element">Platform support</h2><a id="user-content-platform-support" class="anchor" aria-label="Permalink: Platform support" href="#platform-support"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="platform-support">Platform support</h2><a class="anchor" aria-label="Permalink: Platform support" href="#platform-support"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <table>
 <thead>
 <tr>
@@ -696,7 +692,7 @@ children and nested scrollables (the phase is always relative to the
 </tbody>
 </table>
 <p>Pure Dart. No platform channels.</p>
-<div class="markdown-heading"><h2 class="heading-element">How it works</h2><a id="user-content-how-it-works" class="anchor" aria-label="Permalink: How it works" href="#how-it-works"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="how-it-works">How it works</h2><a class="anchor" aria-label="Permalink: How it works" href="#how-it-works"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><code>RenderVisualEffect</code> (a <code>RenderProxyBox</code>) listens to the scroll position
 and marks itself for <strong>repaint</strong>, not rebuild or relayout, when the
 position changes. During paint it measures <code>getTransformTo(viewport)</code>,
@@ -707,7 +703,7 @@ painted transform.</p>
 changes (before the frame builds), using the item's measured movement
 ratio. That way it rebuilds in the same frame, and the paint pass
 corrects any error.</p>
-<div class="markdown-heading"><h2 class="heading-element">Limitations</h2><a id="user-content-limitations" class="anchor" aria-label="Permalink: Limitations" href="#limitations"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="limitations">Limitations</h2><a class="anchor" aria-label="Permalink: Limitations" href="#limitations"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>
 <strong>Builder mode, first appearance:</strong> an item painted for the first time
@@ -731,20 +727,20 @@ considered.</li>
 long lists on low-end devices.</li>
 <li>Effects are visual only. They never change layout, as in SwiftUI.</li>
 </ul>
-<div class="markdown-heading"><h2 class="heading-element">Verified on device</h2><a id="user-content-verified-on-device" class="anchor" aria-label="Permalink: Verified on device" href="#verified-on-device"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="verified-on-device">Verified on device</h2><a class="anchor" aria-label="Permalink: Verified on device" href="#verified-on-device"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><code>example/integration_test/visual_effects_test.dart</code> launches the real
 example app (<code>flutter test integration_test -d macos</code>), scrolls five demos
 to known offsets, checks the painted opacity, scale, tilt, blur and
 carousel transforms against the measured phase, and saves in-app
 screenshots. The images in <code>screenshots/</code> come from that run and from
 headless Chrome driving the web build.</p>
-<div class="markdown-heading"><h2 class="heading-element">Example</h2><a id="user-content-example" class="anchor" aria-label="Permalink: Example" href="#example"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="example">Example</h2><a class="anchor" aria-label="Permalink: Example" href="#example"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><code>example/</code> has a catalogue covering fade and scale, a 3D drum, a blurred
 and desaturated grid, a VisualEffect carousel with an RTL toggle, a
 PageView, a reversed chat, the animated configuration, builder mode, a
 pinned header with <code>topInset</code>, nested rows with keep-alive, and a live
 geometry readout.</p>
-<div class="markdown-heading"><h2 class="heading-element">License</h2><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="license">License</h2><a class="anchor" aria-label="Permalink: License" href="#license"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>MIT © 2026 Manish Kumar Panday</p>
 
   </article>
@@ -796,10 +792,6 @@ fetch('https://pub.dev/api/packages/scroll_transition/score').then(function(r){r
   d.title=n==null?'Downloads appear after the first daily count on pub.dev':'Downloads in the last 30 days, from pub.dev'; d.hidden=false;
 }).catch(function(){});</script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4321e47ebde948179272a962602c33a0"}'></script><!-- End Cloudflare Web Analytics -->
-
-
-
-
 <!-- pwa --><script src="/install.js" data-app="flutterdev.in" data-icon="/icons/icon-192.png" defer></script><script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js')});</script><!-- /pwa -->
 <!-- kit --><script src="/cmdk.js" defer></script><!-- /kit -->
 </body>

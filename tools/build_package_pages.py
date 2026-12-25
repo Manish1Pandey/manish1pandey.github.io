@@ -38,7 +38,7 @@ PAGE_CSS = """
 .md h1{display:none;}
 .md h2{font-size:26px; letter-spacing:-.02em; margin:42px 0 12px; padding-top:8px; border-top:1px solid var(--line);}
 .md h3{font-size:19px; margin:28px 0 8px;}
-.md a{color:var(--brand);} .md a.anchor{display:none;}
+.md a{color:var(--brand);} .md a.anchor{display:none;} .md .heading-element{scroll-margin-top:80px;}
 .md p,.md li{color:var(--ink);} .md ul,.md ol{padding-left:22px;}
 .md code{font-family:var(--f-m); font-size:.88em; background:var(--surf2); padding:2px 6px; border-radius:6px;}
 .md pre{background:var(--surf2); border:1px solid var(--line); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55;}
@@ -108,6 +108,9 @@ def render(name, md):
     out = re.sub(r'(<img[^>]*\ssrc=")(?!https?:|data:)\.?/?([^"]+)"', lambda m: m.group(1) + raw + m.group(2) + '"', out)
     out = re.sub(r'(<a[^>]*\shref=")(?!https?:|#|mailto:)\.?/?([^"]+)"', lambda m: m.group(1) + blob + m.group(2) + '"', out)
     out = re.sub(r'<img ', '<img loading="lazy" ', out)
+    # GitHub prefixes heading ids with "user-content-" and fixes the links with its own JS; drop the prefix here
+    out = re.sub(r'(\sid="|\shref="#)user-content-', r'\1', out)
+    out = re.sub(r'(<h([1-6])[^>]*)(>(?:(?!</h\2>).)*</h\2>)<a id="([^"]+)" class="anchor"', r'\1 id="\4"\3<a class="anchor"', out, flags=re.S)   # the id sits on a hidden a.anchor, which browsers will not scroll to: move it onto the heading
     return out
 
 cards = re.findall(r'<article class="card" data-n="([a-z_0-9]+)" data-b="[^"]*" data-p="([^"]*)" data-live="(\d)"', home)

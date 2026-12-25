@@ -13,7 +13,7 @@ favicon = re.search(r'<link rel="icon" href="[^"]*">', home).group(0)
 nav = re.search(r'<nav>.*?</nav>', home, re.S).group(0).replace('href="#packages"', 'href="/#packages"')
 footer = re.search(r'<footer class="wrap">.*?</footer>', home, re.S).group(0)
 pk = open(os.path.join(ROOT, 'packages/mobius_carousel/index.html'), encoding='utf8').read()
-theme_js = re.search(r"<script>\(function\(\)\{var r=document\.documentElement.*?</script>", pk, re.S).group(0)
+theme_js = re.search(r"<script>\(function\(\)\{var r=document\.documentElement(?:(?!</script>).)*?getElementById\('tt'\).*?</script>", pk, re.S).group(0)
 md_css = re.search(r'(\.md\{.*?)(?=\.more-pk)', re.search(r'<style>(.*?)</style>', pk, re.S).group(1), re.S).group(1)
 e = lambda s: html.escape(s, quote=True)
 AUTHOR = {'@type': 'Person', 'name': 'Manish Kumar Panday', 'url': SITE + 'about/'}
@@ -54,6 +54,8 @@ for src in sorted(glob.glob(os.path.join(ROOT, 'articles-src', '*.md'))):
     meta = dict(re.findall(r'^(\w+):\s*(.+)$', fm, re.M))
     slug = os.path.splitext(os.path.basename(src))[0]; url = SITE + 'articles/' + slug + '/'
     body_html = subprocess.run(['gh', 'api', 'markdown', '--input', '-'], input=json.dumps({'text': md, 'mode': 'markdown'}), capture_output=True, text=True, check=True).stdout
+    body_html = re.sub(r'(\sid="|\shref="#)user-content-', r'\1', body_html)   # GitHub's ids carry a "user-content-" prefix its links lack
+    body_html = re.sub(r'(<h([1-6])[^>]*)(>(?:(?!</h\2>).)*</h\2>)<a id="([^"]+)" class="anchor"', r'\1 id="\4"\3<a class="anchor"', body_html, flags=re.S)   # the id sits on a hidden a.anchor, which browsers will not scroll to: move it onto the heading
     ld = {'@context': 'https://schema.org', '@type': 'TechArticle', 'headline': meta['title'], 'description': meta['description'], 'datePublished': meta['date'], 'author': AUTHOR, 'url': url, 'image': SITE + 'og.png', 'inLanguage': 'en'}
     body = f'<div class="crumbs"><a href="/">flutterdev.in</a> &rsaquo; <a href="/articles/">Articles</a></div>\n<h1>{e(meta["title"])}</h1>\n<div class="meta">{e(meta["date"])} · Manish Kumar Panday</div>\n<article class="md">{body_html}</article>'
     os.makedirs(os.path.join(ROOT, 'articles', slug), exist_ok=True)

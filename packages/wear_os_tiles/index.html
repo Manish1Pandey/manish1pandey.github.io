@@ -431,7 +431,7 @@ footer a:hover{color:var(--ink);}
 .md h1{display:none;}
 .md h2{font-size:26px; letter-spacing:-.02em; margin:42px 0 12px; padding-top:8px; border-top:1px solid var(--line);}
 .md h3{font-size:19px; margin:28px 0 8px;}
-.md a{color:var(--brand);} .md a.anchor{display:none;}
+.md a{color:var(--brand);} .md a.anchor{display:none;} .md .heading-element{scroll-margin-top:80px;}
 .md p,.md li{color:var(--ink);} .md ul,.md ol{padding-left:22px;}
 .md code{font-family:var(--f-m); font-size:.88em; background:var(--surf2); padding:2px 6px; border-radius:6px;}
 .md pre{background:var(--surf2); border:1px solid var(--line); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55;}
@@ -476,10 +476,6 @@ footer a:hover{color:var(--ink);}
 .more-pk a:hover{border-color:var(--brand); color:var(--brand);}
 .pk-meta .tag#dl{font-family:var(--f-m); font-weight:500;}
 </style>
-
-
-
-
 <!-- pwa --><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="flutterdev.in"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="stylesheet" href="/app.css"><script src="/app.js"></script><!-- /pwa -->
 </head>
 <body>
@@ -551,7 +547,7 @@ stored JSON and renders it with ProtoLayout whenever the system asks.</li>
 </ol>
 <p>Complications work the same way through a generic
 <code>ComplicationDataSourceService</code> and <code>ComplicationDataSourceUpdateRequester</code>.</p>
-<div class="markdown-heading"><h2 class="heading-element">Install</h2><a id="user-content-install" class="anchor" aria-label="Permalink: Install" href="#install"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="install">Install</h2><a class="anchor" aria-label="Permalink: Install" href="#install"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-yaml"><pre><span class="pl-ent">dependencies</span>:
   <span class="pl-ent">wear_os_tiles</span>: <span class="pl-s">^0.1.0</span></pre></div>
 <p>Your Android app must target Wear OS. Set <code>minSdk</code> to at least 26 (the library
@@ -565,8 +561,8 @@ defaultConfig { minSdk <span class="pl-k">=</span> <span class="pl-c1">30</span>
 <p>The plugin's manifest already declares one tile (id <code>default</code>) and one
 complication data source (id <code>default</code>), with the required permissions,
 intent filters and metadata. They merge into your app automatically.</p>
-<div class="markdown-heading"><h2 class="heading-element">Usage</h2><a id="user-content-usage" class="anchor" aria-label="Permalink: Usage" href="#usage"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<div class="markdown-heading"><h3 class="heading-element">A tile</h3><a id="user-content-a-tile" class="anchor" aria-label="Permalink: A tile" href="#a-tile"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="usage">Usage</h2><a class="anchor" aria-label="Permalink: Usage" href="#usage"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="a-tile">A tile</h3><a class="anchor" aria-label="Permalink: A tile" href="#a-tile"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-dart"><pre><span class="pl-k">import</span> <span class="pl-s">'package:wear_os_tiles/wear_os_tiles.dart'</span>;
 
 <span class="pl-k">final</span> layout <span class="pl-k">=</span> <span class="pl-c1">TileLayout</span>(
@@ -597,7 +593,7 @@ background colour, corner radius, content description, click action).</p>
 <p>Invalid layouts throw <code>TileLayoutException</code> before anything is sent. Its
 <code>problems</code> list reports each issue with a path, for example
 <code>root.children[1].action.id: duplicate action id "go"</code>.</p>
-<div class="markdown-heading"><h3 class="heading-element">Tile clicks</h3><a id="user-content-tile-clicks" class="anchor" aria-label="Permalink: Tile clicks" href="#tile-clicks"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="tile-clicks">Tile clicks</h3><a class="anchor" aria-label="Permalink: Tile clicks" href="#tile-clicks"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>
 <code>TileAction.launch(id)</code> opens your app's launcher activity. The click reaches
@@ -611,7 +607,7 @@ background colour, corner radius, content description, click action).</p>
 });</pre></div>
 <p>Each event is delivered once. Listen early, for example in <code>initState</code> of
 your root widget.</p>
-<div class="markdown-heading"><h3 class="heading-element">Complications</h3><a id="user-content-complications" class="anchor" aria-label="Permalink: Complications" href="#complications"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="complications">Complications</h3><a class="anchor" aria-label="Permalink: Complications" href="#complications"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-dart"><pre><span class="pl-k">await</span> <span class="pl-c1">WearComplications</span>.<span class="pl-en">update</span>(
   <span class="pl-c1">WearComplications</span>.defaultId,
   <span class="pl-k">const</span> <span class="pl-c1">ComplicationData</span>.<span class="pl-en">rangedValue</span>(value<span class="pl-k">:</span> <span class="pl-c1">6200</span>, max<span class="pl-k">:</span> <span class="pl-c1">10000</span>, text<span class="pl-k">:</span> <span class="pl-s">'6.2k'</span>, title<span class="pl-k">:</span> <span class="pl-s">'Steps'</span>),
@@ -626,7 +622,7 @@ sense:</p>
 </ul>
 <p>Any other request gets "no data". The data source is push-only
 (<code>UPDATE_PERIOD_SECONDS = 0</code>), so updates come from your Dart calls.</p>
-<div class="markdown-heading"><h3 class="heading-element">More tiles or complication sources</h3><a id="user-content-more-tiles-or-complication-sources" class="anchor" aria-label="Permalink: More tiles or complication sources" href="#more-tiles-or-complication-sources"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="more-tiles-or-complication-sources">More tiles or complication sources</h3><a class="anchor" aria-label="Permalink: More tiles or complication sources" href="#more-tiles-or-complication-sources"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Android requires every tile and every complication provider to be a service
 declared in the manifest. To add one, write a one-line Kotlin subclass and
 give it an id:</p>
@@ -651,7 +647,7 @@ give it an id:</p>
 </ul>
 <p>The example app shows both. <code>WearTiles.registeredTileIds()</code> and
 <code>WearComplications.registeredIds()</code> list what the merged manifest declares.</p>
-<div class="markdown-heading"><h3 class="heading-element">Customising labels and preview images</h3><a id="user-content-customising-labels-and-preview-images" class="anchor" aria-label="Permalink: Customising labels and preview images" href="#customising-labels-and-preview-images"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="customising-labels-and-preview-images">Customising labels and preview images</h3><a class="anchor" aria-label="Permalink: Customising labels and preview images" href="#customising-labels-and-preview-images"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>The built-in services use Android resources that your app can override by
 defining resources with the same name:</p>
 <table>
@@ -704,7 +700,7 @@ to your app's manifest.</p>
 <p>Tile drawables are looked up by name at runtime. If you enable resource
 shrinking, keep them with <code>res/raw/keep.xml</code>:
 <code>&lt;resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@drawable/ic_steps,@drawable/ic_water" /&gt;</code>.</p>
-<div class="markdown-heading"><h2 class="heading-element">Platform support</h2><a id="user-content-platform-support" class="anchor" aria-label="Permalink: Platform support" href="#platform-support"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="platform-support">Platform support</h2><a class="anchor" aria-label="Permalink: Platform support" href="#platform-support"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <table>
 <thead>
 <tr>
@@ -731,7 +727,7 @@ shrinking, keep them with <code>res/raw/keep.xml</code>:
 </tr>
 </tbody>
 </table>
-<div class="markdown-heading"><h2 class="heading-element">Limitations</h2><a id="user-content-limitations" class="anchor" aria-label="Permalink: Limitations" href="#limitations"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="limitations">Limitations</h2><a class="anchor" aria-label="Permalink: Limitations" href="#limitations"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>
 <strong>No Dart when the app isn't running.</strong> The services render the last layout
@@ -756,7 +752,7 @@ weighted-elements types.</li>
 can't create them from Dart at runtime.</li>
 </ul>
 <p>See <a href="https://github.com/Manish1Pandey/wear_os_tiles/blob/HEAD/SPEC.md">SPEC.md</a> for the full requirements and the Can/Cannot table.</p>
-<div class="markdown-heading"><h2 class="heading-element">Example</h2><a id="user-content-example" class="anchor" aria-label="Permalink: Example" href="#example"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="example">Example</h2><a class="anchor" aria-label="Permalink: Example" href="#example"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><code>example/</code> is a Wear OS app ("Step Goal") that uses every element, both
 action types, two tiles and two complications (ranged value and short text).</p>
 
@@ -809,10 +805,6 @@ fetch('https://pub.dev/api/packages/wear_os_tiles/score').then(function(r){retur
   d.title=n==null?'Downloads appear after the first daily count on pub.dev':'Downloads in the last 30 days, from pub.dev'; d.hidden=false;
 }).catch(function(){});</script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4321e47ebde948179272a962602c33a0"}'></script><!-- End Cloudflare Web Analytics -->
-
-
-
-
 <!-- pwa --><script src="/install.js" data-app="flutterdev.in" data-icon="/icons/icon-192.png" defer></script><script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js')});</script><!-- /pwa -->
 <!-- kit --><script src="/cmdk.js" defer></script><!-- /kit -->
 </body>

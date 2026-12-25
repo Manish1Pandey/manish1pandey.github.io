@@ -431,7 +431,7 @@ footer a:hover{color:var(--ink);}
 .md h1{display:none;}
 .md h2{font-size:26px; letter-spacing:-.02em; margin:42px 0 12px; padding-top:8px; border-top:1px solid var(--line);}
 .md h3{font-size:19px; margin:28px 0 8px;}
-.md a{color:var(--brand);} .md a.anchor{display:none;}
+.md a{color:var(--brand);} .md a.anchor{display:none;} .md .heading-element{scroll-margin-top:80px;}
 .md p,.md li{color:var(--ink);} .md ul,.md ol{padding-left:22px;}
 .md code{font-family:var(--f-m); font-size:.88em; background:var(--surf2); padding:2px 6px; border-radius:6px;}
 .md pre{background:var(--surf2); border:1px solid var(--line); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55;}
@@ -476,10 +476,6 @@ footer a:hover{color:var(--ink);}
 .more-pk a:hover{border-color:var(--brand); color:var(--brand);}
 .pk-meta .tag#dl{font-family:var(--f-m); font-weight:500;}
 </style>
-
-
-
-
 <!-- pwa --><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="flutterdev.in"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="stylesheet" href="/app.css"><script src="/app.js"></script><!-- /pwa -->
 </head>
 <body>
@@ -536,7 +532,7 @@ footer a:hover{color:var(--ink);}
     <a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/Manish1Pandey/Lucia/main/doc/assets/masks/lucia_lint-light.png"><img loading="lazy" src="https://raw.githubusercontent.com/Manish1Pandey/Lucia/main/doc/assets/masks/lucia_lint-light.png" alt="Lucia" width="220" style="max-width: 100%;"></a>
   </picture></themed-picture>
 </p>
-<div class="markdown-heading"><h1 align="center" class="heading-element">lucia_lint</h1><a id="user-content-lucia_lint" class="anchor" aria-label="Permalink: lucia_lint" href="#lucia_lint"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h1 align="center" class="heading-element" id="lucia_lint">lucia_lint</h1><a class="anchor" aria-label="Permalink: lucia_lint" href="#lucia_lint"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p align="center">
   <b>Lucia mistakes, caught in your editor.</b><br>
   Warnings and quick fixes, on the Dart analyzer plugin API.
@@ -553,7 +549,7 @@ footer a:hover{color:var(--ink);}
 <li><a href="#rules">Rules</a></li>
 <li><a href="#part-of-lucia">Part of Lucia</a></li>
 </ul>
-<div class="markdown-heading"><h2 class="heading-element">About</h2><a id="user-content-about" class="anchor" aria-label="Permalink: About" href="#about"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="about">About</h2><a class="anchor" aria-label="Permalink: About" href="#about"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>
 <strong>WARNINGS AS YOU TYPE.</strong> Lucia mistakes show up in the editor, before you run anything.</li>
@@ -566,7 +562,7 @@ footer a:hover{color:var(--ink);}
 </ul>
 <p>lucia_lint shows Lucia mistakes as warnings and quick fixes in your editor,
 using the Dart team's analyzer plugin API.</p>
-<div class="markdown-heading"><h2 class="heading-element">Install</h2><a id="user-content-install" class="anchor" aria-label="Permalink: Install" href="#install"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="install">Install</h2><a class="anchor" aria-label="Permalink: Install" href="#install"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Add the package as a dev dependency and enable the plugin in
 <code>analysis_options.yaml</code>:</p>
 <div class="highlight highlight-source-shell"><pre>dart pub add --dev lucia_lint</pre></div>
@@ -577,7 +573,7 @@ using the Dart team's analyzer plugin API.</p>
   <span class="pl-c"><span class="pl-c">#</span>   diagnostics:</span>
   <span class="pl-c"><span class="pl-c">#</span>     lucia_change_outside_action: true</span></pre></div>
 <p>Restart the analysis server (or your IDE) after changing the file.</p>
-<div class="markdown-heading"><h2 class="heading-element">Quick start</h2><a id="user-content-quick-start" class="anchor" aria-label="Permalink: Quick start" href="#quick-start"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="quick-start">Quick start</h2><a class="anchor" aria-label="Permalink: Quick start" href="#quick-start"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>This store passes every rule. The rule <code>lucia_state_mutated</code> would flag
 <code>state.add(title)</code>, which changes the list without telling listeners.</p>
 <div class="highlight highlight-source-dart"><pre><span class="pl-k">import</span> <span class="pl-s">'package:lucia/lucia.dart'</span>;
@@ -590,7 +586,7 @@ using the Dart team's analyzer plugin API.</p>
 <a href="https://github.com/Manish1Pandey/Lucia/blob/HEAD/packages/lucia_lint/example/README.md">example/README.md</a>. The guide is
 <a href="https://github.com/Manish1Pandey/Lucia/blob/main/doc/start.md">doc/start.md</a>. Runnable code is in
 <a href="https://github.com/Manish1Pandey/Lucia/blob/HEAD/packages/lucia_lint/example/main.dart">example/main.dart</a>.</p>
-<div class="markdown-heading"><h2 class="heading-element">Rules</h2><a id="user-content-rules" class="anchor" aria-label="Permalink: Rules" href="#rules"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="rules">Rules</h2><a class="anchor" aria-label="Permalink: Rules" href="#rules"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <table>
 <thead>
 <tr>
@@ -714,7 +710,7 @@ using the Dart team's analyzer plugin API.</p>
 </table>
 <p>Tests: <code>dart test</code> (the Dart team's <code>analyzer_testing</code>, with stand-in
 <code>lucia</code>, <code>flutter_lucia</code> and <code>flutter</code> packages).</p>
-<div class="markdown-heading"><h2 class="heading-element">Part of Lucia</h2><a id="user-content-part-of-lucia" class="anchor" aria-label="Permalink: Part of Lucia" href="#part-of-lucia"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="part-of-lucia">Part of Lucia</h2><a class="anchor" aria-label="Permalink: Part of Lucia" href="#part-of-lucia"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><code>lucia_lint</code> is one package of <a href="https://github.com/Manish1Pandey/Lucia">Lucia</a>,
 state management for Flutter with its own routing, networking and gRPC,
 and no third-party dependencies.</p>
@@ -806,10 +802,6 @@ fetch('https://pub.dev/api/packages/lucia_lint/score').then(function(r){return r
   d.title=n==null?'Downloads appear after the first daily count on pub.dev':'Downloads in the last 30 days, from pub.dev'; d.hidden=false;
 }).catch(function(){});</script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4321e47ebde948179272a962602c33a0"}'></script><!-- End Cloudflare Web Analytics -->
-
-
-
-
 <!-- pwa --><script src="/install.js" data-app="flutterdev.in" data-icon="/icons/icon-192.png" defer></script><script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js')});</script><!-- /pwa -->
 <!-- kit --><script src="/cmdk.js" defer></script><!-- /kit -->
 </body>

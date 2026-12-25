@@ -431,7 +431,7 @@ footer a:hover{color:var(--ink);}
 .md h1{display:none;}
 .md h2{font-size:26px; letter-spacing:-.02em; margin:42px 0 12px; padding-top:8px; border-top:1px solid var(--line);}
 .md h3{font-size:19px; margin:28px 0 8px;}
-.md a{color:var(--brand);} .md a.anchor{display:none;}
+.md a{color:var(--brand);} .md a.anchor{display:none;} .md .heading-element{scroll-margin-top:80px;}
 .md p,.md li{color:var(--ink);} .md ul,.md ol{padding-left:22px;}
 .md code{font-family:var(--f-m); font-size:.88em; background:var(--surf2); padding:2px 6px; border-radius:6px;}
 .md pre{background:var(--surf2); border:1px solid var(--line); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55;}
@@ -476,10 +476,6 @@ footer a:hover{color:var(--ink);}
 .more-pk a:hover{border-color:var(--brand); color:var(--brand);}
 .pk-meta .tag#dl{font-family:var(--f-m); font-weight:500;}
 </style>
-
-
-
-
 <!-- pwa --><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="flutterdev.in"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="stylesheet" href="/app.css"><script src="/app.js"></script><!-- /pwa -->
 </head>
 <body>
@@ -572,10 +568,10 @@ events per task.</li>
 <p>Platforms: Android, iOS, macOS, Windows, Linux and <strong>web</strong>. The same code
 compiles and runs everywhere; see <a href="#on-the-web">On the web</a> for what
 changes there.</p>
-<div class="markdown-heading"><h2 class="heading-element">Install</h2><a id="user-content-install" class="anchor" aria-label="Permalink: Install" href="#install"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="install">Install</h2><a class="anchor" aria-label="Permalink: Install" href="#install"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-yaml"><pre><span class="pl-ent">dependencies</span>:
   <span class="pl-ent">aether_thread</span>: <span class="pl-s">^0.1.0</span></pre></div>
-<div class="markdown-heading"><h2 class="heading-element">Quick start</h2><a id="user-content-quick-start" class="anchor" aria-label="Permalink: Quick start" href="#quick-start"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="quick-start">Quick start</h2><a class="anchor" aria-label="Permalink: Quick start" href="#quick-start"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-dart"><pre><span class="pl-k">import</span> <span class="pl-s">'package:aether_thread/aether_thread.dart'</span>;
 
 <span class="pl-c1">Future</span>&lt;<span class="pl-k">void</span>&gt; <span class="pl-en">main</span>() <span class="pl-k">async</span> {
@@ -585,7 +581,7 @@ changes there.</p>
   );
   <span class="pl-en">runApp</span>(<span class="pl-k">const</span> <span class="pl-c1">MyApp</span>());
 }</pre></div>
-<div class="markdown-heading"><h3 class="heading-element">1. Run a function on a worker</h3><a id="user-content-1-run-a-function-on-a-worker" class="anchor" aria-label="Permalink: 1. Run a function on a worker" href="#1-run-a-function-on-a-worker"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="1-run-a-function-on-a-worker">1. Run a function on a worker</h3><a class="anchor" aria-label="Permalink: 1. Run a function on a worker" href="#1-run-a-function-on-a-worker"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-dart"><pre><span class="pl-c1">int</span> <span class="pl-c1">Function</span>() <span class="pl-en">sumTask</span>(<span class="pl-c1">List</span>&lt;<span class="pl-c1">int</span>&gt; values) <span class="pl-k">=&gt;</span> () <span class="pl-k">=&gt;</span> values.<span class="pl-en">fold</span>(<span class="pl-c1">0</span>, (a, b) <span class="pl-k">=&gt;</span> a <span class="pl-k">+</span> b);
 
 <span class="pl-k">final</span> total <span class="pl-k">=</span> <span class="pl-k">await</span> <span class="pl-c1">AetherConcurrentRunner</span>.<span class="pl-en">computeAsync</span>(
@@ -602,13 +598,13 @@ including <code>this</code> and things like <code>BuildContext</code> that canno
 If that happens you get an <code>AetherUnsendableTask</code> failure straight away,
 naming the object that could not be sent, and the worker is unaffected.</p>
 </blockquote>
-<div class="markdown-heading"><h3 class="heading-element">2. Process a list on every core</h3><a id="user-content-2-process-a-list-on-every-core" class="anchor" aria-label="Permalink: 2. Process a list on every core" href="#2-process-a-list-on-every-core"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="2-process-a-list-on-every-core">2. Process a list on every core</h3><a class="anchor" aria-label="Permalink: 2. Process a list on every core" href="#2-process-a-list-on-every-core"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-dart"><pre><span class="pl-c1">double</span> <span class="pl-en">score</span>(<span class="pl-c1">Photo</span> photo) <span class="pl-k">=&gt;</span> <span class="pl-c">/* heavy per-item work */</span>;
 
 <span class="pl-k">final</span> scores <span class="pl-k">=</span> <span class="pl-k">await</span> <span class="pl-c1">AetherConcurrentRunner</span>.<span class="pl-en">computeMap</span>(photos, score);</pre></div>
 <p>The list is split into chunks (about four per worker), results come back in
 order, and if any item fails the rest are cancelled.</p>
-<div class="markdown-heading"><h3 class="heading-element">3. Report progress</h3><a id="user-content-3-report-progress" class="anchor" aria-label="Permalink: 3. Report progress" href="#3-report-progress"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="3-report-progress">3. Report progress</h3><a class="anchor" aria-label="Permalink: 3. Report progress" href="#3-report-progress"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-dart"><pre><span class="pl-c1">AetherProgressTask</span>&lt;<span class="pl-c1">int</span>&gt; <span class="pl-en">importTask</span>(<span class="pl-c1">List</span>&lt;<span class="pl-c1">String</span>&gt; rows) <span class="pl-k">=&gt;</span> (report) {
   <span class="pl-k">for</span> (<span class="pl-k">var</span> i <span class="pl-k">=</span> <span class="pl-c1">0</span>; i <span class="pl-k">&lt;</span> rows.length; i<span class="pl-k">++</span>) {
     <span class="pl-en">parse</span>(rows[i]);
@@ -623,13 +619,13 @@ order, and if any item fails the rest are cancelled.</p>
 );</pre></div>
 <p>Reports are throttled to about 60 per second; the final 1.0 always gets
 through.</p>
-<div class="markdown-heading"><h3 class="heading-element">4. One big result</h3><a id="user-content-4-one-big-result" class="anchor" aria-label="Permalink: 4. One big result" href="#4-one-big-result"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="4-one-big-result">4. One big result</h3><a class="anchor" aria-label="Permalink: 4. One big result" href="#4-one-big-result"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-dart"><pre><span class="pl-k">final</span> pixels <span class="pl-k">=</span> <span class="pl-k">await</span> <span class="pl-c1">AetherConcurrentRunner</span>.<span class="pl-en">computeOnce</span>(<span class="pl-en">decodeTask</span>(bytes));</pre></div>
 <p><code>computeOnce</code> runs on a fresh isolate and hands its result over with
 <code>Isolate.exit</code>, without copying, so it matches <code>compute()</code> on large one-off
 results while keeping Aether's timeouts, cancellation and typed failures.
 For small or frequent tasks, <code>computeAsync</code> is far faster.</p>
-<div class="markdown-heading"><h3 class="heading-element">5. Transform shared memory in place</h3><a id="user-content-5-transform-shared-memory-in-place" class="anchor" aria-label="Permalink: 5. Transform shared memory in place" href="#5-transform-shared-memory-in-place"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="5-transform-shared-memory-in-place">5. Transform shared memory in place</h3><a class="anchor" aria-label="Permalink: 5. Transform shared memory in place" href="#5-transform-shared-memory-in-place"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-dart"><pre><span class="pl-k">void</span> <span class="pl-en">scale</span>(<span class="pl-c1">Float32List</span> slot, <span class="pl-c1">AetherPayload</span> payload) {
   <span class="pl-k">for</span> (<span class="pl-k">var</span> i <span class="pl-k">=</span> <span class="pl-c1">0</span>; i <span class="pl-k">&lt;</span> payload.floatCount; i<span class="pl-k">++</span>) {
     slot[i] <span class="pl-k">*=</span> <span class="pl-c1">2</span>;
@@ -657,7 +653,7 @@ without copying: <code>slot.asFloat32x4()</code> (SIMD, four floats per operatio
     lanes[i] <span class="pl-k">=</span> lanes[i] <span class="pl-k">*</span> two;
   }
 }</pre></div>
-<div class="markdown-heading"><h3 class="heading-element">6. Run a simulation every frame</h3><a id="user-content-6-run-a-simulation-every-frame" class="anchor" aria-label="Permalink: 6. Run a simulation every frame" href="#6-run-a-simulation-every-frame"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="6-run-a-simulation-every-frame">6. Run a simulation every frame</h3><a class="anchor" aria-label="Permalink: 6. Run a simulation every frame" href="#6-run-a-simulation-every-frame"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-dart"><pre><span class="pl-k">final</span> grid <span class="pl-k">=</span> <span class="pl-k">await</span> <span class="pl-c1">AetherConcurrentRunner</span>.<span class="pl-en">startContinuous</span>(
   kernel<span class="pl-k">:</span> stepParticles,   <span class="pl-c">// (previous, next, payload) on a worker</span>
   nodeCount<span class="pl-k">:</span> <span class="pl-c1">100000</span>,
@@ -677,7 +673,7 @@ without copying: <code>slot.asFloat32x4()</code> (SIMD, four floats per operatio
 reads the front slot, and they swap at the start of each frame. Neither side
 waits for the other. <code>AetherSlotPainter</code> passes the native-backed list
 straight to <code>Canvas.drawRawPoints</code>, with no Dart-side copy.</p>
-<div class="markdown-heading"><h2 class="heading-element">Failures</h2><a id="user-content-failures" class="anchor" aria-label="Permalink: Failures" href="#failures"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="failures">Failures</h2><a class="anchor" aria-label="Permalink: Failures" href="#failures"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <table>
 <thead>
 <tr>
@@ -738,7 +734,7 @@ straight to <code>Canvas.drawRawPoints</code>, with no Dart-side copy.</p>
 <p><strong>Cancellation:</strong> pass an <code>AetherCancelToken</code>. A queued task fails at once.
 A running task's result is discarded when it finishes, or, with
 <code>token.cancel(hard: true)</code>, its worker is killed and respawned.</p>
-<div class="markdown-heading"><h2 class="heading-element">On the web</h2><a id="user-content-on-the-web" class="anchor" aria-label="Permalink: On the web" href="#on-the-web"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="on-the-web">On the web</h2><a class="anchor" aria-label="Permalink: On the web" href="#on-the-web"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>The web has no threads that can run Dart closures: <code>dart:isolate</code> does not
 work there, and Web Workers cannot receive closures. So on the web Aether
 switches, automatically, to a backend that runs tasks <strong>on the UI thread</strong>:</p>
@@ -769,7 +765,7 @@ on the web.</li>
 <code>UnsupportedError</code> there.</li>
 </ul>
 <p>Both the JavaScript and the WebAssembly (<code>--wasm</code>) builds are supported.</p>
-<div class="markdown-heading"><h2 class="heading-element">Several runtimes</h2><a id="user-content-several-runtimes" class="anchor" aria-label="Permalink: Several runtimes" href="#several-runtimes"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="several-runtimes">Several runtimes</h2><a class="anchor" aria-label="Permalink: Several runtimes" href="#several-runtimes"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><code>AetherConcurrentRunner</code> is a static front for one default <code>AetherRuntime</code>.
 Create runtimes directly when two parts of an app need different settings,
 or to inject one into code under test:</p>
@@ -778,7 +774,7 @@ or to inject one into code under test:</p>
 );
 <span class="pl-k">final</span> thumbs <span class="pl-k">=</span> <span class="pl-k">await</span> imaging.<span class="pl-en">computeMap</span>(files, makeThumbnail);
 <span class="pl-k">await</span> imaging.<span class="pl-en">dispose</span>();</pre></div>
-<div class="markdown-heading"><h2 class="heading-element">Configuration</h2><a id="user-content-configuration" class="anchor" aria-label="Permalink: Configuration" href="#configuration"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="configuration">Configuration</h2><a class="anchor" aria-label="Permalink: Configuration" href="#configuration"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Every setting is optional.</p>
 <div class="highlight highlight-source-dart"><pre><span class="pl-k">await</span> <span class="pl-c1">AetherConcurrentRunner</span>.<span class="pl-en">initialize</span>(
   config<span class="pl-k">:</span> <span class="pl-k">const</span> <span class="pl-c1">AetherConfig</span>(
@@ -815,7 +811,7 @@ has a finalizer, so a hot restart does not leak it.</li>
 <strong>Stats:</strong> <code>AetherConcurrentRunner.stats()</code> gives queue depths, busy and
 idle workers, respawns, and p50/p99 submit-to-result latency.</li>
 </ul>
-<div class="markdown-heading"><h2 class="heading-element">Benchmarks</h2><a id="user-content-benchmarks" class="anchor" aria-label="Permalink: Benchmarks" href="#benchmarks"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="benchmarks">Benchmarks</h2><a class="anchor" aria-label="Permalink: Benchmarks" href="#benchmarks"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><a target="_blank" rel="noopener noreferrer" href="https://github.com/Manish1Pandey/aether_thread/blob/HEAD/doc/benchmarks.svg"><img loading="lazy" src="https://raw.githubusercontent.com/Manish1Pandey/aether_thread/HEAD/doc/benchmarks.svg" alt="Speed-up over Flutter's compute(): small task 6.7×, 2,000-task burst 2.7×, 4 MB kernel in place 1.7×, with SIMD 7.2×, parallel map 5.8×, 32 MB one-off result a tie" style="max-width: 100%;"></a></p>
 <p>Measured on 2026-10-11 on an 11-core Apple Silicon Mac (9 workers, the
 default), AOT-compiled (<code>benchmark/roundtrip_benchmark.dart</code>), against
@@ -912,7 +908,7 @@ that way. Use <code>computeOnce</code> for big one-off results.</li>
 <p>At 300k particles about 1 frame in 9 still runs past the 8.3 ms budget on
 the raster (GPU) side, because drawing 300k points is itself expensive. Phones
 are slower than this Mac, so the gap appears at lower counts there.</p>
-<div class="markdown-heading"><h2 class="heading-element">What it cannot do</h2><a id="user-content-what-it-cannot-do" class="anchor" aria-label="Permalink: What it cannot do" href="#what-it-cannot-do"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="what-it-cannot-do">What it cannot do</h2><a class="anchor" aria-label="Permalink: What it cannot do" href="#what-it-cannot-do"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <table>
 <thead>
 <tr>
@@ -944,7 +940,7 @@ are slower than this Mac, so the gap appears at lower counts there.</p>
 </tr>
 </tbody>
 </table>
-<div class="markdown-heading"><h2 class="heading-element">How it works</h2><a id="user-content-how-it-works" class="anchor" aria-label="Permalink: How it works" href="#how-it-works"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="how-it-works">How it works</h2><a class="anchor" aria-label="Permalink: How it works" href="#how-it-works"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><a target="_blank" rel="noopener noreferrer" href="https://github.com/Manish1Pandey/aether_thread/blob/HEAD/doc/how-it-works.svg"><img loading="lazy" src="https://raw.githubusercontent.com/Manish1Pandey/aether_thread/HEAD/doc/how-it-works.svg" alt="How it works: your code submits a task, priority queues dispatch it to a warm worker, the worker writes shared native memory in place, and the state stitcher applies the result at the start of the next frame, before build" style="max-width: 100%;"></a></p>
 <p>One native block holds a 64-byte header row per slot followed by the slots
 themselves, each aligned to a cache line. Every isolate builds its own
@@ -953,7 +949,7 @@ isolate at a time: ownership passes to a worker with the task message and
 back with the reply (or with the worker's confirmed exit), so no locks or
 atomics are needed. <code>SPEC.md</code> has the full functional specification and
 data-flow diagram.</p>
-<div class="markdown-heading"><h2 class="heading-element">License</h2><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="license">License</h2><a class="anchor" aria-label="Permalink: License" href="#license"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>MIT</p>
 
   </article>
@@ -1005,10 +1001,6 @@ fetch('https://pub.dev/api/packages/aether_thread/score').then(function(r){retur
   d.title=n==null?'Downloads appear after the first daily count on pub.dev':'Downloads in the last 30 days, from pub.dev'; d.hidden=false;
 }).catch(function(){});</script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4321e47ebde948179272a962602c33a0"}'></script><!-- End Cloudflare Web Analytics -->
-
-
-
-
 <!-- pwa --><script src="/install.js" data-app="flutterdev.in" data-icon="/icons/icon-192.png" defer></script><script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js')});</script><!-- /pwa -->
 <!-- kit --><script src="/cmdk.js" defer></script><!-- /kit -->
 </body>

@@ -431,7 +431,7 @@ footer a:hover{color:var(--ink);}
 .md h1{display:none;}
 .md h2{font-size:26px; letter-spacing:-.02em; margin:42px 0 12px; padding-top:8px; border-top:1px solid var(--line);}
 .md h3{font-size:19px; margin:28px 0 8px;}
-.md a{color:var(--brand);} .md a.anchor{display:none;}
+.md a{color:var(--brand);} .md a.anchor{display:none;} .md .heading-element{scroll-margin-top:80px;}
 .md p,.md li{color:var(--ink);} .md ul,.md ol{padding-left:22px;}
 .md code{font-family:var(--f-m); font-size:.88em; background:var(--surf2); padding:2px 6px; border-radius:6px;}
 .md pre{background:var(--surf2); border:1px solid var(--line); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55;}
@@ -476,10 +476,6 @@ footer a:hover{color:var(--ink);}
 .more-pk a:hover{border-color:var(--brand); color:var(--brand);}
 .pk-meta .tag#dl{font-family:var(--f-m); font-weight:500;}
 </style>
-
-
-
-
 <!-- pwa --><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="flutterdev.in"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="stylesheet" href="/app.css"><script src="/app.js"></script><!-- /pwa -->
 </head>
 <body>
@@ -589,10 +585,10 @@ plugs straight into the existing Flutter API.</p>
 <p>With the default <code>SpellCheckBackend.auto</code>, a desktop OS that cannot check a
 locale falls back to the Hunspell engine if a dictionary exists for it
 (en_US ships in the package).</p>
-<div class="markdown-heading"><h2 class="heading-element">Install</h2><a id="user-content-install" class="anchor" aria-label="Permalink: Install" href="#install"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="install">Install</h2><a class="anchor" aria-label="Permalink: Install" href="#install"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-yaml"><pre><span class="pl-ent">dependencies</span>:
   <span class="pl-ent">universal_spell_check</span>: <span class="pl-s">^0.1.1</span></pre></div>
-<div class="markdown-heading"><h2 class="heading-element">Usage</h2><a id="user-content-usage" class="anchor" aria-label="Permalink: Usage" href="#usage"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="usage">Usage</h2><a class="anchor" aria-label="Permalink: Usage" href="#usage"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-dart"><pre><span class="pl-k">import</span> <span class="pl-s">'package:universal_spell_check/universal_spell_check.dart'</span>;
 
 <span class="pl-c1">TextField</span>(
@@ -603,14 +599,14 @@ locale falls back to the Hunspell engine if a dictionary exists for it
 <p>On the web, call this once at startup so right-click opens Flutter's menu
 (with suggestions) and not the browser's:</p>
 <div class="highlight highlight-source-dart"><pre><span class="pl-k">await</span> <span class="pl-c1">UniversalSpellCheck</span>.<span class="pl-en">useFlutterContextMenuOnWeb</span>();</pre></div>
-<div class="markdown-heading"><h3 class="heading-element">Using only the service</h3><a id="user-content-using-only-the-service" class="anchor" aria-label="Permalink: Using only the service" href="#using-only-the-service"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="using-only-the-service">Using only the service</h3><a class="anchor" aria-label="Permalink: Using only the service" href="#using-only-the-service"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-dart"><pre><span class="pl-c1">TextField</span>(
   spellCheckConfiguration<span class="pl-k">:</span> <span class="pl-c1">SpellCheckConfiguration</span>(
     spellCheckService<span class="pl-k">:</span> <span class="pl-c1">UniversalSpellCheckService</span>.instance,
     misspelledTextStyle<span class="pl-k">:</span> <span class="pl-c1">UniversalSpellCheck</span>.misspelledTextStyle,
   ),
 )</pre></div>
-<div class="markdown-heading"><h3 class="heading-element">Options</h3><a id="user-content-options" class="anchor" aria-label="Permalink: Options" href="#options"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="options">Options</h3><a class="anchor" aria-label="Permalink: Options" href="#options"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-dart"><pre><span class="pl-k">final</span> service <span class="pl-k">=</span> <span class="pl-c1">UniversalSpellCheckService</span>(
   backend<span class="pl-k">:</span> <span class="pl-c1">SpellCheckBackend</span>.auto,      <span class="pl-c">// auto | native | hunspell</span>
   hunspellDictionaries<span class="pl-k">:</span> {
@@ -629,7 +625,7 @@ locale falls back to the Hunspell engine if a dictionary exists for it
 service.<span class="pl-en">ignoreWord</span>(<span class="pl-s">'Manish'</span>);</pre></div>
 <p>Create a service once, for example in a <code>State</code> or as a global. Do not create
 one inside <code>build()</code>.</p>
-<div class="markdown-heading"><h3 class="heading-element">The Hunspell engine on its own</h3><a id="user-content-the-hunspell-engine-on-its-own" class="anchor" aria-label="Permalink: The Hunspell engine on its own" href="#the-hunspell-engine-on-its-own"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="the-hunspell-engine-on-its-own">The Hunspell engine on its own</h3><a class="anchor" aria-label="Permalink: The Hunspell engine on its own" href="#the-hunspell-engine-on-its-own"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-dart"><pre><span class="pl-k">final</span> dict <span class="pl-k">=</span> <span class="pl-c1">HunspellDictionary</span>.<span class="pl-en">parse</span>(affText, dicText);
 <span class="pl-k">final</span> hunspell <span class="pl-k">=</span> <span class="pl-c1">Hunspell</span>(dict);
 hunspell.<span class="pl-en">check</span>(<span class="pl-s">'colour'</span>);          <span class="pl-c">// false with en_US</span>
@@ -642,7 +638,7 @@ hunspell.<span class="pl-en">suggest</span>(<span class="pl-s">'recieve'</span>)
 <code>KEY</code>, <code>REP</code>, <code>MAP</code>, <code>ICONV</code>/<code>OCONV</code>, <code>KEEPCASE</code>, <code>NOSUGGEST</code>,
 <code>FORBIDDENWORD</code>, <code>NEEDAFFIX</code>, <code>ONLYINCOMPOUND</code>, <code>COMPOUNDRULE</code>,
 <code>COMPOUNDMIN</code>, <code>WORDCHARS</code>, <code>BREAK</code>.</p>
-<div class="markdown-heading"><h2 class="heading-element">Limitations</h2><a id="user-content-limitations" class="anchor" aria-label="Permalink: Limitations" href="#limitations"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="limitations">Limitations</h2><a class="anchor" aria-label="Permalink: Limitations" href="#limitations"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>
 <strong>Web:</strong> browsers give web apps no way to query their own spell checker,
@@ -670,7 +666,7 @@ regenerates the macOS images from the real <code>NSSpellChecker</code>.</li>
 APIs, but this release was built and run only on macOS and the web. The
 Linux C code was syntax-checked against real GLib headers.</li>
 </ul>
-<div class="markdown-heading"><h2 class="heading-element">Dictionary license</h2><a id="user-content-dictionary-license" class="anchor" aria-label="Permalink: Dictionary license" href="#dictionary-license"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="dictionary-license">Dictionary license</h2><a class="anchor" aria-label="Permalink: Dictionary license" href="#dictionary-license"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><code>dictionaries/en_US.*</code> comes from SCOWL (wordlist.aspell.net, 2020.12.07,
 size 60) and uses its own permissive license, in
 <a href="https://github.com/Manish1Pandey/universal_spell_check/blob/HEAD/dictionaries/LICENSE-en_US.txt"><code>dictionaries/LICENSE-en_US.txt</code></a>. The
@@ -725,10 +721,6 @@ fetch('https://pub.dev/api/packages/universal_spell_check/score').then(function(
   d.title=n==null?'Downloads appear after the first daily count on pub.dev':'Downloads in the last 30 days, from pub.dev'; d.hidden=false;
 }).catch(function(){});</script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4321e47ebde948179272a962602c33a0"}'></script><!-- End Cloudflare Web Analytics -->
-
-
-
-
 <!-- pwa --><script src="/install.js" data-app="flutterdev.in" data-icon="/icons/icon-192.png" defer></script><script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js')});</script><!-- /pwa -->
 <!-- kit --><script src="/cmdk.js" defer></script><!-- /kit -->
 </body>

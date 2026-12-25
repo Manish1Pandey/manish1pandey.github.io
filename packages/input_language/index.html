@@ -431,7 +431,7 @@ footer a:hover{color:var(--ink);}
 .md h1{display:none;}
 .md h2{font-size:26px; letter-spacing:-.02em; margin:42px 0 12px; padding-top:8px; border-top:1px solid var(--line);}
 .md h3{font-size:19px; margin:28px 0 8px;}
-.md a{color:var(--brand);} .md a.anchor{display:none;}
+.md a{color:var(--brand);} .md a.anchor{display:none;} .md .heading-element{scroll-margin-top:80px;}
 .md p,.md li{color:var(--ink);} .md ul,.md ol{padding-left:22px;}
 .md code{font-family:var(--f-m); font-size:.88em; background:var(--surf2); padding:2px 6px; border-radius:6px;}
 .md pre{background:var(--surf2); border:1px solid var(--line); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55;}
@@ -476,10 +476,6 @@ footer a:hover{color:var(--ink);}
 .more-pk a:hover{border-color:var(--brand); color:var(--brand);}
 .pk-meta .tag#dl{font-family:var(--f-m); font-weight:500;}
 </style>
-
-
-
-
 <!-- pwa --><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="flutterdev.in"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="stylesheet" href="/app.css"><script src="/app.js"></script><!-- /pwa -->
 </head>
 <body>
@@ -542,16 +538,16 @@ allow it (see below).</p>
 <p><a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/Manish1Pandey/input_language/main/screenshots/ios_hebrew_rtl.png"><img loading="lazy" src="https://raw.githubusercontent.com/Manish1Pandey/input_language/main/screenshots/ios_hebrew_rtl.png" width="300" alt="Example app on the iOS simulator: Hebrew keyboard detected, text field switched to right-to-left" style="max-width: 100%;"></a></p>
 <p><em>Example app on the iOS 18.6 simulator: the Hebrew keyboard is detected (<code>he-IL · RTL</code>) and the
 auto-direction field has switched to right-to-left.</em></p>
-<div class="markdown-heading"><h2 class="heading-element">Why</h2><a id="user-content-why" class="anchor" aria-label="Permalink: Why" href="#why"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="why">Why</h2><a class="anchor" aria-label="Permalink: Why" href="#why"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Flutter has no API for the active input language. An app therefore can't set <code>textDirection</code> to
 RTL when the user picks an Arabic or Hebrew keyboard, and can't show a language badge or adapt the
 UI. This package reads the language from each OS's native API and resolves a <code>TextDirection</code> from
 it.</p>
-<div class="markdown-heading"><h2 class="heading-element">Install</h2><a id="user-content-install" class="anchor" aria-label="Permalink: Install" href="#install"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="install">Install</h2><a class="anchor" aria-label="Permalink: Install" href="#install"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-yaml"><pre><span class="pl-ent">dependencies</span>:
   <span class="pl-ent">input_language</span>: <span class="pl-s">^0.1.1</span></pre></div>
-<div class="markdown-heading"><h2 class="heading-element">Usage</h2><a id="user-content-usage" class="anchor" aria-label="Permalink: Usage" href="#usage"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<div class="markdown-heading"><h3 class="heading-element">Read and observe</h3><a id="user-content-read-and-observe" class="anchor" aria-label="Permalink: Read and observe" href="#read-and-observe"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="usage">Usage</h2><a class="anchor" aria-label="Permalink: Usage" href="#usage"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="read-and-observe">Read and observe</h3><a class="anchor" aria-label="Permalink: Read and observe" href="#read-and-observe"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-dart"><pre><span class="pl-k">import</span> <span class="pl-s">'package:input_language/input_language.dart'</span>;
 
 <span class="pl-k">final</span> <span class="pl-c1">InputLanguage</span><span class="pl-k">?</span> language <span class="pl-k">=</span> <span class="pl-k">await</span> <span class="pl-c1">KeyboardLanguage</span>.current;
@@ -567,7 +563,7 @@ it.</p>
 
 <span class="pl-k">final</span> enabled <span class="pl-k">=</span> <span class="pl-k">await</span> <span class="pl-c1">KeyboardLanguage</span>.<span class="pl-en">available</span>();      <span class="pl-c">// the user's enabled keyboards</span>
 <span class="pl-k">final</span> caps <span class="pl-k">=</span> <span class="pl-k">await</span> <span class="pl-c1">KeyboardLanguage</span>.<span class="pl-en">capabilities</span>();      <span class="pl-c">// what this platform can do</span></pre></div>
-<div class="markdown-heading"><h3 class="heading-element">Auto-direction text field</h3><a id="user-content-auto-direction-text-field" class="anchor" aria-label="Permalink: Auto-direction text field" href="#auto-direction-text-field"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="auto-direction-text-field">Auto-direction text field</h3><a class="anchor" aria-label="Permalink: Auto-direction text field" href="#auto-direction-text-field"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-dart"><pre><span class="pl-c1">AutoDirectionTextField</span>(
   decoration<span class="pl-k">:</span> <span class="pl-k">const</span> <span class="pl-c1">InputDecoration</span>(labelText<span class="pl-k">:</span> <span class="pl-s">'Message'</span>),
   policy<span class="pl-k">:</span> <span class="pl-c1">AutoDirectionPolicy</span>.keyboardThenText, <span class="pl-c">// default</span>
@@ -610,7 +606,7 @@ pure function <code>resolveTextDirection(text:, keyboard:, policy:, fallback:)</
 </table>
 <p>The keyboard is only consulted while the field is focused (<code>keyboardOnlyWhileFocused: true</code>). The
 web's weak browser-locale hint never overrides typed text.</p>
-<div class="markdown-heading"><h3 class="heading-element">Bidi detection</h3><a id="user-content-bidi-detection" class="anchor" aria-label="Permalink: Bidi detection" href="#bidi-detection"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="bidi-detection">Bidi detection</h3><a class="anchor" aria-label="Permalink: Bidi detection" href="#bidi-detection"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><strong>Bidi</strong> is short for <strong>bidirectional text</strong>: text that mixes scripts written right-to-left
 (Hebrew, Arabic, Persian, Urdu and others) with scripts written left-to-right (English and most
 other languages) and with digits. A text field can only lay out its content in one base
@@ -625,7 +621,7 @@ keyboard was switched.</p>
 <span class="pl-en">detectTextDirection</span>(<span class="pl-s">'٣٤٥ 😀'</span>);              <span class="pl-c">// null (no strong character)</span>
 <span class="pl-en">isRtlLanguageTag</span>(<span class="pl-s">'ur-PK'</span>);                  <span class="pl-c">// true</span>
 <span class="pl-en">isRtlLanguageTag</span>(<span class="pl-s">'pa-Arab'</span>);                <span class="pl-c">// true, 'pa' alone → false</span></pre></div>
-<div class="markdown-heading"><h4 class="heading-element">The rule: the first strong character decides</h4><a id="user-content-the-rule-the-first-strong-character-decides" class="anchor" aria-label="Permalink: The rule: the first strong character decides" href="#the-rule-the-first-strong-character-decides"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h4 class="heading-element" id="the-rule-the-first-strong-character-decides">The rule: the first strong character decides</h4><a class="anchor" aria-label="Permalink: The rule: the first strong character decides" href="#the-rule-the-first-strong-character-decides"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Unicode defines how bidirectional text works in the <strong>Unicode Bidirectional Algorithm</strong>
 (<a href="https://www.unicode.org/reports/tr9/" rel="nofollow">UAX #9</a>). Its rule for choosing a paragraph's direction
 is simple: skip everything that has no direction of its own, and use the direction of the
@@ -665,7 +661,7 @@ is simple: skip everything that has no direction of its own, and use the directi
 <p><code>detectTextDirection</code> returns the direction of the first strong character it finds, or <code>null</code>
 when the text has none. Use <code>null</code> to keep whatever direction you had before, for example the
 app's locale or the keyboard's language.</p>
-<div class="markdown-heading"><h4 class="heading-element">Worked examples</h4><a id="user-content-worked-examples" class="anchor" aria-label="Permalink: Worked examples" href="#worked-examples"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h4 class="heading-element" id="worked-examples">Worked examples</h4><a class="anchor" aria-label="Permalink: Worked examples" href="#worked-examples"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <table>
 <thead>
 <tr>
@@ -716,7 +712,7 @@ up to the matching <code>PDI</code>) is meant to be laid out on its own, so its 
 direction of the surrounding paragraph. A quoted English name inside a Hebrew sentence, wrapped
 in an isolate, does not flip the sentence to left-to-right.</li>
 </ul>
-<div class="markdown-heading"><h4 class="heading-element">When to use which</h4><a id="user-content-when-to-use-which" class="anchor" aria-label="Permalink: When to use which" href="#when-to-use-which"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h4 class="heading-element" id="when-to-use-which">When to use which</h4><a class="anchor" aria-label="Permalink: When to use which" href="#when-to-use-which"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>
 <strong><code>detectTextDirection(text)</code></strong>: you have the text. Use it for pasted or server-loaded text, chat
@@ -730,7 +726,7 @@ Gurmukhi) is left-to-right.</li>
 <strong><code>AutoDirectionTextField</code></strong> (above) combines both: it follows the keyboard while the field is
 empty and the typed text once there is some, according to the policy you choose.</li>
 </ul>
-<div class="markdown-heading"><h4 class="heading-element">Precision</h4><a id="user-content-precision" class="anchor" aria-label="Permalink: Precision" href="#precision"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h4 class="heading-element" id="precision">Precision</h4><a class="anchor" aria-label="Permalink: Precision" href="#precision"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><code>detectTextDirection</code> implements UAX #9 rules P2/P3: it returns the direction of the first strong
 character (L, or R/AL) and skips text inside isolates (LRI/RLI/FSI…PDI). It uses a table generated
 from the <strong>Unicode 16.0</strong> character database (<code>tool/generate_bidi_table.py</code>), so combining marks
@@ -739,13 +735,13 @@ correctly <em>not</em> strong. It covers Hebrew, Arabic (Persian and Urdu letter
 Extended-A/B/C, Presentation Forms), Syriac, Thaana, N'Ko, Samaritan, Mandaic, Adlam and Hanifi
 Rohingya, and the RTL defaults for unassigned code points in those blocks. It looks at the first
 paragraph only, the same way a text field applies one direction to all of its content.</p>
-<div class="markdown-heading"><h3 class="heading-element">Switching the keyboard (macOS, Windows)</h3><a id="user-content-switching-the-keyboard-macos-windows" class="anchor" aria-label="Permalink: Switching the keyboard (macOS, Windows)" href="#switching-the-keyboard-macos-windows"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="switching-the-keyboard-macos-windows">Switching the keyboard (macOS, Windows)</h3><a class="anchor" aria-label="Permalink: Switching the keyboard (macOS, Windows)" href="#switching-the-keyboard-macos-windows"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-dart"><pre><span class="pl-k">try</span> {
   <span class="pl-k">final</span> ok <span class="pl-k">=</span> <span class="pl-k">await</span> <span class="pl-c1">KeyboardLanguage</span>.<span class="pl-en">setLanguage</span>(<span class="pl-s">'ar'</span>); <span class="pl-c">// false if no Arabic keyboard is installed</span>
 } <span class="pl-k">on</span> <span class="pl-c1">UnsupportedError</span> {
   <span class="pl-c">// iOS, Android, Linux, web</span>
 }</pre></div>
-<div class="markdown-heading"><h2 class="heading-element">Platform support</h2><a id="user-content-platform-support" class="anchor" aria-label="Permalink: Platform support" href="#platform-support"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="platform-support">Platform support</h2><a class="anchor" aria-label="Permalink: Platform support" href="#platform-support"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <table>
 <thead>
 <tr>
@@ -812,7 +808,7 @@ paragraph only, the same way a text field applies one direction to all of its co
 </tr>
 </tbody>
 </table>
-<div class="markdown-heading"><h3 class="heading-element">How each platform works, and its limits</h3><a id="user-content-how-each-platform-works-and-its-limits" class="anchor" aria-label="Permalink: How each platform works, and its limits" href="#how-each-platform-works-and-its-limits"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element" id="how-each-platform-works-and-its-limits">How each platform works, and its limits</h3><a class="anchor" aria-label="Permalink: How each platform works, and its limits" href="#how-each-platform-works-and-its-limits"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>
 <strong>iOS</strong>: reads <code>textInputMode.primaryLanguage</code> of the first responder and observes
@@ -850,7 +846,7 @@ and IBus engine names are mapped to languages. Fcitx, KDE without IBus and other
 <code>navigator.language</code> marked <code>source: browserLocale</code> (<code>capabilities().isWeakHint == true</code>), and
 <code>AutoDirectionTextField</code> lets typed text override it.</li>
 </ul>
-<div class="markdown-heading"><h2 class="heading-element">Limitations</h2><a id="user-content-limitations" class="anchor" aria-label="Permalink: Limitations" href="#limitations"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="limitations">Limitations</h2><a class="anchor" aria-label="Permalink: Limitations" href="#limitations"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>iOS needs a focused text field; Linux coverage depends on the desktop; the web only gives a hint.</li>
 <li>Android multilingual IMEs report a single (primary) language.</li>
@@ -860,7 +856,7 @@ direction to its content.</li>
 <li>Unassigned code points outside the right-to-left default blocks are treated as L, as
 <code>DerivedBidiClass.txt</code> specifies. Noncharacters and default-ignorables are neutral.</li>
 </ul>
-<div class="markdown-heading"><h2 class="heading-element">Verified on a device</h2><a id="user-content-verified-on-a-device" class="anchor" aria-label="Permalink: Verified on a device" href="#verified-on-a-device"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="verified-on-a-device">Verified on a device</h2><a class="anchor" aria-label="Permalink: Verified on a device" href="#verified-on-a-device"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>On the iOS 18.6 simulator, <code>example/integration_test/keyboard_runtime_test.dart</code> passed with the
 Hebrew keyboard and with the Arabic keyboard: after a field was focused, <code>current</code> returned
 <code>he-IL</code> / <code>ar</code> (RTL), <code>onChanged</code> emitted <code>null</code> and then the language as the keyboard appeared,
@@ -868,11 +864,11 @@ and <code>AutoDirectionTextField</code> switched to right-to-left. Blurring and 
 and then the language again. The test can't switch the simulator keyboard while an app is running
 (there's no API for that, and changed preferences only apply on the next launch), so a live switch
 while the field has focus still has to be checked by hand.</p>
-<div class="markdown-heading"><h2 class="heading-element">Example</h2><a id="user-content-example" class="anchor" aria-label="Permalink: Example" href="#example"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="example">Example</h2><a class="anchor" aria-label="Permalink: Example" href="#example"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><code>example/</code> shows every feature: current language, change log, enabled keyboards with tap-to-switch,
 capabilities, the auto-direction field with each policy, the builder, and the bidi playground.
 <code>flutter test integration_test -d macos</code> exercises the real native code.</p>
-<div class="markdown-heading"><h2 class="heading-element">License</h2><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="license">License</h2><a class="anchor" aria-label="Permalink: License" href="#license"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>MIT © 2026 Manish Kumar Panday</p>
 
   </article>
@@ -924,10 +920,6 @@ fetch('https://pub.dev/api/packages/input_language/score').then(function(r){retu
   d.title=n==null?'Downloads appear after the first daily count on pub.dev':'Downloads in the last 30 days, from pub.dev'; d.hidden=false;
 }).catch(function(){});</script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4321e47ebde948179272a962602c33a0"}'></script><!-- End Cloudflare Web Analytics -->
-
-
-
-
 <!-- pwa --><script src="/install.js" data-app="flutterdev.in" data-icon="/icons/icon-192.png" defer></script><script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js')});</script><!-- /pwa -->
 <!-- kit --><script src="/cmdk.js" defer></script><!-- /kit -->
 </body>

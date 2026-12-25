@@ -431,7 +431,7 @@ footer a:hover{color:var(--ink);}
 .md h1{display:none;}
 .md h2{font-size:26px; letter-spacing:-.02em; margin:42px 0 12px; padding-top:8px; border-top:1px solid var(--line);}
 .md h3{font-size:19px; margin:28px 0 8px;}
-.md a{color:var(--brand);} .md a.anchor{display:none;}
+.md a{color:var(--brand);} .md a.anchor{display:none;} .md .heading-element{scroll-margin-top:80px;}
 .md p,.md li{color:var(--ink);} .md ul,.md ol{padding-left:22px;}
 .md code{font-family:var(--f-m); font-size:.88em; background:var(--surf2); padding:2px 6px; border-radius:6px;}
 .md pre{background:var(--surf2); border:1px solid var(--line); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55;}
@@ -476,10 +476,6 @@ footer a:hover{color:var(--ink);}
 .more-pk a:hover{border-color:var(--brand); color:var(--brand);}
 .pk-meta .tag#dl{font-family:var(--f-m); font-weight:500;}
 </style>
-
-
-
-
 <!-- pwa --><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="flutterdev.in"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="stylesheet" href="/app.css"><script src="/app.js"></script><!-- /pwa -->
 </head>
 <body>
@@ -536,7 +532,7 @@ footer a:hover{color:var(--ink);}
     <a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/Manish1Pandey/Lucia/main/doc/assets/masks/flutter_lucia-light.png"><img loading="lazy" src="https://raw.githubusercontent.com/Manish1Pandey/Lucia/main/doc/assets/masks/flutter_lucia-light.png" alt="Lucia" width="220" style="max-width: 100%;"></a>
   </picture></themed-picture>
 </p>
-<div class="markdown-heading"><h1 align="center" class="heading-element">flutter_lucia</h1><a id="user-content-flutter_lucia" class="anchor" aria-label="Permalink: flutter_lucia" href="#flutter_lucia"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h1 align="center" class="heading-element" id="flutter_lucia">flutter_lucia</h1><a class="anchor" aria-label="Permalink: flutter_lucia" href="#flutter_lucia"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p align="center">
   <b>Flutter widgets for Lucia.</b><br>
   Provide stores, rebuild only what changed. One import for everything.
@@ -554,7 +550,7 @@ footer a:hover{color:var(--ink);}
 <li><a href="#tests">Tests</a></li>
 <li><a href="#part-of-lucia">Part of Lucia</a></li>
 </ul>
-<div class="markdown-heading"><h2 class="heading-element">About</h2><a id="user-content-about" class="anchor" aria-label="Permalink: About" href="#about"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="about">About</h2><a class="anchor" aria-label="Permalink: About" href="#about"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>
 <strong>ONE IMPORT.</strong> Re-exports <code>package:lucia/lucia.dart</code>: stores, async, <code>Derived</code>, <code>Persist</code> and the rest.</li>
@@ -572,9 +568,9 @@ that read a store that changed.</p>
 async, <code>Derived</code>, <code>Persist</code> and the rest. <code>React</code> runs side effects,
 <code>store.listenable</code> plugs into any Flutter widget, and <code>TextCell</code> holds the
 text and focus of one text field.</p>
-<div class="markdown-heading"><h2 class="heading-element">Install</h2><a id="user-content-install" class="anchor" aria-label="Permalink: Install" href="#install"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="install">Install</h2><a class="anchor" aria-label="Permalink: Install" href="#install"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-shell"><pre>flutter pub add flutter_lucia</pre></div>
-<div class="markdown-heading"><h2 class="heading-element">Quick start</h2><a id="user-content-quick-start" class="anchor" aria-label="Permalink: Quick start" href="#quick-start"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="quick-start">Quick start</h2><a class="anchor" aria-label="Permalink: Quick start" href="#quick-start"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-dart"><pre><span class="pl-k">import</span> <span class="pl-s">'package:flutter/widgets.dart'</span>;
 <span class="pl-k">import</span> <span class="pl-s">'package:flutter_lucia/flutter_lucia.dart'</span>;
 
@@ -608,7 +604,7 @@ file in the app's own folder (<code>localStorage</code> on the web) when the fir
 saved value is read, and memory in tests. To choose another storage, set
 <code>Lucia.storage = await openStorage(...);</code> at the top of <code>main</code>. <code>FileStorage</code> and <code>FileSink</code>
 are exported too (a web stand-in keeps web builds compiling).</p>
-<div class="markdown-heading"><h2 class="heading-element">Fast path: <code>WatchText</code> (opt-in)</h2><a id="user-content-fast-path-watchtext-opt-in" class="anchor" aria-label="Permalink: Fast path: WatchText (opt-in)" href="#fast-path-watchtext-opt-in"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="fast-path-watchtext-opt-in">Fast path: <code>WatchText</code> (opt-in)</h2><a class="anchor" aria-label="Permalink: Fast path: WatchText (opt-in)" href="#fast-path-watchtext-opt-in"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><code>WatchText</code> shows a string like <code>Text</code> and follows the stores it reads,
 but a change puts the new string straight into the text's render object:
 no widget rebuilds. Use it for a counter, a total or a status line that
@@ -628,7 +624,7 @@ changes often; keep <code>Watch</code> when the widget itself depends on a store
 <p>It takes <code>Text</code>'s parameters and keeps <code>DefaultTextStyle</code>, bold text and
 text scaling from <code>MediaQuery</code>, <code>SelectionArea</code> and semantics (the shown
 string is the label). An app that does not use it does not grow.</p>
-<div class="markdown-heading"><h2 class="heading-element">Tests</h2><a id="user-content-tests" class="anchor" aria-label="Permalink: Tests" href="#tests"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="tests">Tests</h2><a class="anchor" aria-label="Permalink: Tests" href="#tests"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>The test helpers come with this package: test files import
 <code>package:flutter_lucia/testing.dart</code> (<code>storeTest</code>, <code>pumpWithStores</code>, fake time, async matchers, tester steps, and all of
 <code>flutter_test</code>). No test package to add; app code never imports it, so
@@ -637,7 +633,7 @@ release builds do not grow.</p>
 rebuilds and catch up once when shown.</p>
 <p>A complete app with a counter and an async store is in
 <a href="https://github.com/Manish1Pandey/Lucia/blob/HEAD/packages/flutter_lucia/example/main.dart">example/main.dart</a>.</p>
-<div class="markdown-heading"><h2 class="heading-element">Part of Lucia</h2><a id="user-content-part-of-lucia" class="anchor" aria-label="Permalink: Part of Lucia" href="#part-of-lucia"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="part-of-lucia">Part of Lucia</h2><a class="anchor" aria-label="Permalink: Part of Lucia" href="#part-of-lucia"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><code>flutter_lucia</code> is one package of <a href="https://github.com/Manish1Pandey/Lucia">Lucia</a>,
 state management for Flutter with its own routing, networking and gRPC,
 and no third-party dependencies.</p>
@@ -729,10 +725,6 @@ fetch('https://pub.dev/api/packages/flutter_lucia/score').then(function(r){retur
   d.title=n==null?'Downloads appear after the first daily count on pub.dev':'Downloads in the last 30 days, from pub.dev'; d.hidden=false;
 }).catch(function(){});</script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4321e47ebde948179272a962602c33a0"}'></script><!-- End Cloudflare Web Analytics -->
-
-
-
-
 <!-- pwa --><script src="/install.js" data-app="flutterdev.in" data-icon="/icons/icon-192.png" defer></script><script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js')});</script><!-- /pwa -->
 <!-- kit --><script src="/cmdk.js" defer></script><!-- /kit -->
 </body>

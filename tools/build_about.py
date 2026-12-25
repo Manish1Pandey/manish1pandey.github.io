@@ -13,7 +13,7 @@ style = re.search(r'<style>(.*?)</style>', home, re.S).group(1)
 favicon = re.search(r'<link rel="icon" href="[^"]*">', home).group(0)
 nav = re.search(r'<nav>.*?</nav>', home, re.S).group(0).replace('href="#packages"', 'href="/#packages"')
 footer = re.search(r'<footer class="wrap">.*?</footer>', home, re.S).group(0)
-theme_js = re.search(r"<script>\(function\(\)\{var r=document\.documentElement.*?</script>",
+theme_js = re.search(r"<script>\(function\(\)\{var r=document\.documentElement(?:(?!</script>).)*?getElementById\('tt'\).*?</script>",
                      open(os.path.join(ROOT, 'packages/mobius_carousel/index.html'), encoding='utf8').read(), re.S).group(0)
 e = lambda s: html.escape(s, quote=True)
 N_PKG = len(re.findall(r'<article class="card"', home))   # package count, from the home cards

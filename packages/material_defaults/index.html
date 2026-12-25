@@ -431,7 +431,7 @@ footer a:hover{color:var(--ink);}
 .md h1{display:none;}
 .md h2{font-size:26px; letter-spacing:-.02em; margin:42px 0 12px; padding-top:8px; border-top:1px solid var(--line);}
 .md h3{font-size:19px; margin:28px 0 8px;}
-.md a{color:var(--brand);} .md a.anchor{display:none;}
+.md a{color:var(--brand);} .md a.anchor{display:none;} .md .heading-element{scroll-margin-top:80px;}
 .md p,.md li{color:var(--ink);} .md ul,.md ol{padding-left:22px;}
 .md code{font-family:var(--f-m); font-size:.88em; background:var(--surf2); padding:2px 6px; border-radius:6px;}
 .md pre{background:var(--surf2); border:1px solid var(--line); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55;}
@@ -476,10 +476,6 @@ footer a:hover{color:var(--ink);}
 .more-pk a:hover{border-color:var(--brand); color:var(--brand);}
 .pk-meta .tag#dl{font-family:var(--f-m); font-weight:500;}
 </style>
-
-
-
-
 <!-- pwa --><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="flutterdev.in"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="stylesheet" href="/app.css"><script src="/app.js"></script><!-- /pwa -->
 </head>
 <body>
@@ -543,7 +539,7 @@ and <code>_InputDecoratorDefaultsM3</code>.</p>
 <p><em>Example app on the iOS simulator: the defaults gallery, and stock widgets
 next to re-implementations built only from <code>MaterialDefaults</code> (verified
 pixel-identical by the example's integration test).</em></p>
-<div class="markdown-heading"><h2 class="heading-element">Why</h2><a id="user-content-why" class="anchor" aria-label="Permalink: Why" href="#why"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="why">Why</h2><a class="anchor" aria-label="Permalink: Why" href="#why"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Flutter generates each Material 3 component's defaults from the Material
 Design token database (<code>dev/tools/gen_defaults</code>), but keeps the resulting
 classes private. So you cannot read "what color is a disabled <code>FilledButton</code>"
@@ -564,7 +560,7 @@ theme while keeping every other default.</p>
   onPressed<span class="pl-k">:</span> () {},
   child<span class="pl-k">:</span> <span class="pl-k">const</span> <span class="pl-c1">Text</span>(<span class="pl-s">'Square'</span>),
 );</pre></div>
-<div class="markdown-heading"><h2 class="heading-element">How the values are made exact</h2><a id="user-content-how-the-values-are-made-exact" class="anchor" aria-label="Permalink: How the values are made exact" href="#how-the-values-are-made-exact"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="how-the-values-are-made-exact">How the values are made exact</h2><a class="anchor" aria-label="Permalink: How the values are made exact" href="#how-the-values-are-made-exact"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>
 <code>tool/generate.dart</code> runs <strong>the SDK's own <code>gen_defaults</code> templates</strong> over
@@ -595,12 +591,12 @@ render differently;</li>
 </ul>
 </li>
 </ul>
-<div class="markdown-heading"><h2 class="heading-element">Install</h2><a id="user-content-install" class="anchor" aria-label="Permalink: Install" href="#install"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="install">Install</h2><a class="anchor" aria-label="Permalink: Install" href="#install"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-shell"><pre>flutter pub add material_defaults</pre></div>
 <p>or add it to <code>pubspec.yaml</code> yourself:</p>
 <div class="highlight highlight-source-yaml"><pre><span class="pl-ent">dependencies</span>:
   <span class="pl-ent">material_defaults</span>: <span class="pl-s">^0.1.0</span></pre></div>
-<div class="markdown-heading"><h2 class="heading-element">Usage</h2><a id="user-content-usage" class="anchor" aria-label="Permalink: Usage" href="#usage"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="usage">Usage</h2><a class="anchor" aria-label="Permalink: Usage" href="#usage"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Call <code>MaterialDefaults.of(context)</code> inside <code>build</code>. Values resolve against
 the nearest <code>Theme</code> (its <code>ColorScheme</code> and <code>TextTheme</code>).</p>
 <div class="highlight highlight-source-dart"><pre><span class="pl-k">import</span> <span class="pl-s">'package:material_defaults/material_defaults.dart'</span>;
@@ -640,7 +636,7 @@ the nearest <code>Theme</code> (its <code>ColorScheme</code> and <code>TextTheme
 );</pre></div>
 <p><code>MaterialDefaults.tokenVersion</code> tells you which Flutter version the values
 were generated from. See <code>example/</code> for a full gallery.</p>
-<div class="markdown-heading"><h2 class="heading-element">What is exposed</h2><a id="user-content-what-is-exposed" class="anchor" aria-label="Permalink: What is exposed" href="#what-is-exposed"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="what-is-exposed">What is exposed</h2><a class="anchor" aria-label="Permalink: What is exposed" href="#what-is-exposed"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <table>
 <thead>
 <tr>
@@ -697,7 +693,7 @@ were generated from. See <code>example/</code> for a full gallery.</p>
 <code>ChipThemeData</code>, <code>InputDecorationThemeData</code>, …): <code>resolve</code>, <code>copyWith</code>,
 <code>merge</code> and passing it to <code>ThemeData</code> all work. Values are snapshots taken
 when you call the member, so obtain them in <code>build</code>.</p>
-<div class="markdown-heading"><h2 class="heading-element">Platform support</h2><a id="user-content-platform-support" class="anchor" aria-label="Permalink: Platform support" href="#platform-support"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="platform-support">Platform support</h2><a class="anchor" aria-label="Permalink: Platform support" href="#platform-support"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Pure Dart/Flutter, no platform code.</p>
 <table>
 <thead>
@@ -721,7 +717,7 @@ when you call the member, so obtain them in <code>build</code>.</p>
 </tr>
 </tbody>
 </table>
-<div class="markdown-heading"><h2 class="heading-element">Limitations</h2><a id="user-content-limitations" class="anchor" aria-label="Permalink: Limitations" href="#limitations"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="limitations">Limitations</h2><a class="anchor" aria-label="Permalink: Limitations" href="#limitations"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>
 <strong>Version-specific.</strong> Values are exact for Flutter <code>tokenVersion</code>
@@ -754,7 +750,7 @@ hit-test behavior when <code>snackBarTheme.insetPadding</code> is set; <code>Tab
 <code>WidgetState.selected</code> for the selected tab only when resolving its own
 defaults. Reading and resolving the values is unaffected.</li>
 </ul>
-<div class="markdown-heading"><h2 class="heading-element">Example app</h2><a id="user-content-example-app" class="anchor" aria-label="Permalink: Example app" href="#example-app"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="example-app">Example app</h2><a class="anchor" aria-label="Permalink: Example app" href="#example-app"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><code>example/</code> has a gallery of every member (states grouped by resolved value,
 colors as swatches), a light/dark and seed switcher, and a <em>Custom</em> tab where
 a button, card and divider re-implemented from <code>MaterialDefaults</code> sit next to
@@ -763,10 +759,10 @@ walks the whole gallery in light and dark, captures screenshots and asserts
 the custom widgets are pixel-identical to the stock ones:</p>
 <div class="highlight highlight-source-shell"><pre><span class="pl-c1">cd</span> example
 flutter <span class="pl-c1">test</span> integration_test -d <span class="pl-k">&lt;</span>device<span class="pl-k">&gt;</span> --dart-define=SHOT_DIR=/tmp/shots</pre></div>
-<div class="markdown-heading"><h2 class="heading-element">Regenerating</h2><a id="user-content-regenerating" class="anchor" aria-label="Permalink: Regenerating" href="#regenerating"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="regenerating">Regenerating</h2><a class="anchor" aria-label="Permalink: Regenerating" href="#regenerating"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-shell"><pre>dart run tool/generate.dart            <span class="pl-c"><span class="pl-c">#</span> uses FLUTTER_ROOT or `flutter` on PATH</span>
 dart run tool/generate.dart --check    <span class="pl-c"><span class="pl-c">#</span> exit 1 if lib/src/generated is stale</span></pre></div>
-<div class="markdown-heading"><h2 class="heading-element">License</h2><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element" id="license">License</h2><a class="anchor" aria-label="Permalink: License" href="#license"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>MIT © 2026 Manish Kumar Panday. Generated/copied framework code is
 © The Flutter Authors, BSD-3-Clause (see <code>LICENSE</code>).</p>
 
@@ -819,10 +815,6 @@ fetch('https://pub.dev/api/packages/material_defaults/score').then(function(r){r
   d.title=n==null?'Downloads appear after the first daily count on pub.dev':'Downloads in the last 30 days, from pub.dev'; d.hidden=false;
 }).catch(function(){});</script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4321e47ebde948179272a962602c33a0"}'></script><!-- End Cloudflare Web Analytics -->
-
-
-
-
 <!-- pwa --><script src="/install.js" data-app="flutterdev.in" data-icon="/icons/icon-192.png" defer></script><script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js')});</script><!-- /pwa -->
 <!-- kit --><script src="/cmdk.js" defer></script><!-- /kit -->
 </body>

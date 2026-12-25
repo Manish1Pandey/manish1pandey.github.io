@@ -2,7 +2,7 @@
  * articles, pages and courses from /search.json. Arrow keys move, Enter opens, Esc closes. No dependencies. */
 (function () {
   'use strict';
-  var data = null, dlg, input, list, items = [], sel = 0, lastFocus = null;
+  var data = null, loading = false, failed = false, dlg, input, list, items = [], sel = 0, lastFocus = null, prevOverflow = '';
   var mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 
   var css = ''
@@ -83,13 +83,14 @@
       if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
       else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
       else if (e.key === 'Enter') { e.preventDefault(); var a = list.querySelector('.qk-it.on a'); if (a) go(a, e.metaKey || e.ctrlKey); }
-      else if (e.key === 'Escape') { e.preventDefault(); close(); }
+      else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }   // stop here: one Esc must not also close a dialog underneath
       else if (e.key === 'Tab') { e.preventDefault(); move(e.shiftKey ? -1 : 1); }
     });
     list.addEventListener('mousemove', function (e) { var li = e.target.closest('.qk-it'); if (li) setSel(+li.dataset.i, false); });
   }
 
-  function go(a, newTab) { close(); if (newTab) window.open(a.href, '_blank', 'noopener'); else location.href = a.href; }
+  // a real click (not location.href) so app.js's link rule runs in the installed app: course links open /learn/, other sites the browser
+  function go(a, newTab) { close(); if (newTab) window.open(a.href, '_blank', 'noopener'); else a.click(); }
 
   function render() {
     var q = input.value.trim().toLowerCase();
@@ -100,7 +101,8 @@
       if (s >= 0) res.push({ it: it, s: s, m: a ? a.m : [], o: idx });
     });
     if (q) res.sort(function (x, y) { return y.s - x.s || x.o - y.o; });
-    items = res.slice(0, 40);
+    items = q ? res.slice(0, 40) : res;
+    if (failed) { list.innerHTML = '<li class="qk-empty">Search is unavailable offline.</li>'; return; }
     if (!data) { list.innerHTML = '<li class="qk-empty">Loading…</li>'; return; }
     if (!items.length) { list.innerHTML = '<li class="qk-empty">No results for “' + esc(input.value) + '”</li>'; return; }
     var html = '', group = null;
@@ -124,22 +126,30 @@
   function move(d) { if (items.length) setSel((sel + d + items.length) % items.length, true); }
 
   function load() {
-    if (data) return;
-    fetch('/search.json').then(function (r) { return r.json(); }).then(function (d) { data = d; if (dlg.classList.contains('open')) render(); })
-      .catch(function () { data = []; if (dlg.classList.contains('open')) list.innerHTML = '<li class="qk-empty">Search is unavailable offline.</li>'; });
+    if (data || loading) return;
+    loading = true; failed = false;
+    fetch('/search.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) { loading = false; data = d; if (dlg && dlg.classList.contains('open')) render(); })
+      .catch(function () { loading = false; failed = true; if (dlg && dlg.classList.contains('open')) render(); });   // data stays null, so the next open retries
   }
   function open() {
     if (!dlg) build();
     load(); lastFocus = document.activeElement;
+    if (!dlg.classList.contains('open')) prevOverflow = document.documentElement.style.overflow;   // another dialog may already lock scroll
     dlg.classList.add('open'); document.documentElement.style.overflow = 'hidden';
     input.value = ''; render(); input.focus();
   }
   function close() {
     if (!dlg) return;
-    dlg.classList.remove('open'); document.documentElement.style.overflow = '';
+    if (!dlg.classList.contains('open')) return;
+    dlg.classList.remove('open'); document.documentElement.style.overflow = prevOverflow;
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
+  // Esc while focus has left the input (e.g. a click on the box padding): close here, first, so a dialog underneath stays open
+  addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && dlg && dlg.classList.contains('open') && e.target !== input) { e.preventDefault(); e.stopPropagation(); close(); }
+  }, true);
   document.addEventListener('keydown', function (e) {
     if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); dlg && dlg.classList.contains('open') ? close() : open(); }
   });

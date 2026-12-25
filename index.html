@@ -958,9 +958,10 @@ footer a:hover{color:var(--ink);}
       var r=c.getBoundingClientRect(); c.style.setProperty('--mx',(ev.clientX-r.left)+'px'); c.style.setProperty('--my',(ev.clientY-r.top)+'px'); });
   },{passive:true});
 })();
-/* "/" focuses the package search, like most docs sites. */
+/* "/" focuses the package search, like most docs sites; not while the compare dialog or quick search is open. */
 document.addEventListener('keydown',function(e){
   var t=e.target; if(e.key!=='/'||e.metaKey||e.ctrlKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable) return;
+  if(document.querySelector('.cmpd.open, .qk.open')) return;
   var q=document.getElementById('q'); if(q){ e.preventDefault(); q.focus(); }
 });
 </script>
@@ -997,9 +998,9 @@ document.addEventListener('keydown',function(e){
   function readURL(){
     var p=new URLSearchParams(location.search);
     q.value=p.get('q')||''; f=p.get('f')||'all'; sort=p.get('sort')||'featured';
-    if(!chips.querySelector('[data-f="'+f+'"]')) f='all';
-    if(!sortEl.querySelector('option[value="'+sort+'"]')) sort='featured';
-    cat=p.get('cat')||'all'; var co=catEl.querySelector('option[value="'+cat+'"]'); if(!co||co.disabled) cat='all'; catEl.value=cat;
+    if(![].some.call(chips.children,function(c){ return c.dataset.f===f; })) f='all';
+    if(![].some.call(sortEl.options,function(o){ return o.value===sort; })) sort='featured';
+    cat=p.get('cat')||'all'; if(![].some.call(catEl.options,function(o){ return o.value===cat && !o.disabled; })) cat='all'; catEl.value=cat;
     sortEl.value=sort;
     [].slice.call(chips.children).forEach(function(c){ c.setAttribute('aria-pressed',String(c.dataset.f===f)); });
   }
@@ -1204,7 +1205,7 @@ document.addEventListener('keydown',function(e){
   function close(){ dlg.classList.remove('open'); document.documentElement.style.overflow=''; tray.querySelector('.go').focus(); }
   dlg.querySelector('.cmpd-hd button').addEventListener('click',close);
   dlg.addEventListener('mousedown',function(e){ if(e.target===dlg) close(); });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&dlg.classList.contains('open')) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!e.defaultPrevented&&dlg.classList.contains('open')) close(); });
 })();
 </script>
 <script src="/exit-confirm.js" data-app="flutterdev.in"></script>
