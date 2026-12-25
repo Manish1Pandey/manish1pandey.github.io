@@ -54,6 +54,7 @@ MAP = {
     'native_proxy_resolver': ['networking'],                          # HTTP Client & Utilities
     'aether_thread': ['architecture', 'developer-tools'],             # Flutter Framework; Performance
     'morphos_ui': ['canvas-animation'],                               # Animation & Transition
+    'tap_exchange': ['networking', 'navigation'],                     # NFC, Bluetooth & Communication; Sharing
     'lucia': ['state-management', 'architecture'],                                        # Dependency Injection & State Management
     'flutter_lucia': ['state-management', 'architecture'],
     'lucia_prime': ['state-management', 'architecture'],

@@ -87,9 +87,11 @@ PAGE_CSS = """
 # Packages that live in one repo (folder per package) instead of a repo of their own.
 LUCIA = {'lucia', 'flutter_lucia', 'lucia_prime', 'lucia_router', 'lucia_net', 'lucia_grpc', 'lucia_paths', 'lucia_test', 'lucia_lint'}
 
+REPOS = {'tap_exchange': 'nfc_tap_exchange'}   # GitHub repos named apart from their package
+
 def where(name):
     """(repo, folder in it) of a package's source."""
-    return ('Lucia', 'packages/%s/' % name) if name in LUCIA else (name, '')
+    return ('Lucia', 'packages/%s/' % name) if name in LUCIA else (REPOS.get(name, name), '')
 
 def source_url(name):
     repo, folder = where(name)

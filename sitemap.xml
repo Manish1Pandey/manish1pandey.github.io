@@ -12,29 +12,30 @@
   <url><loc>https://flutterdev.in/demos/web_update_guard/</loc><lastmod>2026-09-23</lastmod><priority>0.7</priority></url>
   <url><loc>https://flutterdev.in/about/</loc><lastmod>2026-10-11</lastmod><priority>0.6</priority></url>
   <url><loc>https://flutterdev.in/lucia/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
-  <url><loc>https://flutterdev.in/packages/flutter_rich_notifications/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://flutterdev.in/packages/interactive_keyboard_dismiss/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://flutterdev.in/packages/flutter_control_center/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://flutterdev.in/packages/wear_os_tiles/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://flutterdev.in/packages/input_language/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://flutterdev.in/packages/mobius_carousel/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://flutterdev.in/packages/scroll_transition/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://flutterdev.in/packages/material_defaults/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://flutterdev.in/packages/middle_click_autoscroll/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://flutterdev.in/packages/universal_spell_check/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://flutterdev.in/packages/web_update_guard/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://flutterdev.in/packages/native_proxy_resolver/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://flutterdev.in/packages/aether_thread/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://flutterdev.in/packages/morphos_ui/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://flutterdev.in/packages/lucia/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://flutterdev.in/packages/flutter_lucia/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://flutterdev.in/packages/lucia_prime/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://flutterdev.in/packages/lucia_router/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://flutterdev.in/packages/lucia_net/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://flutterdev.in/packages/lucia_grpc/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://flutterdev.in/packages/lucia_paths/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://flutterdev.in/packages/lucia_test/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://flutterdev.in/packages/lucia_lint/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://flutterdev.in/packages/flutter_rich_notifications/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://flutterdev.in/packages/interactive_keyboard_dismiss/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://flutterdev.in/packages/flutter_control_center/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://flutterdev.in/packages/wear_os_tiles/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://flutterdev.in/packages/input_language/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://flutterdev.in/packages/mobius_carousel/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://flutterdev.in/packages/scroll_transition/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://flutterdev.in/packages/material_defaults/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://flutterdev.in/packages/middle_click_autoscroll/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://flutterdev.in/packages/universal_spell_check/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://flutterdev.in/packages/web_update_guard/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://flutterdev.in/packages/native_proxy_resolver/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://flutterdev.in/packages/aether_thread/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://flutterdev.in/packages/morphos_ui/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://flutterdev.in/packages/tap_exchange/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://flutterdev.in/packages/lucia/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://flutterdev.in/packages/flutter_lucia/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://flutterdev.in/packages/lucia_prime/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://flutterdev.in/packages/lucia_router/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://flutterdev.in/packages/lucia_net/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://flutterdev.in/packages/lucia_grpc/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://flutterdev.in/packages/lucia_paths/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://flutterdev.in/packages/lucia_test/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://flutterdev.in/packages/lucia_lint/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
   <url><loc>https://flutterdev.in/articles/flutter-facts-i-got-wrong/</loc><lastmod>2026-10-11</lastmod><priority>0.7</priority></url>
   <url><loc>https://flutterdev.in/articles/</loc><priority>0.6</priority></url>
 </urlset>

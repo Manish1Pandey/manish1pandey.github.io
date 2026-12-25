@@ -565,16 +565,18 @@ footer a:hover{color:var(--ink);}
 it fetches and sends JSON with retries, timeouts, caching and cancellation
 tied to your stores.</p>
 <div class="markdown-heading"><h2 class="heading-element" id="install">Install</h2><a class="anchor" aria-label="Permalink: Install" href="#install"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<div class="highlight highlight-source-shell"><pre>dart pub add lucia lucia_net</pre></div>
+<pre lang="sh"><code>dart pub add lucia lucia_net
+</code></pre>
 <div class="markdown-heading"><h2 class="heading-element" id="quick-start">Quick start</h2><a class="anchor" aria-label="Permalink: Quick start" href="#quick-start"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<div class="highlight highlight-source-dart"><pre><span class="pl-k">import</span> <span class="pl-s">'package:lucia_net/lucia_net.dart'</span>;
+<pre lang="dart"><code>import 'package:lucia_net/lucia_net.dart';
 
-<span class="pl-c1">Future</span>&lt;<span class="pl-k">void</span>&gt; <span class="pl-en">main</span>() <span class="pl-k">async</span> {
-  <span class="pl-k">final</span> net <span class="pl-k">=</span> <span class="pl-c1">Net</span>(baseUrl<span class="pl-k">:</span> <span class="pl-s">'https://api.example.com/v1'</span>);
-  <span class="pl-k">final</span> me <span class="pl-k">=</span> <span class="pl-k">await</span> net.<span class="pl-en">get</span>&lt;<span class="pl-c1">Map</span>&lt;<span class="pl-c1">String</span>, <span class="pl-c1">dynamic</span>&gt;&gt;(<span class="pl-s">'/me'</span>);
-  <span class="pl-en">print</span>(<span class="pl-s">'Signed in as ${<span class="pl-v">me</span>[<span class="pl-s">'name'</span>]}'</span>);
-  net.<span class="pl-en">close</span>();
-}</pre></div>
+Future&lt;void&gt; main() async {
+  final net = Net(baseUrl: 'https://api.example.com/v1');
+  final me = await net.get&lt;Map&lt;String, dynamic&gt;&gt;('/me');
+  print('Signed in as ${me['name']}');
+  net.close();
+}
+</code></pre>
 <p>Typed results: pass <code>as: User.fromJson</code> to <code>get</code> and it returns your class.
 The guide is <a href="https://github.com/Manish1Pandey/Lucia/blob/main/doc/start.md">doc/start.md</a> and the network guide is
 <a href="https://github.com/Manish1Pandey/Lucia/blob/main/doc/network.md">doc/network.md</a>.</p>
@@ -593,26 +595,27 @@ default, checked after gzip);</li>
 <li>WebSockets that reconnect by themselves, with typed JSON messages and the
 connection state as a store:</li>
 </ul>
-<div class="highlight highlight-source-dart"><pre><span class="pl-k">import</span> <span class="pl-s">'package:lucia_net/lucia_net.dart'</span>;
+<pre lang="dart"><code>import 'package:lucia_net/lucia_net.dart';
 
-<span class="pl-k">class</span> <span class="pl-c1">Price</span> {
-  <span class="pl-c1">Price</span>(<span class="pl-c1">this</span>.symbol, <span class="pl-c1">this</span>.value);
-  <span class="pl-k">factory</span> <span class="pl-c1">Price</span>.<span class="pl-en">fromJson</span>(<span class="pl-c1">Map</span>&lt;<span class="pl-c1">String</span>, <span class="pl-c1">dynamic</span>&gt; json) <span class="pl-k">=&gt;</span>
-      <span class="pl-c1">Price</span>(json[<span class="pl-s">'symbol'</span>] <span class="pl-k">as</span> <span class="pl-c1">String</span>, (json[<span class="pl-s">'value'</span>] <span class="pl-k">as</span> <span class="pl-c1">num</span>).<span class="pl-en">toDouble</span>());
-  <span class="pl-k">final</span> <span class="pl-c1">String</span> symbol;
-  <span class="pl-k">final</span> <span class="pl-c1">double</span> value;
+class Price {
+  Price(this.symbol, this.value);
+  factory Price.fromJson(Map&lt;String, dynamic&gt; json) =&gt;
+      Price(json['symbol'] as String, (json['value'] as num).toDouble());
+  final String symbol;
+  final double value;
 }
 
-<span class="pl-k">void</span> <span class="pl-en">main</span>() {
-  <span class="pl-k">final</span> net <span class="pl-k">=</span> <span class="pl-c1">Net</span>(baseUrl<span class="pl-k">:</span> <span class="pl-s">'https://api.example.com'</span>);
-  <span class="pl-k">final</span> live <span class="pl-k">=</span> net.<span class="pl-en">socket</span>(<span class="pl-s">'/prices'</span>); <span class="pl-c">// wss://api.example.com/prices</span>
-  live.<span class="pl-en">typed</span>(<span class="pl-c1">Price</span>.fromJson).<span class="pl-en">listen</span>((p) <span class="pl-k">=&gt;</span> <span class="pl-en">print</span>(<span class="pl-s">'${<span class="pl-v">p</span>.<span class="pl-v">symbol</span>} ${<span class="pl-v">p</span>.<span class="pl-v">value</span>}'</span>));
-  live.<span class="pl-en">sendJson</span>({<span class="pl-s">'subscribe'</span><span class="pl-k">:</span> <span class="pl-s">'BTC'</span>}); <span class="pl-c">// waits until connected</span>
-  <span class="pl-c">// live.state is a store: connecting, open, reconnecting, closed.</span>
-  <span class="pl-c">// Read live.state.state inside a Watch to show it.</span>
-  live.state.<span class="pl-en">addListener</span>(() <span class="pl-k">=&gt;</span> <span class="pl-en">print</span>(live.state.peek));
-  <span class="pl-c">// Later: live.dispose(), or own(net.socket(...)) in a store.</span>
-}</pre></div>
+void main() {
+  final net = Net(baseUrl: 'https://api.example.com');
+  final live = net.socket('/prices'); // wss://api.example.com/prices
+  live.typed(Price.fromJson).listen((p) =&gt; print('${p.symbol} ${p.value}'));
+  live.sendJson({'subscribe': 'BTC'}); // waits until connected
+  // live.state is a store: connecting, open, reconnecting, closed.
+  // Read live.state.state inside a Watch to show it.
+  live.state.addListener(() =&gt; print(live.state.peek));
+  // Later: live.dispose(), or own(net.socket(...)) in a store.
+}
+</code></pre>
 <p>Use <code>wss://</code> for sockets that send credentials; a <code>ws://</code> socket to
 another machine with an <code>authorization</code> or <code>cookie</code> header logs a warning.
 <code>dart:io</code> puts no size limit on one incoming WebSocket message, so connect
@@ -705,7 +708,7 @@ and no third-party dependencies.</p>
     </section>
   </aside>
   </div>
-  <section class="more-pk"><h2>More Flutter packages</h2><ul><li><a href="/packages/flutter_rich_notifications/">flutter_rich_notifications</a></li><li><a href="/packages/interactive_keyboard_dismiss/">interactive_keyboard_dismiss</a></li><li><a href="/packages/flutter_control_center/">flutter_control_center</a></li><li><a href="/packages/wear_os_tiles/">wear_os_tiles</a></li><li><a href="/packages/input_language/">input_language</a></li><li><a href="/packages/mobius_carousel/">mobius_carousel</a></li><li><a href="/packages/scroll_transition/">scroll_transition</a></li><li><a href="/packages/material_defaults/">material_defaults</a></li><li><a href="/packages/middle_click_autoscroll/">middle_click_autoscroll</a></li><li><a href="/packages/universal_spell_check/">universal_spell_check</a></li><li><a href="/packages/web_update_guard/">web_update_guard</a></li><li><a href="/packages/native_proxy_resolver/">native_proxy_resolver</a></li><li><a href="/packages/aether_thread/">aether_thread</a></li><li><a href="/packages/morphos_ui/">morphos_ui</a></li><li><a href="/packages/lucia/">lucia</a></li><li><a href="/packages/flutter_lucia/">flutter_lucia</a></li><li><a href="/packages/lucia_prime/">lucia_prime</a></li><li><a href="/packages/lucia_router/">lucia_router</a></li><li><a href="/packages/lucia_grpc/">lucia_grpc</a></li><li><a href="/packages/lucia_paths/">lucia_paths</a></li><li><a href="/packages/lucia_test/">lucia_test</a></li><li><a href="/packages/lucia_lint/">lucia_lint</a></li></ul></section>
+  <section class="more-pk"><h2>More Flutter packages</h2><ul><li><a href="/packages/flutter_rich_notifications/">flutter_rich_notifications</a></li><li><a href="/packages/interactive_keyboard_dismiss/">interactive_keyboard_dismiss</a></li><li><a href="/packages/flutter_control_center/">flutter_control_center</a></li><li><a href="/packages/wear_os_tiles/">wear_os_tiles</a></li><li><a href="/packages/input_language/">input_language</a></li><li><a href="/packages/mobius_carousel/">mobius_carousel</a></li><li><a href="/packages/scroll_transition/">scroll_transition</a></li><li><a href="/packages/material_defaults/">material_defaults</a></li><li><a href="/packages/middle_click_autoscroll/">middle_click_autoscroll</a></li><li><a href="/packages/universal_spell_check/">universal_spell_check</a></li><li><a href="/packages/web_update_guard/">web_update_guard</a></li><li><a href="/packages/native_proxy_resolver/">native_proxy_resolver</a></li><li><a href="/packages/aether_thread/">aether_thread</a></li><li><a href="/packages/morphos_ui/">morphos_ui</a></li><li><a href="/packages/tap_exchange/">tap_exchange</a></li><li><a href="/packages/lucia/">lucia</a></li><li><a href="/packages/flutter_lucia/">flutter_lucia</a></li><li><a href="/packages/lucia_prime/">lucia_prime</a></li><li><a href="/packages/lucia_router/">lucia_router</a></li><li><a href="/packages/lucia_grpc/">lucia_grpc</a></li><li><a href="/packages/lucia_paths/">lucia_paths</a></li><li><a href="/packages/lucia_test/">lucia_test</a></li><li><a href="/packages/lucia_lint/">lucia_lint</a></li></ul></section>
 </main>
 <footer class="wrap">
   <span class="f-mark"><b>flutterdev.in</b> &middot; packages open source, MIT</span>
